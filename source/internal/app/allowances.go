@@ -49,47 +49,123 @@ type tokenAllowances struct {
 	cursor executionstore.ApprovalScan
 	found  []core.Address
 	head   uint64
+	// failure says why this token could not be checked in this read (failRateLimited,
+	// failRefused, failUnavailable), or is empty. The other tokens' results stand (DA-147).
+	failure string
+	// covered says that the walk of the wallet's transactions found every approval it sent.
+	covered bool
 }
 
 // complete says that the scan covers every block from the first one in which the token
-// can have logs up to the head of this read.
+// can have logs up to the head of this read, or the walk of the wallet's own transactions
+// found every approval it sent (covered, DA-148).
 func (t tokenAllowances) complete() bool {
-	return t.cursor.FromBlock == 0 && t.cursor.ToBlock == t.head
+	return t.failure == "" && (t.covered || t.cursor.FromBlock == 0 && t.cursor.ToBlock == t.head)
+}
+
+// allowanceRead is one allowance read: each token's result, the any-token part, and the walk
+// of the wallet's own transactions (DA-148).
+type allowanceRead struct {
+	head   read.Head
+	tokens []tokenAllowances
+	others ownerAllowances
+	walk   walkState
 }
 
 // readAllowancesAt reads the allowances of owner for each token in one pinned pass of rt:
 // every pinned spender, every spender saved by earlier scans, and every spender of this
 // read's scan. It saves the scan cursors after the pass. Every request goes through rt's
-// egress endpoints, under the correlation ID of ctx.
-func (a *API) readAllowancesAt(ctx context.Context, rt *chainRuntime, protocols registry.Protocols, owner core.Address, tokens []registry.Token) (read.Head, []tokenAllowances, error) {
-	var results []tokenAllowances
+// egress endpoints, under the correlation ID of ctx. A token that fails is marked failed and
+// the others are still read; after a rate limit the rest are not tried (DA-147). With
+// unverified it also reads the allowances on tokens that are not listed (ownerAllowancesAt,
+// DA-146).
+func (a *API) readAllowancesAt(ctx context.Context, rt *chainRuntime, protocols registry.Protocols, owner core.Address, tokens []registry.Token, unverified bool) (allowanceRead, error) {
+	var out allowanceRead
 	head, err := rt.reader.RunPass(ctx, func(ctx context.Context, pass *read.ReadPass) error {
-		results = nil
+		out = allowanceRead{}
+		window := a.logWindow(ctx, pass, rt, owner)
+		out.walk = a.walkStateAt(ctx, rt.rpc, rt.registry.ChainID, owner, pass.Head.Number)
+		walked := a.walkApprovals(ctx, rt.registry.ChainID, owner)
+		stop := ""
 		for _, tok := range tokens {
-			r, err := a.tokenAllowancesAt(ctx, pass, rt, protocols, owner, tok)
-			if err != nil {
+			if stop != "" {
+				out.tokens = append(out.tokens, tokenAllowances{token: tok, head: pass.Head.Number, failure: stop})
+				continue
+			}
+			r, err := a.tokenAllowancesAt(ctx, pass, rt, protocols, owner, tok, window, walked)
+			r.covered = out.walk.covers()
+			if errors.Is(err, read.ErrReorg) || ctx.Err() != nil {
 				return err
 			}
-			results = append(results, r)
+			if err != nil {
+				logCause("allowances of "+tok.Symbol, err)
+				r = tokenAllowances{token: tok, head: pass.Head.Number, failure: allowanceFailure(err)}
+				switch r.failure {
+				case failRateLimited:
+					stop = r.failure // the rest would be limited too
+				case failRefused:
+					// The next read asks for smaller ranges.
+					a.allowanceScan.windows.Store(rt.profile.ID, max(window/2, watchMinChunk))
+				}
+			}
+			out.tokens = append(out.tokens, r)
 		}
+		if !unverified {
+			return nil
+		}
+		o, err := a.ownerAllowancesAt(ctx, pass, rt, owner, window, walked)
+		if err != nil {
+			return err
+		}
+		o.covered = out.walk.covers()
+		out.others = o
 		return nil
 	})
-	if err != nil {
-		return read.Head{}, nil, err
+	// Each finished token's scan is whole for its range, so it is saved even when a later
+	// token fails: the next read goes on from there instead of repeating the same requests.
+	if _, serr := a.saveAllowanceScans(ctx, out.tokens, out.others); serr != nil {
+		return allowanceRead{}, serr
 	}
+	if err != nil {
+		return allowanceRead{}, err
+	}
+	out.head = head
+	return out, nil
+}
+
+// saveAllowanceScans saves each scan that this read finished and reports whether the
+// background has nothing more to extend: every listed token complete, and the any-token
+// history complete or refused by this provider.
+func (a *API) saveAllowanceScans(ctx context.Context, tokens []tokenAllowances, others ownerAllowances) (bool, error) {
 	now := a.clock().UnixMilli()
-	for _, r := range results {
+	settled := true
+	for _, r := range tokens {
 		if r.notDeployed {
 			continue
 		}
+		if r.failure != "" {
+			settled = false
+			continue
+		}
 		if err := a.executionStore.SaveApprovalScan(ctx, r.cursor, r.found, now); err != nil {
-			return read.Head{}, nil, err
+			return false, err
+		}
+		settled = settled && r.complete()
+	}
+	if !others.ran {
+		return settled, nil
+	}
+	if others.history == "" {
+		if err := a.executionStore.SaveOwnerApprovalScan(ctx, others.cursor, others.found, now); err != nil {
+			return false, err
 		}
 	}
-	return head, results, nil
+	return settled && (others.covered || others.historyComplete() || others.history == failRefused), nil
 }
 
-func (a *API) tokenAllowancesAt(ctx context.Context, pass *read.ReadPass, rt *chainRuntime, protocols registry.Protocols, owner core.Address, tok registry.Token) (tokenAllowances, error) {
+// walked are the approvals the walk of the wallet's own transactions found (DA-148); those on
+// tok are read like the spenders the scans found.
+func (a *API) tokenAllowancesAt(ctx context.Context, pass *read.ReadPass, rt *chainRuntime, protocols registry.Protocols, owner core.Address, tok registry.Token, window uint64, walked []executionstore.OwnerApproval) (tokenAllowances, error) {
 	out := tokenAllowances{token: tok}
 	// A plain local network can lack a registry token, as in a balance read.
 	if rt.registry.ChainID == core.Anvil {
@@ -105,12 +181,17 @@ func (a *API) tokenAllowancesAt(ctx context.Context, pass *read.ReadPass, rt *ch
 	if err := pass.VerifyToken(ctx, rt.registry, tok); err != nil {
 		return out, err
 	}
-	if err := a.scanTokenApprovals(ctx, pass, rt, owner, &out); err != nil {
+	if err := a.scanTokenApprovals(ctx, pass, rt, owner, &out, window); err != nil {
 		return out, err
 	}
 	saved, err := a.executionStore.ListApprovalSpenders(ctx, rt.registry.ChainID, owner, tok.Address)
 	if err != nil {
 		return out, err
+	}
+	for _, w := range walked {
+		if w.Token == tok.Address {
+			saved = append(saved, w.Spender)
+		}
 	}
 	var spenders []core.Address
 	for _, s := range slices.Concat(protocols.Spenders(), saved, out.found) {
@@ -151,53 +232,25 @@ func spenderName(protocols registry.Protocols, reg registry.Registry, spender co
 // that reached the token's first block keeps it, and after a gap longer than one read's
 // worth it fills the gap from below, one read at a time. Any other range that the head has
 // outrun by more than one read's worth, or a range above the head after a local network
-// restart, starts again at the head; its saved spenders stay.
-func (a *API) scanTokenApprovals(ctx context.Context, pass *read.ReadPass, rt *chainRuntime, owner core.Address, out *tokenAllowances) error {
+// restart, starts again at the head; its saved spenders stay. window is the log range the
+// provider accepts (logWindow, DA-147).
+func (a *API) scanTokenApprovals(ctx context.Context, pass *read.ReadPass, rt *chainRuntime, owner core.Address, out *tokenAllowances, window uint64) error {
 	chainID, token, head := rt.registry.ChainID, out.token.Address, pass.Head.Number
 	out.head = head
-	window := min(approvalScanWindow, rt.reader.LogChunk())
-	if window == 0 {
-		window = read.DefaultLogChunk
-	}
 	budget := window * approvalScanWindows
 	cur, err := a.executionStore.GetApprovalScan(ctx, chainID, owner, token)
 	fresh := errors.Is(err, store.ErrNotFound)
 	if err != nil && !fresh {
 		return err
 	}
-	gap := !fresh && cur.FromBlock == 0 && cur.ToBlock < head && head-cur.ToBlock > budget
-	if !fresh && !gap && (cur.ToBlock > head || head-cur.ToBlock > budget) {
-		fresh = true
-	}
-	scan := func(from, to uint64) error {
+	out.cursor = executionstore.ApprovalScan{ChainID: chainID, Owner: owner, Token: token}
+	out.cursor.FromBlock, out.cursor.ToBlock, err = advanceApprovalScan(cur, fresh, head, budget, func(from, to uint64) error {
 		found, _, err := query.ScanApprovals(ctx, pass, rt.rpc, token, owner, from, to, window)
 		out.found = append(out.found, found...)
 		return err
-	}
-	out.cursor = executionstore.ApprovalScan{ChainID: chainID, Owner: owner, Token: token}
-	if gap {
-		out.cursor.FromBlock, out.cursor.ToBlock = 0, cur.ToBlock+budget
-		return scan(cur.ToBlock+1, out.cursor.ToBlock)
-	}
-	if fresh {
-		out.cursor.FromBlock, out.cursor.ToBlock = head-min(head, budget-1), head
-		if err := scan(out.cursor.FromBlock, head); err != nil {
-			return err
-		}
-	} else {
-		out.cursor.FromBlock, out.cursor.ToBlock = cur.FromBlock, head
-		used := head - cur.ToBlock
-		if used > 0 {
-			if err := scan(cur.ToBlock+1, head); err != nil {
-				return err
-			}
-		}
-		if cur.FromBlock > 0 && used < budget {
-			out.cursor.FromBlock = cur.FromBlock - min(cur.FromBlock, budget-used)
-			if err := scan(out.cursor.FromBlock, cur.FromBlock-1); err != nil {
-				return err
-			}
-		}
+	})
+	if err != nil {
+		return err
 	}
 	// A token with no code below the scanned range emitted no earlier logs, so the range
 	// covers all of them. A failed read leaves the token incomplete.
@@ -242,6 +295,9 @@ type allowanceView struct {
 	Incomplete     bool   `json:"incomplete"`
 	RevokePending  bool   `json:"revokePending,omitempty"`
 	RevokeActionID string `json:"revokeActionId,omitempty"`
+	// Unverified marks an allowance on a token that is not listed (DA-146): Token and Amount
+	// are empty, and it cannot be revoked here.
+	Unverified bool `json:"unverified,omitempty"`
 }
 
 // allowanceTokenView says how far the scan of one token reached.
@@ -253,6 +309,9 @@ type allowanceTokenView struct {
 	// it are not checked yet.
 	CheckedToBlock uint64 `json:"checkedToBlock"`
 	NotDeployed    bool   `json:"notDeployed,omitempty"`
+	// Failure says why the token could not be checked in this read: rate_limited, refused or
+	// unavailable (DA-147).
+	Failure string `json:"failure,omitempty"`
 }
 
 type ListAllowancesResponse struct {
@@ -261,6 +320,10 @@ type ListAllowancesResponse struct {
 	CheckedAtBlock uint64               `json:"checkedAtBlock"`
 	Allowances     []allowanceView      `json:"allowances"`
 	Tokens         []allowanceTokenView `json:"tokens"`
+	// Unverified says how far the scan for approvals on any token reached.
+	Unverified *unverifiedScanView `json:"unverified,omitempty"`
+	// Walk is how far the walk of the wallet's own transactions reached (DA-148).
+	Walk *walkView `json:"walk,omitempty"`
 	// RecordID is the scope of this read's requests in the disclosure record.
 	RecordID string `json:"recordId"`
 }
@@ -301,7 +364,7 @@ func (a *API) ListAllowances(ctx context.Context, _ ListAllowancesRequest) (List
 			tokens = append(tokens, tok)
 		}
 	}
-	head, results, err := a.readAllowancesAt(ctx, rt, protocols, wallet.Address, tokens)
+	res, err := a.readAllowancesAt(ctx, rt, protocols, wallet.Address, tokens, true)
 	if err != nil {
 		return ListAllowancesResponse{}, mapChainAPIError(err)
 	}
@@ -309,11 +372,12 @@ func (a *API) ListAllowances(ctx context.Context, _ ListAllowancesRequest) (List
 	if err != nil {
 		return ListAllowancesResponse{}, err
 	}
-	out := ListAllowancesResponse{ChainID: profile.ChainID, Account: wallet.Address.Checksum(), CheckedAtBlock: head.Number,
-		Allowances: []allowanceView{}, Tokens: []allowanceTokenView{}, RecordID: recordID}
-	for _, r := range results {
+	out := ListAllowancesResponse{ChainID: profile.ChainID, Account: wallet.Address.Checksum(), CheckedAtBlock: res.head.Number,
+		Allowances: []allowanceView{}, Tokens: []allowanceTokenView{}, RecordID: recordID, Walk: res.walk.view()}
+	others := res.others
+	for _, r := range res.tokens {
 		out.Tokens = append(out.Tokens, allowanceTokenView{Token: r.token.Symbol, Incomplete: !r.notDeployed && !r.complete(),
-			ScannedFromBlock: r.cursor.FromBlock, CheckedToBlock: r.cursor.ToBlock, NotDeployed: r.notDeployed})
+			ScannedFromBlock: r.cursor.FromBlock, CheckedToBlock: r.cursor.ToBlock, NotDeployed: r.notDeployed, Failure: r.failure})
 		for _, f := range r.findings {
 			key := allowanceKey{chain: profile.ChainID, owner: wallet.Address, token: r.token.Address, spender: f.spender}
 			a.allowances.remember(key)
@@ -323,6 +387,13 @@ func (a *API) ListAllowances(ctx context.Context, _ ListAllowancesRequest) (List
 				RevokePending: revokes[key] != "", RevokeActionID: revokes[key],
 			})
 		}
+	}
+	// Allowances on tokens that are not listed: by address only, never remembered, so no revoke.
+	out.Unverified = others.view()
+	for _, f := range others.findings {
+		out.Allowances = append(out.Allowances, allowanceView{TokenAddress: f.token.Checksum(), Spender: f.spender.Checksum(),
+			SpenderName: spenderName(protocols, rt.registry, f.spender), Unlimited: f.units.BigInt().Cmp(maxUint256) == 0,
+			Incomplete: !others.complete(), Unverified: true})
 	}
 	return out, nil
 }
@@ -525,4 +596,48 @@ func (a *API) signerScope(ctx context.Context) (core.Address, store.RPCProfile, 
 		return core.Address{}, store.RPCProfile{}, err
 	}
 	return wallet.Address, profile, nil
+}
+
+// approvalScanBudget is the window of one eth_getLogs call of an Approval scan and the
+// most blocks one allowance read scans for one cursor.
+func approvalScanBudget(rt *chainRuntime) (window, budget uint64) {
+	window = min(approvalScanWindow, rt.reader.LogChunk())
+	if window == 0 {
+		window = read.DefaultLogChunk
+	}
+	return window, window * approvalScanWindows
+}
+
+// advanceApprovalScan extends a saved scan range by at most budget blocks, calling scan for
+// each new range, and returns the range covered after it: first the blocks above the range,
+// then older blocks. A range that reached block 0 keeps it, and after a gap longer than one
+// read's worth it fills the gap from below, one read at a time. Any other range that the
+// head has outran by more than one read's worth, or a range above the head after a local
+// network restart, starts again at the head; fresh says that no range is saved.
+func advanceApprovalScan(cur executionstore.ApprovalScan, fresh bool, head, budget uint64, scan func(from, to uint64) error) (uint64, uint64, error) {
+	gap := !fresh && cur.FromBlock == 0 && cur.ToBlock < head && head-cur.ToBlock > budget
+	if !fresh && !gap && (cur.ToBlock > head || head-cur.ToBlock > budget) {
+		fresh = true
+	}
+	if gap {
+		to := cur.ToBlock + budget
+		return 0, to, scan(cur.ToBlock+1, to)
+	}
+	if fresh {
+		from := head - min(head, budget-1)
+		return from, head, scan(from, head)
+	}
+	from, used := cur.FromBlock, head-cur.ToBlock
+	if used > 0 {
+		if err := scan(cur.ToBlock+1, head); err != nil {
+			return from, head, err
+		}
+	}
+	if cur.FromBlock > 0 && used < budget {
+		from = cur.FromBlock - min(cur.FromBlock, budget-used)
+		if err := scan(from, cur.FromBlock-1); err != nil {
+			return from, head, err
+		}
+	}
+	return from, head, nil
 }

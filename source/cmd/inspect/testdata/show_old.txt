@@ -1,6 +1,6 @@
 turn turn_cba06b5736faf67e54b07b561eae9439  conversation conv_3e23e8160039594a33894f6564e1b134  #1  answered
 content structural
-model local-model  profile -  wire json_fallback  mode -  config cd4e51498506 (verified, 4 tools)
+model local-model  profile -  wire json_fallback  mode -  config 31025a5a445b (verified, 4 tools)
 No diagnostics were recorded for this turn.
 wall 63 ms  steps 2 model, 1 tool  tokens 200 in, 14 out  cached -  prefix reuse -  retries -
 time model 10 ms  rpc 0 ms  ens 0 ms  sim 0 ms  web 0 ms  detector 0 ms

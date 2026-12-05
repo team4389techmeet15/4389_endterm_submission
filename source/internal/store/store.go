@@ -119,6 +119,9 @@ var schemaMigrations = []migration{
 	{version: 70, file: "migrations/0070_conversation_hosts.sql"},
 	{version: 71, file: "migrations/0071_payment_offers.sql"},
 	{version: 72, file: "migrations/0072_watch_activity_fee.sql"},
+	{version: 73, file: "migrations/0073_railgun_chat_events.sql"},
+	{version: 74, file: "migrations/0074_owner_approvals.sql"},
+	{version: 75, file: "migrations/0075_owner_nonce_walks.sql"},
 }
 
 // Store owns the local SQLite database and exclusive flock for a data directory.

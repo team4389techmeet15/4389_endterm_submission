@@ -40,8 +40,8 @@ func TestMemorySaveConfirmsThenLaterTurnsSeeIt(t *testing.T) {
 	if saved.Status != turn.StatusOK || !strings.Contains(string(saved.Data), `"value":"USDC"`) {
 		t.Fatalf("save result = %+v", saved)
 	}
-	if reqs := h.prompter.confirmReqs; len(reqs) == 0 || reqs[len(reqs)-1].Title != "Save to memory?" || reqs[len(reqs)-1].Message != "Default asset: USDC" {
-		t.Fatalf("dialogs = %+v", reqs)
+	if n := len(h.prompter.confirmReqs); n != 0 {
+		t.Fatalf("%d dialogs opened for a save the user asked for", n)
 	}
 	if p, _ := h.store.GetPreferences(t.Context()); p.DefaultAsset != "USDC" || p.Source != store.PrefSourceChat {
 		t.Fatalf("stored preferences = %+v", p)
@@ -99,27 +99,14 @@ func TestMemorySaveRefusals(t *testing.T) {
 		},
 	}}
 	sendAndWait(t, h, conv, "Remember short replies.", "one")
-	if len(results) != 3 || results[0].Code != "invalid_preference" || results[1].Status != turn.StatusDeclined || results[2].Code != "one_memory_save_in_a_turn" {
+	// The valid save runs without a dialog; the second save in the turn is refused.
+	if len(results) != 3 || results[0].Code != "invalid_preference" || results[1].Status != turn.StatusOK || results[2].Code != "one_memory_save_in_a_turn" {
 		t.Fatalf("results = %+v", results)
 	}
+	if p, _ := h.store.GetPreferences(t.Context()); p.ReplyLength != "short" || p.DefaultAsset != "" {
+		t.Fatalf("stored preferences = %+v", p)
+	}
 	h.prompter.confirmAllow = true
-	results = nil
-	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
-		func(model.Request) (model.Outcome, error) {
-			return memoryCall(memorySaveTool, `{"key":"reply_length","value":"short"}`), nil
-		},
-		func(req model.Request) (model.Outcome, error) {
-			collect(req)
-			return model.Outcome{Text: "Saves are off."}, nil
-		},
-	}}
-	sendAndWait(t, h, conv, "Remember short replies.", "two")
-	if len(results) != 1 || results[0].Code != "memory_save_locked" {
-		t.Fatalf("after a decline = %+v", results)
-	}
-	if p, _ := h.store.GetPreferences(t.Context()); p != (store.Preferences{}) {
-		t.Fatalf("a refused save wrote %+v", p)
-	}
 
 	// A chat whose earlier turn read a page saves only with the user's yes in a dialog that
 	// warns about the outside text (DA-132, Proposed).

@@ -114,7 +114,15 @@ func (s *Store) DiscardCallAction(ctx context.Context, id string) error {
 }
 
 // nonceBusy reports whether an active dispatch or an active call action holds the nonce.
-func nonceBusy(ctx context.Context, tx *sql.Tx, chainID core.ChainID, sender core.Address, nonce uint64) (bool, error) {
+// NonceBusy reports whether a payment or call action is active at the chain, sender and
+// nonce, so a new dispatch there would be refused with execution.ErrDispatchBusy.
+func (s *Store) NonceBusy(ctx context.Context, chainID core.ChainID, sender core.Address, nonce uint64) (bool, error) {
+	return nonceBusy(ctx, s.db, chainID, sender, nonce)
+}
+
+func nonceBusy(ctx context.Context, tx interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}, chainID core.ChainID, sender core.Address, nonce uint64) (bool, error) {
 	var busy bool
 	err := tx.QueryRowContext(ctx, `
 		SELECT EXISTS (SELECT 1 FROM dispatches WHERE chain_id = ? AND sender = ? AND nonce = ? AND active = 1)

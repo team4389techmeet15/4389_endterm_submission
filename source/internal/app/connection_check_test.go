@@ -274,7 +274,7 @@ func TestCheckModelConnectionUsesGetModelsOnly(t *testing.T) {
 	ctx := context.Background()
 	h := newTestHarness(t)
 	srv := newRecordingServer(t, answerModelServer)
-	id := saveCheckModel(t, h, "custom", srv.URL+"/v1", "")
+	id := saveCheckModel(t, h, "llama-server", srv.URL+"/v1", "")
 	srv.take()
 	promptsBefore := len(h.prompter.confirmReqs)
 
@@ -353,8 +353,8 @@ func TestCheckUsesStoredCredential(t *testing.T) {
 	h := newTestHarness(t)
 	keyed := newRecordingServer(t, answerModelServer)
 	open := newRecordingServer(t, answerModelServer)
-	keyedID := saveCheckModel(t, h, "custom", keyed.URL+"/v1", checkTestKey)
-	openID := saveCheckModel(t, h, "custom", open.URL+"/v1", "")
+	keyedID := saveCheckModel(t, h, "llama-server", keyed.URL+"/v1", checkTestKey)
+	openID := saveCheckModel(t, h, "llama-server", open.URL+"/v1", "")
 	keyed.take()
 	open.take()
 
@@ -394,7 +394,7 @@ func TestCheckRefusesRedirects(t *testing.T) {
 		}
 		answerModelServer(w, r)
 	})
-	modelID := saveCheckModel(t, h, "custom", model.URL+"/v1", checkTestKey)
+	modelID := saveCheckModel(t, h, "llama-server", model.URL+"/v1", checkTestKey)
 	redirecting.Store(true)
 	model.take()
 	if _, err := h.api.CheckModelConnection(ctx, CheckConnectionRequest{ID: modelID}); apiErrorCode(err) != "redirect_refused" {
@@ -437,7 +437,7 @@ func TestAutomaticCheckRefusesRemote(t *testing.T) {
 
 	// A loopback server that forwards to a hosted provider gets the hosted rules (design 9.2).
 	local := newRecordingServer(t, answerModelServer)
-	plainID := saveCheckModel(t, h, "custom", local.URL+"/v1", "")
+	plainID := saveCheckModel(t, h, "llama-server", local.URL+"/v1", "")
 	mc, err := h.store.GetModelConnection(ctx, plainID)
 	if err != nil {
 		t.Fatal(err)
@@ -601,7 +601,7 @@ func TestChecksFollowBundledTorWhileItStarts(t *testing.T) {
 	ctx := context.Background()
 	h := newTestHarness(t)
 	local := newRecordingServer(t, answerModelServer)
-	modelID := saveCheckModel(t, h, "custom", local.URL+"/v1", "")
+	modelID := saveCheckModel(t, h, "llama-server", local.URL+"/v1", "")
 	chain := &fakeChain{chainID: core.Anvil, header: makeFreshTestHeaderJSON(t, 42, uint64(h.clock().Unix())-5)}
 	node := newRecordingServer(t, chain.serve)
 	rpcID := saveCheckRPC(t, h, node.URL, core.Anvil)

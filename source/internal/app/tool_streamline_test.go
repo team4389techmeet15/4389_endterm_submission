@@ -121,14 +121,10 @@ func TestNativeDialogDeclinesReturnStatusDeclinedAndHitFailLimit(t *testing.T) {
 	t.Run("save_order_and_cancel_order_declined", func(t *testing.T) {
 		h, conv, _, _ := callDraftHarness(t, 100)
 		h.payments.setFeed(feedAt(t, 1900))
+		// A save the user asked for runs without a dialog.
 		h.prompter.confirmAllow = false
-		res := toolTurn(t, h, conv, saveOrderTool, `{"action":"weth_wrap","amount":"0.5","direction":"below","price":"1800","expires_hours":24}`, "req-save-dec")
-		if res.Status != turn.StatusDeclined || res.Retry != "" {
-			t.Fatalf("declined save_order = %+v, want StatusDeclined with empty retry", res)
-		}
-		h.prompter.confirmAllow = true
-		if okRes := toolTurn(t, h, conv, saveOrderTool, `{"action":"weth_wrap","amount":"0.5","direction":"below","price":"1800","expires_hours":24}`, "req-save-ok"); okRes.Status != turn.StatusOK {
-			t.Fatalf("approved save_order = %+v", okRes)
+		if okRes := toolTurn(t, h, conv, saveOrderTool, `{"action":"weth_wrap","amount":"0.5","direction":"below","price":"1800","expires_hours":24}`, "req-save-ok"); okRes.Status != turn.StatusOK || len(h.prompter.confirmReqs) != 0 {
+			t.Fatalf("save_order = %+v, %d dialogs", okRes, len(h.prompter.confirmReqs))
 		}
 		h.prompter.confirmAllow = false
 		cancelRes := toolTurn(t, h, conv, cancelOrderTool, `{"order":"O1"}`, "req-cancel-dec")

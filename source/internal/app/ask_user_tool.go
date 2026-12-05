@@ -500,6 +500,9 @@ type requestScope struct {
 	// OfferedRecipients holds trusted recipient handles explicitly offered to the user on
 	// the ask_user card (vault-rendered choice options or revealed confirm question text).
 	OfferedRecipients []string `json:"offeredRecipients,omitempty"`
+	// Note is the typed message of the asking turn, which a note in the answer turn may quote
+	// (DA-150).
+	Note *noteSource `json:"note,omitempty"`
 }
 
 // linkScope is what the review needs of a payment link: what it pays, and its warnings.
@@ -543,6 +546,11 @@ func (s *toolScope) request() requestScope {
 	if l := s.link; l != nil && l.refusal == "" {
 		r.Link = &linkScope{Chain: l.chain, Asset: l.token.Symbol, Amount: l.amount, To: l.link.To, ENS: l.link.ENS, Warnings: l.warnings}
 	}
+	if src, ok := s.typedSource(); ok {
+		r.Note = &src
+	} else {
+		r.Note = s.askedNote // a question asked in an answer turn keeps the first message
+	}
 	return r
 }
 
@@ -585,6 +593,9 @@ func (s *toolScope) continueRequest(r requestScope, qKind store.QuestionKind, ch
 	}
 	if s.link == nil && r.Link != nil {
 		s.link = r.Link.paymentLink()
+	}
+	if s.askedNote == nil {
+		s.askedNote = r.Note
 	}
 	switch {
 	case !typed && isRecipientHandle(chosenToken):

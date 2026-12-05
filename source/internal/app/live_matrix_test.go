@@ -112,6 +112,18 @@ func activateLiveRPC(t *testing.T, h *testHarness, chainID core.ChainID, rawURL,
 // setLiveMode sets who runs a service, as the Advanced section does.
 func setLiveMode(t *testing.T, h *testHarness, s ServiceName, mode store.ServiceMode, ownAddr string) {
 	t.Helper()
+	// The app refuses to turn the payment check off, so a test that needs no simulator writes it.
+	if s == ServiceSim && mode == store.ModeOff {
+		cfg, err := h.api.executionStore.GetExecutionConfig(t.Context())
+		if err == nil {
+			cfg.SimMode = store.ModeOff
+			err = h.api.executionStore.SetExecutionConfig(t.Context(), cfg)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
 	if _, err := h.api.SetServiceMode(t.Context(), SetServiceModeRequest{Service: s, Mode: mode, OwnAddr: ownAddr}); err != nil {
 		t.Fatalf("SetServiceMode(%s, %s): %v", s, mode, err)
 	}

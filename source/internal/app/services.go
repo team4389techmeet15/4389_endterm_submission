@@ -197,9 +197,11 @@ func SyncStartupServices(lifetime context.Context, a *API) {
 	if a == nil {
 		return
 	}
-	// A hosted default model saved before protection was always on gets it now. Only the
-	// mode is saved here; the service worker applies it, so startup does not wait.
+	// A hosted default model saved before protection was always on gets it now, and so does a
+	// payment check saved as Off before Off was removed. Only the modes are saved here; the
+	// service worker applies them, so startup does not wait on the helper host.
 	a.repairHostedDetector(lifetime, false)
+	a.repairPaymentCheck(lifetime, false)
 	if a.helperHost == nil || a.servicesCancel != nil {
 		return
 	}
@@ -467,8 +469,6 @@ func anyIncluded(settings store.Settings, cfg executionstore.ExecutionConfig, de
 		cfg.HeliosMode == store.ModeIncluded || det.Mode == store.ModeIncluded
 }
 
-var errNoHelperHost = errors.New("this build has no helper host")
-
 // GetStatus reports the status rows and every service from one host snapshot.
 func (a *API) GetStatus(ctx context.Context, _ GetStatusRequest) (GetStatusResponse, error) {
 	if err := a.requireStore(); err != nil {
@@ -496,7 +496,7 @@ func (a *API) status(ctx context.Context) (GetStatusResponse, error) {
 	in.localnetOn = a.localnetOn(in.cfg, active, hasActive)
 	if anyIncluded(in.settings, in.cfg, in.det) || in.localnetOn {
 		if a.helperHost == nil {
-			in.hostErr = errNoHelperHost
+			in.hostErr = ErrNoHelperHost
 		} else {
 			in.snap, in.hostErr = a.helperHost.LeasedSnapshot(ctx)
 		}
@@ -571,7 +571,7 @@ func (a *API) serviceView(s ServiceName, in statusInputs) ServiceView {
 		switch {
 		case errors.Is(in.hostErr, ErrHelperHostUnverified):
 			v.Message = "Access Layer found a background helper that it does not trust, so it did not use it."
-		case errors.Is(in.hostErr, errNoHelperHost):
+		case errors.Is(in.hostErr, ErrNoHelperHost):
 			v.Message = "This copy of Access Layer has no background helper."
 		case errors.Is(in.hostErr, errHelperHostStarting):
 			v.State, v.Message = RowStarting, "Access Layer is starting its background helper."
@@ -628,7 +628,7 @@ func serviceLabel(s ServiceName) string {
 	case ServiceLocalnet:
 		return "The local test network"
 	case ServiceHelios:
-		return "The chain data check"
+		return "Chain data verification"
 	case ServiceDetector:
 		return "Privacy protection"
 	}
@@ -691,9 +691,9 @@ func offServiceMessage(s ServiceName) string {
 	case ServiceTor:
 		return "Tor is off."
 	case ServiceSim:
-		return "Payments are not checked on this Mac."
+		return "Your network provider checks payments, so it sees each payment before you approve it."
 	case ServiceHelios:
-		return "Chain data is not checked on this Mac."
+		return "Chain data is not verified on this Mac."
 	}
 	return serviceLabel(s) + " is off."
 }
@@ -748,7 +748,7 @@ func (a *API) statusRows(ctx context.Context, in statusInputs, views map[Service
 		// Until Tor is ready, nothing reaches the network.
 		network.State, network.Message = tor.State, tor.Message
 	case in.cfg.HeliosMode == store.ModeIncluded && in.chain == core.Sepolia:
-		// Reads go through the chain data check, so its state is the network's.
+		// Reads go through chain data verification, so its state is the network's.
 		helios := views[ServiceHelios]
 		network.State, network.Message = helios.State, helios.Message
 		if helios.State == RowReady {
@@ -875,6 +875,19 @@ func (a *API) setServiceMode(ctx context.Context, req SetServiceModeRequest) err
 	addr := strings.TrimSpace(req.OwnAddr)
 	a.changeMu.Lock()
 	defer a.changeMu.Unlock()
+	// Payments are always checked before signing. The simulator's Off is "My network
+	// provider": the provider checks payments, so it needs the same dialog as the fallback.
+	if req.Service == ServiceSim && req.Mode == store.ModeOff {
+		cfg, err := a.executionStore.GetExecutionConfig(ctx)
+		if err != nil {
+			return err
+		}
+		if !cfg.AllowRPCSimulationFallback {
+			if err := a.approveDowngrade(ctx, providerCheckTitle, providerCheckMessage); err != nil {
+				return err
+			}
+		}
+	}
 	if req.Service == ServiceDetector && req.Mode == store.ModeOff {
 		hosted, err := a.defaultModelHosted(ctx)
 		if err != nil {
@@ -978,6 +991,32 @@ func (a *API) repairHostedDetector(ctx context.Context, apply bool) {
 	}
 }
 
+// ensurePaymentCheck turns the payment simulator back to Included when it was saved as Off
+// with no provider fallback, which would leave payments unchecked.
+func (a *API) ensurePaymentCheck(ctx context.Context) { a.repairPaymentCheck(ctx, true) }
+
+// repairPaymentCheck is ensurePaymentCheck; with apply false it only saves the mode and leaves
+// applying it to the service worker, so startup does not wait on the helper host.
+func (a *API) repairPaymentCheck(ctx context.Context, apply bool) {
+	if a.executionStore == nil {
+		return
+	}
+	a.changeMu.Lock()
+	defer a.changeMu.Unlock()
+	if cfg, err := a.executionStore.GetExecutionConfig(ctx); err != nil || cfg.SimMode != store.ModeOff || cfg.AllowRPCSimulationFallback {
+		return
+	}
+	a.serviceMu.Lock()
+	defer a.serviceMu.Unlock()
+	if err := a.saveServiceMode(ctx, ServiceSim, store.ModeIncluded, ""); err != nil {
+		logCause("payment simulator", err)
+		return
+	}
+	if apply {
+		_ = a.syncServicesLocked(ctx)
+	}
+}
+
 // approveDowngrade asks the user in a native dialog before a change that lowers
 // privacy (design 4.4). A declined dialog returns canceled, and the caller
 // changes nothing.
@@ -1043,6 +1082,9 @@ func (a *API) saveServiceMode(ctx context.Context, s ServiceName, mode store.Ser
 			cfg.HeliosMode = mode
 		} else {
 			cfg.SimMode = mode
+			// The three choices exclude each other: only "RPC provider (remote)" (Off) lets the
+			// provider check payments.
+			cfg.AllowRPCSimulationFallback = mode == store.ModeOff
 			if mode == store.ModeOwn {
 				dest, err := egress.ValidateRPCURL(addr)
 				if addr == "" || err != nil || dest.Class != egress.ClassLoopbackHTTP ||

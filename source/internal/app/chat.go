@@ -166,6 +166,14 @@ func (a *API) GetConversation(ctx context.Context, req GetConversationRequest) (
 		msgViews = append(msgViews, toMessageView(m))
 	}
 	msgViews = a.revealMessages(ctx, convID, msgs, msgViews)
+	// A reply whose turn used the private wallet shows its live sync and operation state.
+	if touched, err := a.store.TurnsWithTools(ctx, convID, privateBalanceTool, privateSendTool, privateSetupTool); err != nil {
+		logCause("chat-private-wallet", err)
+	} else {
+		for i := range msgViews {
+			msgViews[i].PrivateWallet = msgViews[i].Role == string(store.RoleAssistant) && touched[msgViews[i].TurnID]
+		}
+	}
 	questions, err := a.questionViews(ctx, convID)
 	if err != nil {
 		return GetConversationResponse{}, err
@@ -737,7 +745,7 @@ func (a *API) startTurn(ctx context.Context, in turnInput) (_ SendChatResponse, 
 	// it runs (spec 10.3).
 	convPrivate := conv.PrivateRead || ask.carry().PrivateRead
 	convUntrusted := conv.UntrustedIngested || anyTainted(prior)
-	scope := toolScope{api: a, privacy: coord, out: newResultBuilder(privacyMode, coord, turnSeq), turnID: turnID, convID: convID, screened: screened, seq: turnSeq, credentials: credentials, ingress: ingress, link: link, names: mentioned, documents: documents, priorTainted: convUntrusted, priorGrants: priorMentionsGrants(prior), convPrivate: convPrivate, convUntrusted: convUntrusted, priorAssistantText: lastAssistantText(priorMsgs)}
+	scope := toolScope{api: a, privacy: coord, out: newResultBuilder(privacyMode, coord, turnSeq), turnID: turnID, convID: convID, screened: screened, seq: turnSeq, credentials: credentials, ingress: ingress, link: link, names: mentioned, documents: documents, priorTainted: convUntrusted, convPrivate: convPrivate, convUntrusted: convUntrusted, priorAssistantText: lastAssistantText(priorMsgs)}
 	var bindings []store.AliasBinding
 	if typed {
 		scope.typedText, scope.typedRaw = res, screenInput

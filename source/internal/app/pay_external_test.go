@@ -173,3 +173,55 @@ func TestPayExternalAddressRejectsBadInput(t *testing.T) {
 		t.Errorf("unknown handle: code %q (%v)", code, err)
 	}
 }
+
+// An address the app read from the chain, such as a counterparty in the user's activity, is
+// not offered for payment (DA-145): the reply shows no row for it, only for the page
+// address, and a click on it is refused before any dialog.
+func TestPayExternalAddressSkipsChainReadAddresses(t *testing.T) {
+	h := newTestHarness(t)
+	setupHarnessCleanupRuntime(t, h, core.Sepolia, false, "")
+	conv := newConversation(t, h)
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		func(model.Request) (model.Outcome, error) { return model.Outcome{Text: "Hello."}, nil },
+	}}
+	if done := sendAndWait(t, h, conv, "hello", "setup"); done.State != "answered" {
+		t.Fatalf("setup turn = %+v", done)
+	}
+	ctx := t.Context()
+	mode, err := h.api.conversationMode(ctx, conv)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var chainHandle string
+	err = h.api.vaults.with(conv, func() (*thread.Coordinator, error) {
+		return h.api.openCoordinator(ctx, conv, nil, nil, false, userScreen{mode: mode})
+	}, func(coord *thread.Coordinator) error {
+		chainHandle, err = coord.ScreenChainAddress(ctx, 1, core.Address{0x0d, 0xce, 19: 0xaf})
+		return err
+	})
+	if err != nil || !strings.HasPrefix(chainHandle, "[EXT_ADDR_") {
+		t.Fatalf("chain address handle %q: %v", chainHandle, err)
+	}
+	pageHandle := seedExternalAddress(t, h, conv, core.Address{0x6a, 0xe4, 19: 0x51})
+
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		func(model.Request) (model.Outcome, error) {
+			return model.Outcome{Text: "You received tokens from " + chainHandle + ". The page lists " + pageHandle + "."}, nil
+		},
+	}}
+	if done := sendAndWait(t, h, conv, "What is my activity?", "ask"); done.State != "answered" {
+		t.Fatalf("ask turn = %+v", done)
+	}
+	got, err := h.api.GetConversation(ctx, GetConversationRequest{ConversationID: conv})
+	if err != nil {
+		t.Fatal(err)
+	}
+	last := got.Messages[len(got.Messages)-1]
+	if len(last.ExternalAddresses) != 1 || last.ExternalAddresses[0].Handle != pageHandle {
+		t.Fatalf("external addresses = %+v, want only the page address %s", last.ExternalAddresses, pageHandle)
+	}
+	_, err = h.api.PayExternalAddress(ctx, PayExternalAddressRequest{ConversationID: conv, Handle: chainHandle})
+	if code := apiErrorCode(err); code != "address_not_payable" {
+		t.Fatalf("click on a chain-read address: code %q (%v)", code, err)
+	}
+}

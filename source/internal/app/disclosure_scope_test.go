@@ -348,3 +348,48 @@ func TestCallTrackerFilesItsRequestsUnderTheCallAction(t *testing.T) {
 	h.api.paymentWork.close()
 	requireAllScoped(t, h.store, "call-tracked")
 }
+
+// Listing grants finishes a grant request that the wallet returned but no tracking finished,
+// such as one whose tracking an app restart cut (DA-151): the listing runs the same check as
+// TrackGrant, so the request does not stay returned forever.
+func TestListGrantsFinishesAReturnedRequest(t *testing.T) {
+	h := newTestHarness(t)
+	ctx := t.Context()
+	rp := activateFixtureRPC(t, h, fixtureNode(t))
+	owner := core.Address{0x11}
+	chainID := uint64(core.Anvil)
+	if err := h.store.SetWalletState(ctx, store.WalletState{Source: store.WalletSourceBridge, Address: owner, ReportedChainID: &chainID, UpdatedAtMs: 100}); err != nil {
+		t.Fatal(err)
+	}
+	keys, err := session.NewKeyManager(h.secrets)
+	if err != nil {
+		t.Fatal(err)
+	}
+	signer, err := h.api.executionStore.EnsureSessionDelegate(ctx, keys, core.Anvil, owner)
+	if err != nil {
+		t.Fatal(err)
+	}
+	units := core.UnitsFromUint64(100)
+	expiry := uint64(h.clock().Add(24 * time.Hour).Unix())
+	terms := build.Grant{Owner: owner, Session: signer, Recipients: []core.Address{{3}}, Total: units, Start: 1, Expiry: expiry, Nonce: &units, Salt: &units}
+	const opID = "00000000000000000000000000000003"
+	if err := h.api.executionStore.BindGrantRequest(ctx, rp, executionstore.GrantRequest{
+		OperationID: opID, ExpiresAtMs: h.clock().Add(time.Hour).UnixMilli(),
+		Approval: executionstore.GrantApproval{Grant: terms, RiskHash: [32]byte{4}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.api.executionStore.RememberGrantResult(ctx, executionstore.GrantResult{
+		OperationID: opID, Status: executionstore.GrantReturned, ChainID: core.Anvil, Owner: owner, Returned: json.RawMessage(`{"context":"0x00"}`),
+	}, h.clock().UnixMilli()); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = h.api.ListGrants(ctx, ListGrantsRequest{})
+	got, err := h.api.executionStore.GrantRequestByID(ctx, opID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Status == executionstore.GrantReturned {
+		t.Fatalf("listing grants left the returned request unchecked: %+v", got.Status)
+	}
+}

@@ -412,3 +412,30 @@ func TestOpenLinkDeclinedDoesNotPersistVaultHandle(t *testing.T) {
 		t.Fatalf("declined link reached dialog (%d) or network", len(h.prompter.confirmReqs))
 	}
 }
+
+// A link the user typed reaches the model as [URL_N]. web_open_link given that handle fetches
+// the page, as web_fetch_page would, instead of asking the user for the link again.
+func TestOpenLinkTakesTheHandleOfATypedLink(t *testing.T) {
+	h := newTestHarness(t)
+	setupHarnessCleanupRuntime(t, h, core.Sepolia, false, "")
+	site := &pageHop{pages: map[string]string{"eips.ethereum.org/EIPS/eip-1559": eip1559Page}}
+	h.api.fetchHopOverride = site
+	conv := newConversation(t, h)
+	var opened turn.Result
+	var handle string
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		func(req model.Request) (model.Outcome, error) {
+			handle = findHandlePrefix(lastUserText(req), "[URL_")
+			return memoryCall(webOpenLinkTool, `{"url":"`+handle+`"}`), nil
+		},
+		func(req model.Request) (model.Outcome, error) {
+			opened = lastToolResult(t, req)
+			return model.Outcome{Text: "Summary."}, nil
+		},
+	}}
+	sendAndWait(t, h, conv, "Open "+eip1559URL+" and summarize it", "open-handle")
+	var page fetchResult
+	if handle == "" || opened.Status != turn.StatusOK || json.Unmarshal(opened.Data, &page) != nil || page.Page != "[PAGE_1]" || !site.requested("eips.ethereum.org") {
+		t.Fatalf("handle %q, open link = %+v", handle, opened)
+	}
+}

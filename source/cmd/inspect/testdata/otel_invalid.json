@@ -77,7 +77,7 @@
                 {
                   "key": "verity.config_hash",
                   "value": {
-                    "stringValue": "b4e01d8bb7a9"
+                    "stringValue": "550c96267b10"
                   }
                 },
                 {
@@ -95,13 +95,13 @@
                 {
                   "key": "verity.prefix.reused_bytes",
                   "value": {
-                    "intValue": "18114"
+                    "intValue": "18792"
                   }
                 },
                 {
                   "key": "verity.prefix.reuse_ratio",
                   "value": {
-                    "doubleValue": 0.9658
+                    "doubleValue": 0.967
                   }
                 },
                 {
@@ -220,13 +220,13 @@
                 {
                   "key": "verity.request.bytes",
                   "value": {
-                    "intValue": "5973"
+                    "intValue": "6199"
                   }
                 },
                 {
                   "key": "verity.prefix.reused_bytes",
                   "value": {
-                    "intValue": "5838"
+                    "intValue": "6064"
                   }
                 }
               ]
@@ -431,13 +431,13 @@
                 {
                   "key": "verity.request.bytes",
                   "value": {
-                    "intValue": "6303"
+                    "intValue": "6529"
                   }
                 },
                 {
                   "key": "verity.prefix.reused_bytes",
                   "value": {
-                    "intValue": "5973"
+                    "intValue": "6199"
                   }
                 }
               ]
@@ -621,13 +621,13 @@
                 {
                   "key": "verity.request.bytes",
                   "value": {
-                    "intValue": "6480"
+                    "intValue": "6706"
                   }
                 },
                 {
                   "key": "verity.prefix.reused_bytes",
                   "value": {
-                    "intValue": "6303"
+                    "intValue": "6529"
                   }
                 }
               ]

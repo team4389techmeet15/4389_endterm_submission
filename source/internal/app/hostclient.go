@@ -29,6 +29,9 @@ var (
 	// ErrHelperHostBusy means the host serves another lease, or a lease that
 	// ended and the host has not exited yet.
 	ErrHelperHostBusy = errors.New("the helper host serves another lease")
+	// ErrNoHelperHost means this build carries no helper host, for example a
+	// development build that runs outside an app bundle. Restart cannot help.
+	ErrNoHelperHost = errors.New("this build has no helper host")
 
 	errHostClientClosed = errors.New("the helper host connection is closed")
 	errHostProtocol     = errors.New("the helper host answered out of protocol")

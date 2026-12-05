@@ -193,3 +193,64 @@ func TestScanApprovalsRefusesLogsOfAnotherTokenOrOwner(t *testing.T) {
 		}
 	}
 }
+
+// ownerLogNode answers eth_getLogs with its raw logs, all at block 10, and records each filter.
+type ownerLogNode struct {
+	logs    []map[string]any
+	filters []map[string]any
+}
+
+func (n *ownerLogNode) Call(_ context.Context, _ string, args ...any) (json.RawMessage, error) {
+	filter := args[0].(map[string]any)
+	n.filters = append(n.filters, filter)
+	from, _ := strconv.ParseUint(strings.TrimPrefix(filter["fromBlock"].(string), "0x"), 16, 64)
+	to, _ := strconv.ParseUint(strings.TrimPrefix(filter["toBlock"].(string), "0x"), 16, 64)
+	out := []map[string]any{}
+	if from <= 10 && 10 <= to { // every log of this node is at block 10
+		out = n.logs
+	}
+	return json.Marshal(out)
+}
+
+func ownerLog(token core.Address, topics ...string) map[string]any {
+	return map[string]any{
+		"address": token.LowerHex(), "topics": topics, "data": "0x" + strings.Repeat("0", 63) + "1", "blockNumber": "0xa",
+		"transactionHash": "0x" + strings.Repeat("ab", 32), "transactionIndex": "0x0", "blockHash": "0x" + strings.Repeat("cd", 32),
+		"logIndex": "0x0", "removed": false,
+	}
+}
+
+// The any-token scan (DA-146) asks with no address, keeps each ERC-20 Approval once, and
+// skips what any contract may emit that is not one; a log for another owner still means
+// the node answered wrong.
+func TestScanOwnerApprovals(t *testing.T) {
+	approval := "0x" + hex.EncodeToString(registry.TopicApproval[:])
+	a, b, c, spender := core.Address{0xa1}, core.Address{0xb1}, core.Address{0xc1}, core.Address{0x51}
+	badData := ownerLog(c, approval, word(scanOwner), word(spender))
+	badData["data"] = "0x01"
+	node := &ownerLogNode{logs: []map[string]any{
+		ownerLog(a, approval, word(scanOwner), word(spender)),
+		ownerLog(a, approval, word(scanOwner), word(spender)),
+		ownerLog(b, approval, word(scanOwner), word(spender), "0x"+strings.Repeat("0", 63)+"7"), // ERC-721 token ID
+		badData,
+	}}
+	got, err := ScanOwnerApprovals(t.Context(), passAt(100), node, scanOwner, 1, 20, 10)
+	if err != nil || !slices.Equal(got, []TokenApproval{{Token: a, Spender: spender}}) {
+		t.Fatalf("pairs = %+v, %v", got, err)
+	}
+	if len(node.filters) != 2 {
+		t.Fatalf("filters = %d, want 2 windows", len(node.filters))
+	}
+	for _, f := range node.filters {
+		if _, named := f["address"]; named {
+			t.Fatalf("filter names a token: %v", f)
+		}
+	}
+	wrong := &ownerLogNode{logs: []map[string]any{ownerLog(a, approval, word(core.Address{0x0e}), word(spender))}}
+	if _, err := ScanOwnerApprovals(t.Context(), passAt(100), wrong, scanOwner, 1, 20, 10); !errors.Is(err, read.ErrInconsistent) {
+		t.Fatalf("another owner: err = %v", err)
+	}
+	if _, err := ScanOwnerApprovals(t.Context(), passAt(10), node, scanOwner, 1, 20, 10); !errors.Is(err, ErrRefused) {
+		t.Fatalf("above the head: err = %v", err)
+	}
+}

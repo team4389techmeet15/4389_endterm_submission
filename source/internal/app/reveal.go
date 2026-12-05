@@ -615,8 +615,16 @@ func (a *API) revealMessages(ctx context.Context, convID string, msgs []store.Me
 	return views
 }
 
-// externalAddresses lists the distinct [EXT_ADDR_N] handles of text that resolve to an
-// address, in order of first mention.
+// payableExternal reports whether a reply may offer "Pay this address" for an external
+// address (DA-145): only one from an attached document or a fetched page. An address the
+// app read from the chain (activity, balances, token contracts) is a counterparty, not a
+// payee, and a poisoning sender is one of them.
+func payableExternal(e vault.Entry) bool {
+	return e.Kind == vault.KindAddress && e.TrustClass != vault.TrustTrusted && e.SourceOrigin == vault.OriginWeb
+}
+
+// externalAddresses lists the distinct [EXT_ADDR_N] handles of text that resolve to a
+// payable address (payableExternal), in order of first mention.
 func externalAddresses(text string, src revealSource) []ExternalAddressView {
 	if src.lookup == nil {
 		return nil
@@ -629,7 +637,7 @@ func externalAddresses(text string, src revealSource) []ExternalAddressView {
 		}
 		seen[handle] = true
 		e, ok := src.lookup(handle)
-		if !ok || e.Kind != vault.KindAddress || e.TrustClass == vault.TrustTrusted {
+		if !ok || !payableExternal(e) {
 			continue
 		}
 		addr, err := e.Address()

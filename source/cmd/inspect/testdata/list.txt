@@ -1,4 +1,4 @@
-database migration 72, diagnostics yes; 13 turns, newest first
+database migration 75, diagnostics yes; 13 turns, newest first
 turn                                   conversation                           #   state     class     first signal                       model        profile        mode
 turn_97b7e2db799e2b79e65f418b42a7d305  conv_2e7d2c03a9507ae265ecf5b5356885a5  1   answered  harness   config_unverified                  test-model   hosted_native  hosted_strict
 turn_c071cf5f5ed6f884cc70155b6f05f755  conv_3e23e8160039594a33894f6564e1b134  5   running   none      -                                  local-model  local_json     local_standard

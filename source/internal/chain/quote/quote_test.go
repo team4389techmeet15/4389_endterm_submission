@@ -799,3 +799,46 @@ func TestQuoteUsesPinnedHead(t *testing.T) {
 		}
 	}
 }
+
+// getAmountsIn(1686227087, [WETH, USDC]): 1686227087 USDC units out.
+const castAmountsIn = "1f00ca74" +
+	"000000000000000000000000000000000000000000000000000000006481c88f" +
+	"0000000000000000000000000000000000000000000000000000000000000040" +
+	"0000000000000000000000000000000000000000000000000000000000000002" +
+	"000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2" +
+	"000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
+func TestV2AmountsIn(t *testing.T) {
+	router := addr(t, testV2Router)
+	call := scriptedCall{router, castAmountsIn}
+	path := [2]core.Address{addr(t, testWETH), addr(t, testUSDC)}
+	out := units(t, "1686227087")
+	s := &scriptedCaller{t: t, answers: map[scriptedCall]func() ([]byte, error){
+		call: func() ([]byte, error) { return words(t, "32", "2", "1000000000000000000", "1686227087"), nil },
+	}}
+	got, err := V2AmountsIn(context.Background(), s, router, out, path)
+	if err != nil || got != units(t, "1000000000000000000") {
+		t.Fatalf("V2AmountsIn = %s, %v", got, err)
+	}
+	for name, answer := range map[string]func() ([]byte, error){
+		"reverted":   func() ([]byte, error) { return nil, errReverted },
+		"zero input": func() ([]byte, error) { return words(t, "32", "2", "0", "1686227087"), nil },
+	} {
+		s.answers[call] = answer
+		if _, err := V2AmountsIn(context.Background(), s, router, out, path); !errors.Is(err, ErrNoRoute) {
+			t.Errorf("%s: err = %v, want ErrNoRoute", name, err)
+		}
+	}
+	for name, answer := range map[string][]byte{
+		"other amount out": words(t, "32", "2", "1000000000000000000", "1686227086"),
+		"three words":      words(t, "32", "2", "1000000000000000000"),
+	} {
+		s.answers[call] = func() ([]byte, error) { return answer, nil }
+		if _, err := V2AmountsIn(context.Background(), s, router, out, path); !errors.Is(err, ErrBadResponse) {
+			t.Errorf("%s: err = %v, want ErrBadResponse", name, err)
+		}
+	}
+	if _, err := V2AmountsIn(context.Background(), s, router, core.ZeroUnits(), path); !errors.Is(err, ErrInvalid) {
+		t.Fatalf("zero amount: err = %v, want ErrInvalid", err)
+	}
+}

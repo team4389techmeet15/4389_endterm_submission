@@ -1,6 +1,6 @@
 a=turn_3b066804f6d1d077173cfe4d06002e6a state=answered class=none b=turn_25e2b6b106523880e27763084ffa6a07 state=answered class=model
 diag class=none->model first=-->6 recovery=-->moved_on
-totals wall_ms=63->119 model_steps=2->4 tool_calls=1->3 prompt_tokens=200->600 output_tokens=16->25 prefix_reused_bytes=5661->29400 request_bytes=11499->30198 prefix_reuse_ratio=0.9697->0.9736 rpc_ms=5->10 model_ms=10->20
+totals wall_ms=63->119 model_steps=2->4 tool_calls=1->3 prompt_tokens=200->600 output_tokens=16->25 prefix_reused_bytes=5887->30304 request_bytes=11951->31102 prefix_reuse_ratio=0.9708->0.9743 rpc_ms=5->10 model_ms=10->20
 only_b repeated_call@6:get_balance model
 step pos=3 a=3:model:reply b=3:model:call
 step pos=4 a=- b=4:tool:get_balance:ok

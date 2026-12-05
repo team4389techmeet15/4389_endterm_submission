@@ -119,3 +119,25 @@ test("after an account switch the safety card shows nothing of the previous acco
   await expect(safety.getByText("Unknown delegation")).toHaveCount(0);
   await expect(safety.getByText("No delegation. Only your wallet can act for this account.")).toBeVisible();
 });
+
+test("a long amount stays inside the card and two warnings stand apart", async ({ page }) => {
+  await page.goto("/?state=payment-ens&shots=1&dialogs=accept&amount=0.00389761626044305&firstToo=1");
+  await page.locator('[data-chat="conv_gas"]').click();
+  const card = page.getByRole("region", { name: "Review transfer", exact: true });
+  await expect(card).toBeVisible();
+  const amount = card.locator(".amt");
+  const box = await card.boundingBox();
+  const label = await amount.locator(".review-amount").boundingBox();
+  expect(label!.x + label!.width).toBeLessThanOrEqual(box!.x + box!.width);
+  // The asset stays on the amount's line.
+  const input = await amount.locator("input").boundingBox();
+  const asset = await amount.locator(".review-amount > span:not(.visually-hidden)").boundingBox();
+  expect(Math.abs(asset!.y + asset!.height - (input!.y + input!.height))).toBeLessThan(8);
+  const first = await page.locator(".banner", { hasText: "First payment to this address" }).boundingBox();
+  const name = await page.locator(".banner", { hasText: "The name does not point back" }).boundingBox();
+  expect(Math.abs(name!.y - (first!.y + first!.height))).toBeGreaterThanOrEqual(10);
+  await page.locator(".banner").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/private/tmp/verity-review-warnings.png" });
+  await amount.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/private/tmp/verity-review-amount.png" });
+});

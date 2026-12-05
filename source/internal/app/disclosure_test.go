@@ -167,7 +167,7 @@ func balanceTurn(t *testing.T) (*testHarness, ChatDoneNotice) {
 	}))
 	t.Cleanup(provider.Close)
 	// The settings screen's connection test: a request outside any unit of work.
-	if _, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{Preset: "custom", BaseURL: provider.URL + "/v1", ModelID: "fixture"}); err != nil {
+	if _, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{Preset: "llama-server", BaseURL: provider.URL + "/v1", ModelID: "fixture"}); err != nil {
 		t.Fatalf("ProbeModelDraft: %v", err)
 	}
 	if err := h.store.UpsertModelConnection(ctx, store.ModelConnection{

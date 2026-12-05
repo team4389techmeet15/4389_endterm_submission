@@ -146,8 +146,8 @@ func TestNoteKeepsTypedTextAndRecallScreensIt(t *testing.T) {
 	if saved.Status != turn.StatusOK || !strings.Contains(string(saved.Data), `"note":"n1"`) {
 		t.Fatalf("save = %+v (%s)", saved, saved.Data)
 	}
-	if reqs := h.prompter.confirmReqs; len(reqs) == 0 || reqs[len(reqs)-1].Message != "Note: "+typed {
-		t.Fatalf("dialogs = %+v", h.prompter.confirmReqs)
+	if n := len(h.prompter.confirmReqs); n != 0 {
+		t.Fatalf("%d dialogs opened for a save the user asked for", n)
 	}
 	if notes, _ := h.store.ListMemoryNotes(ctx); len(notes) != 1 || notes[0].Text != typed || notes[0].Source != store.PrefSourceChat {
 		t.Fatalf("notes = %+v", notes)
@@ -366,7 +366,7 @@ func TestDeletedNoteIsGoneFromTheNextRecall(t *testing.T) {
 
 // memory_note refusals: a quote that is not a whole sentence of the user's message, a forget
 // the user did not ask for, a second write in a turn, a chat that read a page, and no dialog.
-// A declined save turns saves off for the chat, while a forget still works there.
+// In a chat without outside text a save runs without a dialog.
 func TestNoteRefusals(t *testing.T) {
 	ctx := t.Context()
 	h := notesHarness(t, false)
@@ -410,19 +410,15 @@ func TestNoteRefusals(t *testing.T) {
 	}
 	h.prompter.confirmAllow = false
 	run("Remember that my landlord is Ravi.", noteSave("my landlord is Ravi"), noteSave("my landlord is Ravi"))
-	if len(results) != 2 || results[0].Status != turn.StatusDeclined || results[1].Code != "one_memory_save_in_a_turn" {
-		t.Fatalf("a declined save, then a second write = %+v", results)
+	if len(results) != 2 || results[0].Status != turn.StatusOK || results[1].Code != "one_memory_save_in_a_turn" || len(h.prompter.confirmReqs) != 0 {
+		t.Fatalf("a save without a dialog, then a second write = %+v, dialogs %d", results, len(h.prompter.confirmReqs))
 	}
 	h.prompter.confirmAllow = true
-	run("Remember that my landlord is Ravi.", noteSave("my landlord is Ravi"))
-	if len(results) != 1 || results[0].Code != "memory_save_locked" {
-		t.Fatalf("a save after a decline = %+v", results)
-	}
 	run("Forget the note about rent.", forget)
 	if len(results) != 1 || results[0].Status != turn.StatusOK {
-		t.Fatalf("a forget after a declined save = %+v", results)
+		t.Fatalf("a forget = %+v", results)
 	}
-	if notes, _ := h.store.ListMemoryNotes(ctx); len(notes) != 0 {
+	if notes, _ := h.store.ListMemoryNotes(ctx); len(notes) != 1 || notes[0].Text != "my landlord is Ravi" {
 		t.Fatalf("notes = %+v", notes)
 	}
 
@@ -439,16 +435,16 @@ func TestNoteRefusals(t *testing.T) {
 	sendAndWait(t, h, tainted, "What does the page say about fees?", "taint")
 	results = nil
 	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
-		func(model.Request) (model.Outcome, error) { return noteSave("my landlord is Ravi"), nil },
+		func(model.Request) (model.Outcome, error) { return noteSave("my dentist is Asha"), nil },
 		func(req model.Request) (model.Outcome, error) {
 			collect(req)
 			return model.Outcome{Text: "Use the Memory screen."}, nil
 		},
 	}}
 	h.prompter.confirmReqs = nil
-	sendAndWait(t, h, tainted, "Remember that my landlord is Ravi.", "after-page")
+	sendAndWait(t, h, tainted, "Remember that my dentist is Asha.", "after-page")
 	if len(results) != 1 || results[0].Status != turn.StatusOK || len(h.prompter.confirmReqs) != 1 ||
-		h.prompter.confirmReqs[0].Message != "Note: my landlord is Ravi" || !strings.HasPrefix(h.prompter.confirmReqs[0].Detail, "This chat holds text from a web page") {
+		h.prompter.confirmReqs[0].Message != "Note: my dentist is Asha" || !strings.HasPrefix(h.prompter.confirmReqs[0].Detail, "This chat holds text from a web page") {
 		t.Fatalf("a note in a tainted chat = %+v, dialogs %+v", results, h.prompter.confirmReqs)
 	}
 
@@ -536,5 +532,29 @@ func TestNoteSaveChecksDuplicateAndLimitBeforeDialog(t *testing.T) {
 	}
 	if len(h.prompter.confirmReqs) != 0 {
 		t.Fatalf("full save opened dialog: %+v", h.prompter.confirmReqs)
+	}
+}
+
+// A note the user asks for by clicking an answer (DA-150) quotes a whole sentence they typed
+// in the message that led to the question, and is saved only after a dialog that shows it.
+// A sentence that is not in that message is still refused.
+func TestNoteFromAClickedAnswer(t *testing.T) {
+	f := newAskFixture(t, false,
+		func(model.Request) (model.Outcome, error) {
+			return askOutcome("Pay it now, or remember it?", "choice", "Pay now", "Remember it only"), nil
+		},
+		func(model.Request) (model.Outcome, error) { return noteSave("Someone else wrote this"), nil },
+		func(model.Request) (model.Outcome, error) { return noteSave("All my rent goes to Charlie"), nil },
+		reply("Saved."),
+	)
+	f.h.prompter.confirmAllow = true
+	sendAndWait(t, f.h, f.conv, "My rent is due soon. All my rent goes to Charlie.", "req-note-click")
+	f.click(t, f.open(t).ID, 1)
+	notes, err := f.h.store.ListMemoryNotes(t.Context())
+	if err != nil || len(notes) != 1 || notes[0].Text != "All my rent goes to Charlie" {
+		t.Fatalf("notes = %+v, %v", notes, err)
+	}
+	if c := f.h.prompter.lastConfirm(); c.Title != "Save to memory?" || !strings.Contains(c.Detail, "You chose to remember this") {
+		t.Fatalf("dialog = %+v", c)
 	}
 }

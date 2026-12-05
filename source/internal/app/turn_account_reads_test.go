@@ -1,6 +1,7 @@
 package app
 
 import (
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"math/big"
@@ -42,12 +43,19 @@ type accountWorld struct {
 	deployedAt map[core.Address]uint64
 	// code, when it holds an address, is that account's code at the head.
 	code map[core.Address]string
+	// txBlocks, when set, are the blocks of the owner's transactions in nonce order: the
+	// transaction count at a block is how many are at or below it (DA-148). receipts holds the
+	// Approval logs of a block's receipts.
+	txBlocks []uint64
+	receipts map[uint64][]approvalAt
 	// ens holds the names of the fake Universal Resolver.
 	ens map[string]ensRecord
 
 	mu      sync.Mutex
 	methods []string
 	filters []map[string]json.RawMessage
+	// anyFilters are the eth_getLogs filters that name no token: the any-token scan (DA-146).
+	anyFilters []map[string]json.RawMessage
 }
 
 var accountOwner = core.Address{0x32}
@@ -100,6 +108,15 @@ func (w *accountWorld) serve(t *testing.T) *httptest.Server {
 		switch req.Method {
 		case "eth_chainId":
 			out = chainID.Hex()
+		case "eth_blockNumber":
+			// The number of the head block the fake serves.
+			var head struct {
+				Number string `json:"number"`
+			}
+			w.mu.Lock()
+			_ = json.Unmarshal(w.head, &head)
+			w.mu.Unlock()
+			out = head.Number
 		case "eth_getBlockByNumber":
 			w.mu.Lock()
 			out = w.head
@@ -110,6 +127,28 @@ func (w *accountWorld) serve(t *testing.T) *httptest.Server {
 		case "eth_getTransactionCount":
 			// A call tracker started by a revoke reads the sender's nonce.
 			out = "0x4"
+			var block string
+			if w.txBlocks != nil && len(req.Params) > 1 && json.Unmarshal(req.Params[1], &block) == nil {
+				if n, err := hexutil.DecodeUint64(block); err == nil {
+					count := 0
+					for _, b := range w.txBlocks {
+						if b <= n {
+							count++
+						}
+					}
+					out = hexutil.EncodeUint64(uint64(count))
+				}
+			}
+		case "eth_getBlockReceipts":
+			var block string
+			_ = json.Unmarshal(req.Params[0], &block)
+			n, _ := hexutil.DecodeUint64(block)
+			var logs []any
+			for _, ap := range w.receipts[n] {
+				logs = append(logs, map[string]any{"address": ap.token.LowerHex(), "data": "0x" + strings.Repeat("0", 63) + "1", "blockNumber": block,
+					"topics": []string{"0x" + hex.EncodeToString(registry.TopicApproval[:]), topicWord(accountOwner), topicWord(ap.spender)}})
+			}
+			out = []any{map[string]any{"logs": logs}}
 		case "eth_getCode":
 			out = "0x6080"
 			var addr, block string
@@ -128,12 +167,19 @@ func (w *accountWorld) serve(t *testing.T) *httptest.Server {
 			var filter map[string]json.RawMessage
 			_ = json.Unmarshal(req.Params[0], &filter)
 			w.mu.Lock()
-			w.filters = append(w.filters, filter)
+			if _, named := filter["address"]; named {
+				w.filters = append(w.filters, filter)
+			} else {
+				w.anyFilters = append(w.anyFilters, filter)
+			}
 			w.mu.Unlock()
 			if w.logs == nil {
 				out = []any{}
 			} else {
 				out = w.logs(t, filter)
+			}
+			if e, ok := out.(logsFailure); ok {
+				out, rpcErr = nil, e
 			}
 		case "eth_call":
 			var call struct{ To, Data string }

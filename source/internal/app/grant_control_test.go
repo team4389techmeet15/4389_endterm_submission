@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"accesslayer/internal/attempt"
 	"accesslayer/internal/chain/build"
@@ -508,5 +509,56 @@ func TestGrantUsageUsesVerifiedAvailability(t *testing.T) {
 	state.Available = core.Units{}
 	if usage := grantUsageView(g, state); usage == nil || usage.Spent != "25" || usage.Remaining != "0" {
 		t.Fatalf("exhausted usage = %+v", usage)
+	}
+}
+
+// A second grant's revoke while the first one's wallet request holds the nonce waits in the
+// queue with no dialog, and opens with its own dialog once the first one ends.
+func TestSecondRevokeWaitsForTheNonce(t *testing.T) {
+	h := grantFixture(t)
+	h.api.paymentWork.sequenceDelay = time.Millisecond
+	first := seedGrant(t, h, "grant-first", false, true, core.Address{0x34})
+	second := seedGrant(t, h, "grant-second", false, true, core.Address{0x35})
+	bridge := &grantBridge{}
+	h.api.actionBridge = bridge
+	h.prompter.confirmAllow = true
+	out, err := h.api.RevokeGrant(t.Context(), RevokeGrantRequest{GrantID: first.ID})
+	if err != nil || out.Queued {
+		t.Fatalf("first revoke = %+v, %v", out, err)
+	}
+	queued, err := h.api.RevokeGrant(t.Context(), RevokeGrantRequest{GrantID: second.ID})
+	if err != nil || !queued.Queued || queued.Operation.OperationID != "" {
+		t.Fatalf("second revoke = %+v, %v", queued, err)
+	}
+	if n := len(h.prompter.confirmReqs); n != 1 {
+		t.Fatalf("the dialog opened %d times before the nonce was free", n)
+	}
+	// The first request ends without a transaction, which frees its nonce.
+	action, err := h.api.executionStore.GetCallAction(t.Context(), out.ActionID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ended := action
+	ended.State, ended.Active = string(attempt.NotSent), false
+	if err := h.api.executionStore.ApplyCallAction(t.Context(), action, ended); err != nil {
+		t.Fatal(err)
+	}
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		bridge.mu.Lock()
+		n := len(bridge.disables)
+		bridge.mu.Unlock()
+		if n == 2 {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("the queued revoke opened %d wallet requests in all", n)
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	bridge.mu.Lock()
+	defer bridge.mu.Unlock()
+	if got := bridge.disables[1].Terms.Recipient; got != (core.Address{0x35}).Checksum() {
+		t.Fatalf("the queued revoke opened for %s", got)
 	}
 }

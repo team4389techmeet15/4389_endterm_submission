@@ -62,14 +62,14 @@ func TestContactAssetIsSavedAfterTheDialogAndShownWhenTheContactIsNamed(t *testi
 	if saved.Status != turn.StatusOK || !strings.Contains(string(saved.Data), `"key":"contact_asset","contact":"`+handle+`","value":"USDC"`) {
 		t.Fatalf("save = %+v %s", saved, saved.Data)
 	}
-	// The contact's own save dialog came first; the memory save asked once.
+	// The memory save runs without a dialog in a chat without outside text.
 	var saves []ConfirmRequest
 	for _, r := range h.prompter.confirmReqs {
 		if r.Title == "Save to memory?" {
 			saves = append(saves, r)
 		}
 	}
-	if len(saves) != 1 || saves[0].Message != "Pay Ram in USDC" || !strings.Contains(saves[0].Detail, ram.Checksum()) {
+	if len(saves) != 0 {
 		t.Fatalf("memory dialogs = %+v", saves)
 	}
 	assets, err := h.store.ContactAssets(t.Context())
@@ -339,8 +339,8 @@ func TestContactAssetAcceptsPastedAddressOfSavedContact(t *testing.T) {
 			saves = append(saves, r)
 		}
 	}
-	if len(saves) != 1 || saves[0].Message != "Pay Bob (sister) in USDC" || !strings.Contains(saves[0].Detail, bob.Checksum()) {
-		t.Fatalf("memory dialog = %+v", saves)
+	if len(saves) != 0 {
+		t.Fatalf("memory dialogs = %+v", saves)
 	}
 
 	// Turn 3 in the same chat: pasting Bob's address surfaces contact_assets in [Environment].

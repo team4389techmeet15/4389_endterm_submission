@@ -89,6 +89,9 @@ var shippedMigrations = map[string]string{
 	"0070_conversation_hosts.sql":      "9f97445715001c84306082c77d35c17e22c4dfe30e4a59f3163167567bc129cb",
 	"0071_payment_offers.sql":          "3d9e3ce9b6cb18653549bb18c4448dbacf755c9bd10e5b1060872f684da1051b",
 	"0072_watch_activity_fee.sql":      "755c23365400b7bdcde4b1628a266aef745a410e3302e8d9b3383d5589547353",
+	"0073_railgun_chat_events.sql":     "f20a55673b7dea492508047ce8518d47ed302499d69c993f1f482214c804934c",
+	"0074_owner_approvals.sql":         "09e081613ce567637535b3cb096feff1d728898d9b56f368ab1c62037efa7881",
+	"0075_owner_nonce_walks.sql":       "8fcabd5b34695fb4dc0a04e4af010b0c81ae5c91472c3f9941f0a40d2d4972f7",
 }
 
 func TestShippedMigrationsAreUnchanged(t *testing.T) {

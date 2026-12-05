@@ -147,3 +147,9 @@ func (r UserResult) RawSpan(start, end int) (int, int, bool) {
 	}
 	return rs, re, true
 }
+
+// RawMap returns a copy of the map from each byte offset of Text, and its end, to an offset
+// in the raw input, so a caller can keep the typed text of a turn with its mapping (DA-150).
+func (r UserResult) RawMap() []int {
+	return append([]int(nil), r.toRaw...)
+}

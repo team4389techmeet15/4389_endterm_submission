@@ -257,3 +257,29 @@ func TestSendCallsRefusesBadBatch(t *testing.T) {
 		t.Fatalf("target check saw %v", seen)
 	}
 }
+
+// An upgrade batch carries only calls that move nothing: each goes to the signer's own
+// account with no value and no data. Any value, data, other target or mixed kind is refused.
+func TestUpgradeBatchMovesNothing(t *testing.T) {
+	from := core.Address{0x90, 19: 0x06}
+	if _, payload, err := validateSendBatchRequest(SendBatchRequest{From: from.Checksum(), ChainID: core.Sepolia, Calls: UpgradeCalls(from)}); err != nil || len(payload.Calls) != MinBatchCalls {
+		t.Fatalf("upgrade batch refused: %v", err)
+	}
+	other := core.Address{0x11, 19: 0x11}
+	for name, edit := range map[string]func([]BatchCallSpec){
+		"value":     func(c []BatchCallSpec) { c[0].ValueWei = core.UnitsFromUint64(1) },
+		"data":      func(c []BatchCallSpec) { c[1].Data = []byte{0xde, 0xad, 0xbe, 0xef} },
+		"target":    func(c []BatchCallSpec) { c[0].To = other.Checksum() },
+		"recipient": func(c []BatchCallSpec) { c[0].Summary.Recipient = other.Checksum() },
+		"amount":    func(c []BatchCallSpec) { c[0].Summary.Amount = "1" },
+		"mixed": func(c []BatchCallSpec) {
+			c[1] = BatchCallSpec{To: other.Checksum(), ValueWei: core.UnitsFromUint64(1), Summary: CallSummary{Kind: "eth", Asset: "ETH", Recipient: other.Checksum(), Amount: "1", Decimals: 18}}
+		},
+	} {
+		calls := UpgradeCalls(from)
+		edit(calls)
+		if _, _, err := validateSendBatchRequest(SendBatchRequest{From: from.Checksum(), ChainID: core.Sepolia, Calls: calls}); err == nil {
+			t.Errorf("%s: an upgrade batch that moves something was accepted", name)
+		}
+	}
+}

@@ -295,9 +295,9 @@ func (a *API) CaptureSecret(ctx context.Context, req CaptureSecretRequest) (Capt
 		}
 	case secretKindRPCURL:
 		prompt = SecretPromptRequest{
-			Title:        "Enter your RPC URL",
-			Message:      "A Sepolia endpoint or a local Anvil node. RPC URLs often contain an API key, so Access Layer shows only the origin and stores the full URL in the macOS Keychain when you activate it.",
-			Placeholder:  "https://... or http://127.0.0.1:8545",
+			Title:        "Enter the network address",
+			Message:      "Paste the address your network provider gave you. It may contain an access key, so the app keeps it in your Keychain and shows only its start.",
+			Placeholder:  "https://...",
 			ConfirmLabel: "Use URL",
 			CancelLabel:  "Cancel",
 		}
@@ -420,9 +420,6 @@ func (c *resolvedModelCandidate) wipe() {
 // fallback to active/saved credentials (DA-06 rule 3).
 func (a *API) resolveModelCandidate(req ModelDraftRequest, requireModelID bool) (*resolvedModelCandidate, error) {
 	presetID := strings.ToLower(strings.TrimSpace(req.Preset))
-	if presetID == "" {
-		presetID = "custom"
-	}
 	preset, ok := openai.PresetByID(presetID)
 	if !ok {
 		return nil, NewError("invalid_params", "unknown model preset")
@@ -1097,9 +1094,6 @@ func (a *API) TestRPCDraft(ctx context.Context, req RPCDraftRequest) (TestRPCDra
 	if err := a.requireStore(); err != nil {
 		return TestRPCDraftResponse{}, err
 	}
-	if err := a.requirePrompter(); err != nil {
-		return TestRPCDraftResponse{}, err
-	}
 	chainID := core.ChainID(req.ChainID)
 	if err := chainID.Validate(); err != nil {
 		return TestRPCDraftResponse{}, mapChainAPIError(err)
@@ -1128,20 +1122,8 @@ func (a *API) TestRPCDraft(ctx context.Context, req RPCDraftRequest) (TestRPCDra
 	a.draftMu.Unlock()
 	defer secrets.Wipe(rawURLBytes)
 
-	confirmed, cErr := a.prompter.Confirm(ctx, ConfirmRequest{
-		Title:        "Test this RPC?",
-		Message:      "Access Layer will read the latest block and check the chain ID.",
-		Detail:       fmt.Sprintf("Chain: %s (%d)\nServer: %s", chainID.Name(), uint64(chainID), safeOrigin),
-		ConfirmLabel: "Test",
-		CancelLabel:  "Cancel",
-	})
-	if cErr != nil {
-		return TestRPCDraftResponse{}, NewError("prompt_failed", "confirmation dialog failed")
-	}
-	if !confirmed {
-		return TestRPCDraftResponse{}, NewError("canceled", "RPC test canceled")
-	}
-
+	// No dialog: the user just typed this address into the secure prompt, and only a read
+	// is sent. Using the network still needs its own confirmation (rpcActivationConfirm).
 	probeRes, err := a.probeRPCURL(ctx, rawURLBytes, safeOrigin, chainID)
 	if err != nil {
 		return TestRPCDraftResponse{}, err
@@ -1201,22 +1183,27 @@ func (a *API) probeRPCURL(ctx context.Context, rawURL []byte, safeOrigin string,
 // rpcActivationConfirm is the native dialog before a network is saved or made active (DA-06).
 // A notice, when given, says what the provider sees, so the page cannot leave it out.
 func rpcActivationConfirm(chainID core.ChainID, safeOrigin string, st store.Settings, profileID string, setActive bool, notice string) ConfirmRequest {
-	message := "It is saved without becoming the active RPC."
+	message := "It is saved, but the app keeps using the current network."
 	if setActive {
 		if st.ActiveRPCID != "" && st.ActiveRPCID != profileID {
-			message = "Balances will be read through it instead of the current RPC."
+			message = "The app will read your balances from this server instead of the current one."
 		} else {
-			message = "Balances will be read through it."
+			message = "The app will read your balances from this server."
 		}
 	}
 	if notice != "" {
 		message += " " + notice
 	}
+	// The ID stays so the person confirms the exact chain; the name is the one the app shows.
+	name := chainID.Name()
+	if chainID == core.Anvil {
+		name = "Local test network"
+	}
 	return ConfirmRequest{
-		Title:        "Activate this RPC?",
+		Title:        "Use this network?",
 		Message:      message,
-		Detail:       fmt.Sprintf("Chain: %s (%d)\nServer: %s", chainID.Name(), uint64(chainID), safeOrigin),
-		ConfirmLabel: "Activate",
+		Detail:       fmt.Sprintf("Network: %s (ID %d)\nServer: %s", name, uint64(chainID), safeOrigin),
+		ConfirmLabel: "Use network",
 		CancelLabel:  "Cancel",
 	}
 }
@@ -1468,7 +1455,7 @@ type SetHeliosConsensusRequest struct {
 	URL       string `json:"url,omitempty"`
 }
 
-// SetHeliosConsensus saves the consensus server for "Check chain data on this Mac". Only a server on
+// SetHeliosConsensus saves the consensus server for "Verify chain data on this Mac". Only a server on
 // the named list is accepted, and nothing is picked for the user (design 6.3). The new choice takes
 // effect with new relay sessions and, when Helios has no cached checkpoint, a new checkpoint check.
 func (a *API) SetHeliosConsensus(ctx context.Context, req SetHeliosConsensusRequest) (GetStatusResponse, error) {
@@ -1719,6 +1706,13 @@ func mapChainAPIError(err error) *APIError {
 		return NewError("auth_failed", "RPC endpoint rejected authentication")
 	case errors.Is(err, rpc.ErrRateLimited):
 		return NewError("rate_limited", "RPC endpoint rate limit exceeded")
+	case providerRefused(err):
+		// An HTTP 400 or a disallowed request: the provider's own limit, not a fault (DA-147).
+		code := "rpc_http_error"
+		if errors.Is(err, rpc.ErrRemote) {
+			code = "rpc_remote_error"
+		}
+		return NewError(code, "Your network provider refused this request. Another provider in Settings may allow it.")
 	case errors.Is(err, rpc.ErrHTTPStatus):
 		return NewError("rpc_http_error", "RPC endpoint returned an unexpected HTTP error")
 	case errors.Is(err, rpc.ErrRemote):

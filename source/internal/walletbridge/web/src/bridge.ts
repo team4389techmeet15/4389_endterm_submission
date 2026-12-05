@@ -26,7 +26,7 @@ export interface CallSummary {
     | "eth" | "erc20" | "swap" | "approve" | "sell" | "trade" | "lend_approve" | "lend_supply" | "lend_withdraw"
     | "stake_submit" | "stake_approve" | "stake_wrap" | "stake_unwrap"
     | "flash_deploy" | "flash_arb" | "bridge_deposit" | "cctp_approve" | "cctp_burn" | "gmx_order" | "gmx_cancel"
-    | "weth_wrap"
+    | "weth_wrap" | "upgrade"
     | "lp_approve" | "lp_mint" | "lp_increase" | "lp_decrease" | "lp_collect" | "lp_burn"
     | "morpho_approve" | "morpho_vault_deposit" | "morpho_vault_withdraw" | "morpho_vault_redeem"
     | "morpho_supply" | "morpho_withdraw" | "morpho_collateral_supply" | "morpho_collateral_withdraw"
@@ -642,6 +642,14 @@ export function verifyCallAgainstSummary(fromHex: string, call: SessionCall, cha
     const ok = toNorm === weth && chain === 11155111 && expected !== null && valueWei === expected &&
       call.dataHex.toLowerCase() === "0xd0e30db0" && summary.asset === "WETH";
     return ok ? true : failPayloadCheck("weth_wrap", "call");
+  }
+  // An account upgrade call (EIP-7702 through an EIP-5792 atomic batch): it goes to the
+  // signer's own account with no value and no data, so it moves nothing. The wallet asks
+  // the user to switch to a smart account before it sends the batch.
+  if (summary.kind === "upgrade") {
+    const ok = toNorm === fromNorm && normalizeAddress(summary.recipient) === fromNorm &&
+      parseHexUint256(call.valueHex) === 0n && (call.dataHex === "" || call.dataHex === "0x") && summary.amount === "0";
+    return ok ? true : failPayloadCheck("upgrade", "call");
   }
   if (summary.kind === "gmx_cancel") {
     const h=call.dataHex.toLowerCase().slice(2);
@@ -1270,6 +1278,11 @@ function verifyTradeBatch(calls: SessionCall[], chain: number): boolean {
 }
 
 export function verifyBatchPairing(calls: SessionCall[], chain: number): boolean {
+  // An upgrade batch holds upgrade calls only, so no payment rides along with it.
+  const upgrades = calls.filter((c) => c.summary?.kind === "upgrade").length;
+  if (upgrades > 0) {
+    return upgrades === calls.length;
+  }
   if (!verifyStakeBatch(calls, chain) || !verifyCCTPBatch(calls, chain)) {
     return false;
   }
@@ -1318,7 +1331,7 @@ function extractBatchCallID(resp: unknown): string | null {
   return null;
 }
 
-function parseCallsStatus(
+export function parseCallsStatus(
   raw: unknown
 ): { state: "pending" | "confirmed" | "failed"; txHash?: string; errorCode?: string } {
   if (!raw || typeof raw !== "object") {
@@ -1348,7 +1361,8 @@ function parseCallsStatus(
         : { state: "failed", errorCode: "missing_batch_tx_hash" };
     }
     if (status >= 400) {
-      return { state: "failed", errorCode: `batch_status_${String(status)}` };
+      // A receipt's hash is the only proof the batch reached the chain.
+      return { state: "failed", errorCode: `batch_status_${String(status)}`, txHash: firstHash };
     }
   }
   if (typeof status === "string") {
@@ -1575,6 +1589,8 @@ async function runBridge(): Promise<void> {
       opMetaEl.textContent = `Requested action: Approve and trade ${t.amount} base units of ${t.asset} for at least ${t.minOut ?? "?"} base units of ${t.assetOut ?? "?"} in one atomic batch on ${session.targetChainName ?? "configured chain"}`;
     } else if (session.kind === "sign_call" && session.signCall) {
       opMetaEl.textContent = `Requested action: Sign one contract call on ${session.targetChainName ?? "configured chain"}`;
+    } else if (session.kind === "send_batch" && session.sendBatch && session.sendBatch.calls.every((c) => c.summary.kind === "upgrade")) {
+      opMetaEl.textContent = `Requested action: Switch your account to a smart account (EIP-7702) on ${session.targetChainName ?? "configured chain"}. The calls send nothing.`;
     } else if (session.kind === "send_batch" && session.sendBatch) {
       opMetaEl.textContent = `Requested action: Sign atomic batch (${String(session.sendBatch.calls.length)} payments) on ${session.targetChainName ?? "configured chain"}`;
     } else if (session.kind === "send_calls" && session.sendCalls && Array.isArray(session.sendCalls.calls)) {
@@ -1760,7 +1776,15 @@ async function runBridge(): Promise<void> {
         while (Date.now() < deadline) {
           const st = parseCallsStatus(await request("wallet_getCallsStatus", [id]).catch(() => null));
           if (st.state === "confirmed") { txHash = st.txHash; break; }
-          if (st.state === "failed") { await fail("error", "railgun_tx_reverted", "The Railgun transaction failed on chain."); return; }
+          if (st.state === "failed") {
+            // Only a receipt with a hash shows the batch reached the chain; a wallet can answer
+            // 500 for a batch it failed before asking, with no receipt.
+            const onChain = !!st.txHash;
+            if (st.txHash) setDetail(st.txHash);
+            await fail("error", onChain ? "railgun_tx_reverted" : "railgun_batch_not_sent",
+              onChain ? "The Railgun transaction failed on chain." : "Your wallet did not put the transaction on chain.");
+            return;
+          }
           await new Promise((resolve) => window.setTimeout(resolve, 3000));
         }
       }
@@ -2552,7 +2576,13 @@ async function runBridge(): Promise<void> {
         return;
       }
 
-      await sendAtomicCalls(batchReq.from, targetChainId, targetChainHex, batchReq.calls, {
+      const upgrade = batchReq.calls.every((c) => c.summary.kind === "upgrade");
+      await sendAtomicCalls(batchReq.from, targetChainId, targetChainHex, batchReq.calls, upgrade ? {
+        unsupportedStatus: "This wallet cannot switch to a smart account on this network.",
+        unsupportedDetail: "Nothing was sent. The wallet reports no atomic batches here, so it offers no EIP-7702 upgrade.",
+        waitingDetail: "Accept the switch to a smart account in your wallet extension, then confirm the batch. It sends nothing.",
+        rejectedDetail: "The account was not switched.",
+      } : {
         unsupportedStatus: "Atomic batching is not supported by this wallet on this network.",
         unsupportedDetail: "No transactions were sent. You can approve each payment individually.",
         waitingDetail: `Confirm the atomic batch of ${String(batchReq.calls.length)} payments in your wallet extension.`,

@@ -965,6 +965,11 @@ export interface AllowanceView {
   incomplete: boolean;
   revokePending?: boolean;
   revokeActionId?: string;
+  /**
+   * An allowance on a token that is not listed (DA-146): token and amount are empty, the token
+   * is only its address, and it cannot be revoked here.
+   */
+  unverified?: boolean;
 }
 
 /** How far the Approval scan of one listed token reached. */
@@ -975,6 +980,8 @@ export interface AllowanceTokenView {
   /** The newest block the scan covers. A complete older range below the head still misses the blocks above it. */
   checkedToBlock?: number;
   notDeployed?: boolean;
+  /** Why this token could not be checked in this read (DA-147). */
+  failure?: "rate_limited" | "refused" | "unavailable";
 }
 
 export interface AllowanceList {
@@ -983,6 +990,18 @@ export interface AllowanceList {
   checkedAtBlock: number;
   allowances: AllowanceView[];
   tokens: AllowanceTokenView[];
+  /** How far the scan for approvals on any token reached (DA-146). */
+  unverified?: {
+    incomplete: boolean;
+    /** The provider does not allow the history search, so only the activity watcher's approvals count (DA-147). */
+    historyRefused?: boolean;
+    failed?: boolean;
+    skipped?: number;
+    scannedFromBlock: number;
+    checkedToBlock: number;
+  };
+  /** The walk of the wallet's own transactions for the approvals it sent (DA-148). */
+  walk?: { transactions: number; walked: number; complete: boolean; hasCode?: boolean; failure?: string };
   /** The scope of this read's requests, which its Record button opens. */
   recordId?: string;
 }
@@ -2843,7 +2862,7 @@ export const desktopAPI = {
   explainChainTransaction(req: { hash: string }): Promise<{ transactions: ChainTransaction[] }> {
     return invoke("ExplainChainTransaction", req);
   },
-  downloadPaymentReceipt(req: { id: string }): Promise<{ saved: boolean; openedInPreview?: boolean }> {
+  downloadPaymentReceipt(req: { id: string; includePrivateNote?: boolean }): Promise<{ saved: boolean; openedInPreview?: boolean }> {
     return invoke("DownloadPaymentReceipt", req);
   },
   /** Opens a PDF statement of the named rows, built from stored records only. */
@@ -2905,7 +2924,8 @@ export const desktopAPI = {
   requestGrant(req: { kind?: "x402"; asset: string; recipient: string; amount: string; periodSeconds?: number; expiresAt: number }): Promise<{ operation?: WalletOperationInfo }> {
     return invoke("RequestGrant", req);
   },
-  revokeGrant(req: { grantId: string }): Promise<{ operation: WalletOperationInfo; actionId: string }> {
+  /** queued: another wallet request holds the nonce, and the revoke opens after it (Go grant_revoke_queue.go). */
+  revokeGrant(req: { grantId: string }): Promise<{ operation?: WalletOperationInfo; actionId?: string; queued?: boolean }> {
     return invoke("RevokeGrant", req);
   },
   trackGrant(req: { operationId: string }): Promise<{ status: string; grant?: GrantView }> {

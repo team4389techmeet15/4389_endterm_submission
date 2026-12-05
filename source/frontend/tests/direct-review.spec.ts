@@ -70,3 +70,75 @@ test("one payment can be removed from a batch review and the rest are reviewed a
   await expect(review.getByRole("button", { name: "Discard all", exact: true })).toBeVisible();
   expect((await calls(page)).filter((m) => m === "DiscardPayment")).toHaveLength(1);
 });
+
+test("drafts that cannot share a batch are reviewed one at a time", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoApp(page, "payment-drafts", { sinkLock: true, params: { dialogs: "accept", opms: "300", noBatch: "1" } });
+  await page.locator('[data-chat="conv_gas"]').click();
+  const review = page.getByRole("region", { name: "Review transfer", exact: true });
+  // The first draft opens on its own instead of the batch error.
+  await expect(review.getByRole("button", { name: "Continue to wallet", exact: true })).toHaveText("Hold to confirm");
+  await expect(review.locator(".batch-recipient")).toHaveCount(0);
+  await expect(page.getByText("These payments cannot be combined")).toHaveCount(0);
+  await review.getByRole("button", { name: "Discard draft", exact: true }).click();
+  // The next draft, two calls of one draft, opens after it.
+  await expect(review.locator(".batch-recipient")).toHaveCount(2);
+  await expect(review.getByLabel("Amount for payment 1")).toHaveValue("0.02");
+});
+
+test("a bridge draft shows the review card with Discard draft and Hold to confirm", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoApp(page, "payment-call-draft", { sinkLock: true, params: { dialogs: "accept", opms: "300" } });
+  await page.locator('[data-chat="conv_gas"]').click();
+  await expect(page.locator(".xp-h")).toContainText("Review transaction");
+  const card = page.getByRole("region", { name: "D1 · Send USDC by Circle CCTP", exact: true });
+  await expect(card).toContainText("10 USDC");
+  await expect(card).toContainText("10 USDC on base_sepolia");
+  await expect(card).toContainText("2 wallet calls in one batch");
+  await expect(card.getByRole("button", { name: "Discard draft", exact: true })).toBeVisible();
+  const hold = card.getByRole("button", { name: "Continue to wallet", exact: true });
+  await expect(hold).toHaveText("Hold to confirm");
+  await page.screenshot({ path: "/private/tmp/verity-call-draft.png" });
+  await hold.press("Space", { delay: 1100 });
+  await expect.poll(async () => (await calls(page)).filter((m) => m === "ApproveDraft").length).toBe(1);
+  // The sent bridge is tracked like a transfer: its status, then its receipt.
+  await expect(page.locator(".payment-history-link, .xpane .pill").first()).toBeVisible();
+  await expect(page.locator(".xp-h")).toContainText("Succeeded", { timeout: 5000 });
+  await expect(page.locator(".xpane")).toContainText("0.000042 ETH");
+  await expect(page.locator(".xpane")).toContainText("10 USDC");
+  await expect(page.locator(".xpane")).not.toContainText("Payment drafts and receipts appear here");
+  await page.screenshot({ path: "/private/tmp/verity-call-receipt.png" });
+});
+
+test("a call draft that sends nothing heads with what it receives", async ({ page }) => {
+  await gotoApp(page, "payment-call-draft", { sinkLock: true, params: { dialogs: "accept", noSends: "1" } });
+  await page.locator('[data-chat="conv_gas"]').click();
+  const card = page.getByRole("region", { name: "D1 · Send USDC by Circle CCTP", exact: true });
+  await expect(card.locator(".amt > div > b")).toHaveText("9.900247 USDC");
+  await expect(card.locator(".amt > div > small")).toContainText("You receive");
+  await expect(card.locator(".rc-row", { hasText: "Receives" })).toHaveCount(0);
+  await page.screenshot({ path: "/private/tmp/verity-call-receives.png" });
+});
+
+test("after one call draft is sent, the other one stays reachable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoApp(page, "payment-call-draft", { sinkLock: true, params: { dialogs: "accept", opms: "300", twoCalls: "1" } });
+  await page.locator('[data-chat="conv_gas"]').click();
+  // D1 comes first, though D2 is newer.
+  const cards = page.locator(".xpane section.rcard");
+  await expect(cards.first()).toHaveAttribute("aria-label", "D1 · Send USDC by Circle CCTP");
+  await cards.first().getByRole("button", { name: "Continue to wallet", exact: true }).press("Space", { delay: 1100 });
+  // The chat keeps a card for D2, next to the sent D1's card.
+  await expect(page.locator(".txmini.ask")).toContainText("Review D2");
+  const sent = page.locator(".txmini:not(.ask)", { hasText: "10 USDC" }).first();
+  await expect(sent).toContainText("Confirmed", { timeout: 5000 });
+  // Opening the sent payment no longer hides D2: the panel has a way back to it.
+  await sent.click();
+  await expect(page.locator(".xp-h")).toContainText("Succeeded");
+  await page.getByRole("button", { name: "Review the draft that is still open" }).click();
+  await expect(page.getByRole("region", { name: /^D2 · / })).toBeVisible();
+  // The chat card opens it too.
+  await sent.click();
+  await page.locator(".txmini.ask").click();
+  await expect(page.getByRole("region", { name: /^D2 · / })).toBeVisible();
+});

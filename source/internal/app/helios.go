@@ -365,8 +365,13 @@ func (a *API) readEndpoint(ctx context.Context, cfg executionstore.ExecutionConf
 			st.State == "ready" && egress.ValidateLoopbackAddr(st.Addr) == nil {
 			return "http://" + st.Addr, "", true, nil
 		}
-		_, msg, _ := a.heliosRowState(cfg, profile.ChainID, snap)
-		return "", "", false, NewError("helios_not_ready", msg+" Nothing was read from the network.")
+		state, msg, _ := a.heliosRowState(cfg, profile.ChainID, snap)
+		code := "helios_not_ready"
+		if state == RowNeedsSetup {
+			// Waiting does not fix a missing or mismatched consensus server.
+			code = "helios_needs_setup"
+		}
+		return "", "", false, NewError(code, msg+" Nothing was read from the network.")
 	case cfg.HeliosMode == store.ModeOwn:
 		dest, err := egress.ValidateRPCURL(profileURL)
 		own := err == nil && profile.ChainID == core.Sepolia && dest.Class == egress.ClassLoopbackHTTP
@@ -380,7 +385,7 @@ func (a *API) readEndpoint(ctx context.Context, cfg executionstore.ExecutionConf
 // the sessions opened. No sentence names an address.
 func (a *API) heliosRowState(cfg executionstore.ExecutionConfig, chain core.ChainID, snap HostSnapshot) (RowState, string, bool) {
 	if _, picked := heliosServer(cfg); !picked {
-		return RowNeedsSetup, "Choose a consensus server to check chain data on this Mac.", false
+		return RowNeedsSetup, "Choose a consensus server to verify chain data on this Mac.", false
 	}
 	if chain != core.Sepolia {
 		return RowStopped, "Chain data is checked on this Mac only on the Sepolia test network.", false
@@ -389,24 +394,24 @@ func (a *API) heliosRowState(cfg executionstore.ExecutionConfig, chain core.Chai
 	if !ok {
 		switch a.helios.currentBlock() {
 		case heliosBlockTor:
-			return RowStarting, "The chain data check waits for Tor to be ready.", false
+			return RowStarting, "Chain data verification waits for Tor to be ready.", false
 		case heliosBlockKeychain:
-			return RowStopped, "The chain data check cannot read your network's address while the Keychain is locked. Unlock it, then restart the check.", true
+			return RowStopped, "Chain data verification cannot read your network's address while the Keychain is locked. Unlock it, then restart verification.", true
 		case heliosBlockRelay:
-			return RowStopped, "Access Layer could not connect the chain data check to your network. Quit and reopen Access Layer.", false
+			return RowStopped, "Access Layer could not connect chain data verification to your network. Quit and reopen Access Layer.", false
 		case heliosBlockUnreachable:
-			return RowStopped, "Access Layer could not reach the consensus server or your network to find where the chain data check starts. It tries again in a minute.", true
+			return RowStopped, "Access Layer could not reach the consensus server or your network to find where chain data verification starts. It tries again in a minute.", true
 		case heliosBlockMismatch:
-			return RowNeedsSetup, "The consensus server and your network disagree about the chain, so the chain data check did not start. Choose another consensus server or another network.", true
+			return RowNeedsSetup, "The consensus server and your network disagree about the chain, so chain data verification did not start. Choose another consensus server or another network.", true
 		}
-		return RowStarting, "The chain data check is starting.", false
+		return RowStarting, "Chain data verification is starting.", false
 	}
 	st := snap.Services[ServiceHelios]
 	switch st.State {
 	case "ready":
 		return RowReady, serviceMessage(ServiceHelios, st), true
 	case "starting", "off", "":
-		return RowStarting, "The chain data check is catching up with the network. It started " + sinceText(a.clock().Sub(sess.openedAt)) + ", and reads wait until it is done.", false
+		return RowStarting, "Chain data verification is catching up with the network. It started " + sinceText(a.clock().Sub(sess.openedAt)) + ", and reads wait until it is done.", false
 	}
 	return hostRowState(st.State), serviceMessage(ServiceHelios, st), st.State == "stopped"
 }

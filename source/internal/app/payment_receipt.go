@@ -15,6 +15,14 @@ type ReceiptSaver interface {
 	SaveReceipt(context.Context, string, string) (bool, error)
 }
 
+// DownloadPaymentReceiptRequest names a tracked payment. The local private note goes on the
+// receipt only when the user ticks the box for it (A-13: the note never leaves the machine
+// unless the user exports it themselves).
+type DownloadPaymentReceiptRequest struct {
+	ID                 string `json:"id"`
+	IncludePrivateNote bool   `json:"includePrivateNote,omitempty"`
+}
+
 type DownloadPaymentReceiptResponse struct {
 	Saved bool `json:"saved"`
 	// OpenedInPreview is set when the shell opened the receipt for the user to save
@@ -22,8 +30,9 @@ type DownloadPaymentReceiptResponse struct {
 	OpenedInPreview bool `json:"openedInPreview,omitempty"`
 }
 
-// DownloadPaymentReceipt exports stored public facts, never caller-supplied receipt content.
-func (a *API) DownloadPaymentReceipt(ctx context.Context, req PaymentIDRequest) (DownloadPaymentReceiptResponse, error) {
+// DownloadPaymentReceipt exports stored public facts, never caller-supplied receipt content,
+// and the stored private note only when the request opts in.
+func (a *API) DownloadPaymentReceipt(ctx context.Context, req DownloadPaymentReceiptRequest) (DownloadPaymentReceiptResponse, error) {
 	out := DownloadPaymentReceiptResponse{}
 	payments, err := a.ListPayments(ctx, ListPaymentsRequest{})
 	if err != nil {
@@ -43,6 +52,9 @@ func (a *API) DownloadPaymentReceipt(ctx context.Context, req PaymentIDRequest) 
 		if hash == "" || strings.IndexFunc(hash, func(r rune) bool { return !strings.ContainsRune("0123456789abcdefABCDEF", r) }) >= 0 {
 			return out, NewError("receipt_unavailable", "This receipt has no verified transaction hash.")
 		}
+		if !req.IncludePrivateNote {
+			receipt.PrivateNote = ""
+		}
 		name := "verity-receipt-" + hash + ".pdf"
 		if opener, ok := a.receiptSaver.(receiptOpener); ok {
 			out.Saved, err = opener.OpenReceipt(ctx, name, receiptDocument(receipt))
@@ -58,7 +70,8 @@ func (a *API) DownloadPaymentReceipt(ctx context.Context, req PaymentIDRequest) 
 	return out, NewError("receipt_unavailable", "A tracked receipt is not available for this payment yet.")
 }
 
-// paymentReceiptText includes only transaction facts that may appear on the downloaded receipt.
+// paymentReceiptText includes only transaction facts that may appear on the downloaded receipt,
+// and the private note when the caller left it on the view.
 func paymentReceiptText(r receiptView) string {
 	successful := receiptSuccessful(r)
 	lines := []string{"Verity", "PAYMENT RECEIPT", "", "Network: " + r.ChainID.Name(), "Status: " + r.Status}
@@ -106,5 +119,8 @@ func paymentReceiptText(r receiptView) string {
 		lines = append(lines, "Replacement: "+r.ReplacedBy)
 	}
 	lines = append(lines, r.LogFindings...)
+	if r.PrivateNote != "" {
+		lines = append(lines, "", "Private note: "+r.PrivateNote)
+	}
 	return strings.Join(append(lines, "", "Verify the transaction hash on a block explorer for this network."), "\n")
 }

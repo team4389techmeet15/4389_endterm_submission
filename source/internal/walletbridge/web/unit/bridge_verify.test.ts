@@ -1,7 +1,7 @@
 // Independent TypeScript walletbridge verification tests (VHA-013, VHA-014, VHA-040).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyCallAgainstSummary, verifyBatchPairing, describeTransferSummary, type SessionCall } from "../src/bridge";
+import { verifyCallAgainstSummary, verifyBatchPairing, describeTransferSummary, parseCallsStatus, type SessionCall } from "../src/bridge";
 import { verifyMorpho, verifyMorphoBatch } from "../src/morpho";
 
 const SEPOLIA = 11155111;
@@ -478,4 +478,25 @@ test("H-SURV-10: plain ETH and ERC-20 transfer summaries display verified amount
     };
     assert.equal(verifyCallAgainstSummary(FROM, badApprove, SEPOLIA), false);
   }
+});
+
+// An account upgrade call goes to the signer's own account with no value and no data, and an
+// upgrade batch holds upgrade calls only.
+test("upgrade calls move nothing and never ride with a payment", () => {
+  const upgrade: SessionCall = { to: FROM, valueHex: "0x0", dataHex: "0x", summary: { kind: "upgrade", asset: "ETH", recipient: FROM, amount: "0", decimals: 18 } };
+  assert.equal(verifyCallAgainstSummary(FROM, upgrade, SEPOLIA), true);
+  assert.equal(verifyBatchPairing([upgrade, upgrade], SEPOLIA), true);
+  assert.equal(verifyCallAgainstSummary(FROM, { ...upgrade, valueHex: "0x1" }, SEPOLIA), false);
+  assert.equal(verifyCallAgainstSummary(FROM, { ...upgrade, dataHex: "0xdeadbeef" }, SEPOLIA), false);
+  assert.equal(verifyCallAgainstSummary(FROM, { ...upgrade, to: OTHER }, SEPOLIA), false);
+  assert.equal(verifyCallAgainstSummary(FROM, { ...upgrade, summary: { ...upgrade.summary, amount: "1" } }, SEPOLIA), false);
+  const payment: SessionCall = { to: OTHER, valueHex: "0x1", dataHex: "0x", summary: { kind: "eth", asset: "ETH", recipient: OTHER, amount: "1", decimals: 18 } };
+  assert.equal(verifyBatchPairing([upgrade, payment], SEPOLIA), false);
+});
+
+test("a failed batch carries a hash only when a receipt shows it reached the chain", () => {
+  const hash = "0x" + "ab".repeat(32);
+  assert.deepEqual(parseCallsStatus({ status: 500, receipts: [] }), { state: "failed", errorCode: "batch_status_500", txHash: undefined });
+  assert.equal(parseCallsStatus({ status: 500, receipts: [{ transactionHash: hash }] }).txHash, hash);
+  assert.equal(parseCallsStatus({ status: 400 }).txHash, undefined);
 });

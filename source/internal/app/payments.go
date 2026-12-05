@@ -104,6 +104,9 @@ func (a *API) ListPayments(ctx context.Context, req ListPaymentsRequest) (ListPa
 		}
 		out.Proposals = append(out.Proposals, d.view())
 	}
+	if err := a.appendCallPayments(ctx, rows, &out); err != nil {
+		return out, paymentError(err)
+	}
 	if out.AllowanceUnsent, err = a.unsentAllowancePayments(ctx, req.ConversationID); err != nil {
 		return out, paymentError(err)
 	}
@@ -156,6 +159,49 @@ func (a *API) ListPayments(ctx context.Context, req ListPaymentsRequest) (ListPa
 		return out, paymentError(err)
 	}
 	return out, nil
+}
+
+// appendCallPayments adds each sent call draft of rows, such as a bridge or a swap through a
+// protocol, as a pending payment, and once its transaction is in a block as a receipt, both
+// read from its call action, which keeps the draft's ID (Proposal DA-155). The panel then
+// tracks it as it tracks a transfer.
+func (a *API) appendCallPayments(ctx context.Context, rows []store.Draft, out *ListPaymentsResponse) error {
+	now := a.clock().UnixMilli()
+	for _, row := range rows {
+		cd, ok := decodeCallDraft(row.Snapshot)
+		if !ok {
+			continue
+		}
+		action, err := a.executionStore.GetCallAction(ctx, row.ID)
+		if errors.Is(err, store.ErrNotFound) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		v := toCallView(action, now)
+		// The line shows what the call sends, or else what it receives: an LP action's own
+		// amount is a position, not an amount of a token.
+		amount, asset := cd.Amount, cd.Asset
+		if moves := append(slices.Clone(cd.Sends), cd.Receives...); len(moves) > 0 {
+			units, _ := core.UnitsFromBigInt(moves[0].Units)
+			amount, asset = units.FormatDecimals(moves[0].Decimals), moves[0].Asset
+		}
+		details := &paymentDetailsView{ChainID: action.ChainID, From: action.Sender.Checksum(), UpdatedAtMs: action.UpdatedAtMs,
+			Legs: []reviewLegView{{ID: row.ID, Draft: row.ID, To: cd.view().Target, Asset: asset, Amount: amount}}}
+		var snap execution.CallSnapshot
+		if err := json.Unmarshal(action.Snapshot, &snap); err == nil && snap.Observation != nil && snap.Observation.BlockNumber > 0 && v.TxHash != "" {
+			o := snap.Observation
+			out.Receipts = append(out.Receipts, receiptView{Details: details, BlockNumber: o.BlockNumber, Confirmations: o.Confirmations,
+				EffectiveGasPriceWei: o.EffectiveGasPrice.String(), ReviewID: row.ID, TxHash: v.TxHash, Status: string(o.Status), ChainID: action.ChainID,
+				FeeEdited: o.FeeEdited, QuotedFeeCapWei: snap.Review.Quote.MaxFee.String(), SignedFeeCapWei: o.FeeCap.String(),
+				ActualFeeWei: o.ActualFeeWei.String(), LogFindings: []string{}, Outcome: v.Outcome, ReplacedBy: v.ReplacedBy})
+			continue
+		}
+		out.Pending = append(out.Pending, pendingPaymentView{Details: details, ReviewID: row.ID, State: action.State, TxHash: v.TxHash,
+			Outcome: v.Outcome, ReplacedBy: v.ReplacedBy})
+	}
+	return nil
 }
 
 // appendEventPayments restores allowance tracking without another network request.
@@ -1252,6 +1298,11 @@ func (a *API) GetExecutionConfig(ctx context.Context, _ ExecutionConfigRequest) 
 	return executionConfigView{cfg, settings.TorMode}, err
 }
 
+const (
+	providerCheckTitle   = "Let your network provider check payments?"
+	providerCheckMessage = "Your network provider checks payments that this Mac does not. The provider then sees each payment before you approve it."
+)
+
 // SetExecutionConfig copies only the fallback and the search address onto the stored
 // config, because the page saves a copy it loaded earlier. Turning the fallback on lets
 // the provider see a payment before the user approves it, so it needs the user's
@@ -1266,9 +1317,12 @@ func (a *API) SetExecutionConfig(ctx context.Context, req executionConfigView) (
 	if err != nil {
 		return executionConfigView{}, err
 	}
+	// With the simulator off, the provider is what checks payments, so it cannot be turned off here.
+	if !req.AllowRPCSimulationFallback && cur.SimMode == store.ModeOff {
+		return executionConfigView{}, NewError("simulator_required", "Payments are always checked before you sign. Choose the simulator that comes with the app or your own first.")
+	}
 	if req.AllowRPCSimulationFallback && !cur.AllowRPCSimulationFallback {
-		if err := a.approveDowngrade(ctx, "Let your network provider check payments?",
-			"If the local simulator is not running, your network provider checks payments instead. The provider then sees each payment before you approve it."); err != nil {
+		if err := a.approveDowngrade(ctx, providerCheckTitle, providerCheckMessage); err != nil {
 			return executionConfigView{}, err
 		}
 	}

@@ -84,6 +84,11 @@ func TestToolSpecsDeclareWhatThePolicyReads(t *testing.T) {
 		// An offer card leads to a payment draft, so the policy treats it as one; its native
 		// dialog confirms the exact payment before anything is drafted.
 		offerExternalPaymentToolName: {Reads: turn.ReadsPrivate, Effect: turn.EffectDraft, Confirms: true},
+		// Offered on every turn whose native dialog can show (DA-130 as amended), and the
+		// private wallet ones on Sepolia with a wallet (DA-150).
+		listGrantsTool: read, requestGrantTool: permissionSpec, revokeGrantTool: permissionSpec,
+		accountDelegationTool: read, accountUpgradeTool: draft,
+		privateBalanceTool: read, privateSetupTool: draft, privateSendTool: draft,
 	}
 	for name, spec := range want {
 		tool, ok := cat.Lookup(name)

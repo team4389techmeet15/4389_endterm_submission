@@ -119,11 +119,20 @@ type PayDueResponse struct {
 	Incomplete   bool               `json:"incomplete,omitempty"`
 }
 
-func (a *API) ListGrants(ctx context.Context, _ ListGrantsRequest) (ListGrantsResponse, error) {
+func (a *API) ListGrants(ctx context.Context, req ListGrantsRequest) (out ListGrantsResponse, err error) {
+	start := time.Now()
+	defer func() {
+		logf("grant", "list grants in %s: %d saved, %d pending, err=%v", time.Since(start).Round(time.Millisecond), len(out.Grants), len(out.Pending), err)
+	}()
+	return a.listGrants(ctx, req)
+}
+
+func (a *API) listGrants(ctx context.Context, _ ListGrantsRequest) (ListGrantsResponse, error) {
 	scope, err := a.grantScope(ctx)
 	if err != nil {
 		return ListGrantsResponse{}, err
 	}
+	a.finishReturnedGrants(ctx, scope)
 	reg, err := registry.Load(scope.profile.ChainID)
 	if err != nil {
 		return ListGrantsResponse{}, err
@@ -887,6 +896,8 @@ type RevokeGrantRequest struct {
 type RevokeGrantResponse struct {
 	Operation WalletOperationInfo `json:"operation"`
 	ActionID  string              `json:"actionId"`
+	// Queued says the revoke waits for the wallet request before it (grant_revoke_queue.go).
+	Queued bool `json:"queued,omitempty"`
 }
 
 var errGrantRevoking = NewError("grant_revoking", "A revoke of this grant is on its way. The grant cannot pay any more.")
@@ -895,7 +906,7 @@ var errGrantRevoking = NewError("grant_revoking", "A revoke of this grant is on 
 // disableDelegation call, simulated on the separate fork, shown in a native dialog,
 // and sent through disable_grant. The grant reads revoked only once the chain says so.
 func (a *API) RevokeGrant(ctx context.Context, req RevokeGrantRequest) (RevokeGrantResponse, error) {
-	return a.revokeGrant(ctx, req, false)
+	return a.revokeOrQueue(ctx, req, false)
 }
 
 // grantStatus is the status of one saved grant: from its on-chain state when it was read,
@@ -973,6 +984,13 @@ func (a *API) revokeGrant(ctx context.Context, req RevokeGrantRequest, fromChat 
 	review, err := a.prepareCallAs(ctx, scope.profile.ChainID, scope.owner, actionID, execution.CallDisableGrant, payload)
 	if err != nil {
 		return RevokeGrantResponse{}, callError(err)
+	}
+	// A request still open at this nonce would refuse the dispatch after the dialog, so the
+	// revoke waits before the dialog instead.
+	if busy, err := a.executionStore.NonceBusy(ctx, scope.profile.ChainID, scope.owner, review.Nonce); err != nil {
+		return RevokeGrantResponse{}, err
+	} else if busy {
+		return RevokeGrantResponse{}, errRevokeWaits
 	}
 	terms := revokeTerms(vg)
 	review.GrantID, review.Terms = vg.ID, &terms
@@ -1313,5 +1331,25 @@ func mapGrantError(err error) *APIError {
 		return mapKeychainAPIError(err)
 	default:
 		return mapChainAPIError(err)
+	}
+}
+
+// finishReturnedGrants verifies and saves each grant request that the wallet returned but no
+// TrackGrant finished, such as one whose tracking an app restart cut or one approved after
+// the chat last looked (DA-151). It runs the same checks as TrackGrant; a request that fails
+// them is marked failed there, and any other failure leaves it for the next listing.
+func (a *API) finishReturnedGrants(ctx context.Context, scope grantScope) {
+	pending, err := a.executionStore.ListPendingGrantRequests(ctx, scope.profile, scope.owner, a.clock().UnixMilli())
+	if err != nil {
+		logCause("grant", err)
+		return
+	}
+	for _, p := range pending {
+		if p.Status != executionstore.GrantReturned {
+			continue
+		}
+		if _, err := a.TrackGrant(ctx, TrackGrantRequest{OperationID: p.OperationID}); err != nil {
+			logCause("grant", err)
+		}
 	}
 }

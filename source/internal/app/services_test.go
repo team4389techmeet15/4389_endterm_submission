@@ -283,24 +283,25 @@ func TestOffServiceAtRestartLimitGetsNoRestart(t *testing.T) {
 	h := newTestHarness(t)
 	host, _ := withFakeHelperHost(t, h)
 	setTorMode(t, h, store.ModeIncluded, "")
-	setSimMode(t, h, store.ModeOff)
+	// The payment check has no Off; with the user's own simulator the app runs none.
+	setSimMode(t, h, store.ModeOwn)
 	SyncStartupServices(t.Context(), h.api)
 	waitFor(t, "the Tor apply", func() bool { a, ok := lastApply(host, ServiceTor); return ok && a.On })
 	host.setServices(HostServiceStatus{Service: ServiceSim, State: "stopped", Reason: "restart_limit"})
 	time.Sleep(10 * h.api.serviceWatchEvery)
 	if n := restartsOf(host, ServiceSim); n != 0 {
-		t.Fatalf("restarts of a simulator that is off = %d, want 0", n)
+		t.Fatalf("restarts of a simulator the app does not run = %d, want 0", n)
 	}
 }
 
 func TestNoServiceIncludedOpensNoHost(t *testing.T) {
 	h := newTestHarness(t)
 	_, port := withFakeHelperHost(t, h)
-	setSimMode(t, h, store.ModeOff)
+	setSimMode(t, h, store.ModeOwn)
 	SyncStartupServices(t.Context(), h.api)
 	time.Sleep(200 * time.Millisecond)
 	if opens, connects := port.counts(); opens != 0 || connects != 0 {
-		t.Fatalf("opens %d, connects %d; with every service off the app must not open the host", opens, connects)
+		t.Fatalf("opens %d, connects %d; with no included service the app must not open the host", opens, connects)
 	}
 }
 
@@ -641,5 +642,33 @@ func TestDeadHelperHostAddsNoWait(t *testing.T) {
 	}
 	if opens, _ := port.counts(); opens != 1 {
 		t.Fatalf("opens = %d; only the worker opens the helper host, once per backoff step", opens)
+	}
+}
+
+// TestBuildWithoutHelperHost: a build with no bundled helper, such as the
+// development build, says so and offers no restart that cannot work.
+func TestBuildWithoutHelperHost(t *testing.T) {
+	ctx := core.WithRef(t.Context(), "no-helper-test")
+	h := newTestHarness(t)
+	port := &fakeHostPort{
+		host:       &fakeHelperHost{},
+		connectErr: func(int) error { return ErrHelperHostNotRunning },
+		openErr:    ErrNoHelperHost,
+	}
+	h.api.attachHelperHost(port, time.Second)
+	h.api.serviceWatchEvery = 20 * time.Millisecond
+	SyncStartupServices(ctx, h.api)
+	waitFor(t, "the worker's open", func() bool { opens, _ := port.counts(); return opens == 1 })
+	var v ServiceView
+	waitFor(t, "the status after the open", func() bool {
+		resp, err := h.api.GetStatus(ctx, GetStatusRequest{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		v = serviceViewOf(resp, ServiceSim)
+		return v.State == RowStopped
+	})
+	if v.Message != "This copy of Access Layer has no background helper." || v.CanRestart {
+		t.Errorf("simulator in a build without a helper = %+v", v)
 	}
 }

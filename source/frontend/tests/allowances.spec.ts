@@ -185,3 +185,39 @@ test("a failed revoke of the allowance that waiting calls hold open offers Revok
   await expect(waiting.nth(0).getByText("Revoke pending")).toHaveCount(0);
   await expect(waiting.nth(0).getByRole("button", { name: "Revoke" })).toBeEnabled();
 });
+
+// DA-146: an allowance on a token outside the app's list is marked unverified, shows the
+// token by address only, offers no Revoke, and the panel says how far that scan reached.
+test("an allowance on an unlisted token is unverified and cannot be revoked here", async ({ page }) => {
+  await page.goto("/?state=allowances-unverified&shots=1");
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Grants" }).click();
+  const panel = page.getByRole("region", { name: "Who can spend your tokens" });
+  await panel.getByRole("button", { name: "Check allowances" }).click();
+  const rows = panel.getByRole("list", { name: "Allowances" }).getByRole("listitem");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText("Unlimited USDC for Uniswap v3");
+  await expect(rows.nth(0).getByRole("button", { name: "Revoke" })).toHaveCount(1);
+  const unverified = rows.nth(1);
+  await expect(unverified).toContainText("An unlimited amount of unverified token 0x7E00000000000000000000000000000000000001 for 0xD400000000000000000000000000000000000000");
+  await expect(unverified.getByText("Unverified token", { exact: true })).toBeVisible();
+  await expect(unverified.getByRole("button", { name: "Revoke" })).toHaveCount(0);
+  await expect(panel.getByText(/An unverified token is a contract the app does not know/)).toBeVisible();
+  await expect(panel.getByText(/Approvals on tokens outside the app's list are checked back to block 7362904/)).toBeVisible();
+});
+
+// DA-147: a token the provider rate-limited says why and the others still show; a provider
+// that refuses the history search over every contract is named; and the walk of the wallet's
+// own transactions (DA-148) shows its progress.
+test("a provider limit is shown per token, and the walk of the wallet's transactions shows its progress", async ({ page }) => {
+  await page.goto("/?state=allowances-provider&shots=1");
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Grants" }).click();
+  const panel = page.getByRole("region", { name: "Who can spend your tokens" });
+  await panel.getByRole("button", { name: "Check allowances" }).click();
+  await expect(panel.getByRole("list", { name: "Allowances" }).getByRole("listitem")).toHaveCount(2);
+  await expect(panel.getByText("Some tokens could not be checked")).toBeVisible();
+  await expect(panel.getByRole("list", { name: "Tokens not checked" })).toContainText("USDC: your network provider is limiting requests.");
+  await expect(panel.getByRole("list", { name: "Tokens not fully checked" })).toHaveCount(0);
+  await expect(panel.getByText(/does not allow searching older approvals on tokens outside the app's list/)).toBeVisible();
+  await expect(panel.getByText(/Walking your wallet's own transactions for approvals: 12 of 40/)).toBeVisible();
+  await expect(panel.getByText(/Every listed token was checked/)).toHaveCount(0);
+});

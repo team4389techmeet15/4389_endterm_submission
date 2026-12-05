@@ -75,7 +75,7 @@ func newKeychainSetup(t *testing.T, newStall func(*testing.T, *secrets.MemorySto
 		t.Fatal(err)
 	}
 	draft := ModelDraftRequest{
-		Label: "Keyed", Preset: "custom", BaseURL: llama.srv.URL + "/v1", ModelID: "qwen-test",
+		Label: "Keyed", Preset: "llama-server", BaseURL: llama.srv.URL + "/v1", ModelID: "qwen-test",
 		AuthKind: "api_key", APIKeySecretDraftID: captured.SecretDraftID, SetDefault: true,
 	}
 	tested, err := h.api.TestModelDraft(ctx, draft)

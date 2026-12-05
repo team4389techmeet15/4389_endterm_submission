@@ -2,6 +2,6 @@ turn=turn_5c4c1964340aca5b65393bbe9d3249cd seq=13 state=failed mode=hosted_stric
 diag=provider first=1 recovery=- signals=2
 fail step=1 kind=model outcome=error code=provider_unavailable finish=- retries=2 ttft=3 signal=provider
 turn_code=provider_unavailable
-totals model_steps=1 tool_calls=0 tokens=160/5 cached=- reuse=0.9858 retries=2 wall=28ms raw=0
+totals model_steps=1 tool_calls=0 tokens=160/5 cached=- reuse=0.9862 retries=2 wall=28ms raw=0
 sig provider_unavailable@1 provider
 sig retried@1 provider

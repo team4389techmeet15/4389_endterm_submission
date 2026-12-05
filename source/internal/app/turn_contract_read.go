@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -414,4 +415,41 @@ func (s *toolScope) sourcify(ctx context.Context) (abi.Fetcher, func(), error) {
 		return nil, nil, err
 	}
 	return sourcifyFetcher{ep}, ep.Close, nil
+}
+
+// listedAddressRe finds the addresses that the screen left visible in the user's text: only
+// a contract the app lists stays a plain address (ScreenChainAddress).
+var listedAddressRe = regexp.MustCompile(`0x[0-9a-fA-F]{40}`)
+
+// listedContractsLine is the [Environment] block's listed_contracts line: each contract the
+// app lists that the user's text names by its address, with the names the tools take for
+// it, such as "listed_contracts: 0x1c7D…7238 is USDC". The tools take no plain address, so
+// without it the model cannot tell that the address and the name are one contract. It is ""
+// when the text names none.
+func (s *toolScope) listedContractsLine() string {
+	pinned := s.pinnedContracts()
+	var parts []string
+	seen := map[core.Address]bool{}
+	for _, m := range listedAddressRe.FindAllString(s.screened, -1) {
+		addr, err := core.ParseAddress(m)
+		if err != nil || seen[addr] {
+			continue
+		}
+		seen[addr] = true
+		var names []string
+		for name, a := range pinned {
+			if a == addr {
+				names = append(names, name)
+			}
+		}
+		if len(names) == 0 {
+			continue
+		}
+		sort.Strings(names)
+		parts = append(parts, addr.Checksum()+" is "+strings.Join(names, " or "))
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return "listed_contracts: " + strings.Join(parts, "; ")
 }

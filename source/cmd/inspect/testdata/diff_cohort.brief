@@ -1,6 +1,6 @@
 a=privacy_mode=hosted_strict turns=10 b=privacy_mode=local_standard turns=2
 counts class:harness=1->0 class:model=3->1 class:none=4->1 class:policy=1->0 class:provider=1->0 signal_turns=6->1 turns=10->2
-cache breaks:budget_notice=1->0 breaks:tainted_prior=1->0 cached_token_requests=0->0 measured_requests=20->3 reuse_ratio=0.973->0.969
+cache breaks:budget_notice=1->0 breaks:tainted_prior=1->0 cached_token_requests=0->0 measured_requests=20->3 reuse_ratio=0.9738->0.9701
 latency ttft_ms=3/3->-/- model_ms=10/20->0/15 rpc_ms=0/10->0/0 sim_ms=0/0->0/0 detector_ms=0/0->0/0 ingress_ms=4/4->4/4 tokens=216/625->0/348
 appeared code=invalid_arguments tool=get_balance field=- turns=1 calls=1 tag=model
 appeared code=lookup_unavailable tool=lookup field=- turns=1 calls=1 tag=tool

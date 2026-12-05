@@ -16,9 +16,9 @@ totals that differ (A -> B)
   model_steps  2 -> 1
   prompt_tokens  200 -> 60
   output_tokens  16 -> 7
-  prefix_reused_bytes  5661 -> -
-  request_bytes  11499 -> 5660
-  prefix_reuse_ratio  0.9697 -> -
+  prefix_reused_bytes  5887 -> -
+  request_bytes  11951 -> 5886
+  prefix_reuse_ratio  0.9708 -> -
 
 diagnosis (A -> B)
   class none -> user

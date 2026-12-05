@@ -1,5 +1,5 @@
 dbs=2 skipped=2 turns=16 signal_turns=10 clusters=10
-cache measured=30 breaks=budget_notice:1,tainted_prior:1 reuse=0.9707 cached=0
+cache measured=30 breaks=budget_notice:1,tainted_prior:1 reuse=0.9716 cached=0
 latency p50/p95 ttft_ms=3/3 model_ms=10/20 rpc_ms=0/10 sim_ms=0/0 detector_ms=0/0 ingress_ms=4/4 tokens=215/625
 cluster tag=tool_schema class=model code=invalid_arguments tool=draft_payment field=amount turns=3 calls=3 models=2 ex=turn_29b252d92779384711bc2a2fd43f3556,turn_f1234d75178d892a133a410355a5a990,turn_f7131328fbd173d08d37c894458d1e79
 cluster tag=tool class=tool code=lookup_unavailable tool=lookup field=- turns=2 calls=2 models=1 ex=turn_25bf8e1a2393f1108d37029b3df55932,turn_cba06b5736faf67e54b07b561eae9439
@@ -16,8 +16,8 @@ recovery code=explain_only moved_on=1
 recovery code=invalid_arguments moved_on=1 recovered=2
 recovery code=lookup_unavailable moved_on=2
 recovery code=repeated_call moved_on=1
-cohort config=b4e01d8bb7a9 model=test-model profile=hosted_native mode=hosted_strict turns=9 signal=5 model=3 none=4 policy=1 provider=1
-cohort config=f84213985a8a model=other-model profile=hosted_native mode=hosted_strict turns=3 signal=2 model=2 none=1
-cohort config=cd4e51498506 model=local-model profile=local_json mode=local_standard turns=2 signal=1 model=1 none=1
+cohort config=550c96267b10 model=test-model profile=hosted_native mode=hosted_strict turns=9 signal=5 model=3 none=4 policy=1 provider=1
+cohort config=a3559e168e06 model=other-model profile=hosted_native mode=hosted_strict turns=3 signal=2 model=2 none=1
+cohort config=31025a5a445b model=local-model profile=local_json mode=local_standard turns=2 signal=1 model=1 none=1
+cohort config=31025a5a445b model=local-model profile=- mode=- turns=1 signal=1 tool=1
 cohort config=abababababab model=test-model profile=hosted_native mode=hosted_strict turns=1 signal=1 harness=1
-cohort config=cd4e51498506 model=local-model profile=- mode=- turns=1 signal=1 tool=1

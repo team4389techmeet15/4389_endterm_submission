@@ -3,11 +3,13 @@ import { desktopAPI, type PaymentReceipt } from "../bridge/api";
 import { chainName, formatWeiETH, formatWeiGwei } from "../lib/format";
 import { describeThrown } from "../lib/errors";
 import { outcomeLabel, toast } from "../state/app";
+import { Checkbox } from "../ui/controls";
 import { Button } from "./Button";
 import { copyText } from "./copy";
 
-// Builds a shareable receipt from tracked chain data, excluding local private notes.
-export function receiptText(receipt: PaymentReceipt): string {
+// Builds a shareable receipt from tracked chain data. The local private note is added only
+// when the user ticks the box for it.
+export function receiptText(receipt: PaymentReceipt, includePrivateNote = false): string {
   return [
     "Verity payment receipt",
     `Network: ${chainName(receipt.chainId)} (${receipt.chainId})`,
@@ -24,6 +26,7 @@ export function receiptText(receipt: PaymentReceipt): string {
     ...(receipt.outcome ? [`Outcome: ${outcomeLabel(receipt.outcome) || receipt.outcome}`] : []),
     ...(receipt.replacedBy ? [`Replacement: ${receipt.replacedBy}`] : []),
     ...receipt.logFindings,
+    ...(includePrivateNote && receipt.privateNote ? [`Private note: ${receipt.privateNote}`] : []),
   ].join("\n");
 }
 
@@ -46,6 +49,7 @@ export function ReceiptDialog({ receipt, onClose }: { receipt: PaymentReceipt; o
       previous?.focus({ preventScroll: true });
     };
   }, []);
+  const [includeNote, setIncludeNote] = useState(false);
   const explorer = receipt.chainId === 11155111 && /^0x[0-9a-fA-F]{64}$/.test(receipt.txHash)
     ? `https://sepolia.etherscan.io/tx/${receipt.txHash}` : null;
 
@@ -69,12 +73,13 @@ export function ReceiptDialog({ receipt, onClose }: { receipt: PaymentReceipt; o
         </dl>
         {receipt.logFindings.map((finding) => <p class="field-help" key={finding}>{finding}</p>)}
         {receipt.privateNote && <p class="field-help">Private note (local only): {receipt.privateNote}</p>}
+        {receipt.privateNote && <Checkbox label="Include private note in the downloaded and copied receipt" checked={includeNote} onChange={setIncludeNote} />}
         <div class="receipt-actions">
-          <DownloadReceiptButton receipt={receipt} />
-          <Button variant="pri" onClick={() => void copyText(receiptText(receipt), "Receipt copied")}>Copy receipt</Button>
+          <DownloadReceiptButton receipt={receipt} includePrivateNote={includeNote && !!receipt.privateNote} />
+          <Button variant="pri" onClick={() => void copyText(receiptText(receipt, includeNote), "Receipt copied")}>Copy receipt</Button>
           {explorer && <Button onClick={() => void openPaymentExplorer(receipt.chainId, receipt.txHash)}>View on explorer</Button>}
         </div>
-        <p class="field-help">Private notes are excluded from the copied receipt.</p>
+        {receipt.privateNote && !includeNote && <p class="field-help">Private notes are excluded from the downloaded and copied receipt.</p>}
       </div>
     </dialog>
   );
@@ -86,14 +91,15 @@ export function ReceiptDetails({ receipt, label = "View receipt" }: { receipt: P
   return <><Button sm onClick={() => setOpen(true)}>{label}</Button>{open && <ReceiptDialog receipt={receipt} onClose={() => setOpen(false)} />}</>;
 }
 
-// Requests a native PDF save from the stored receipt ID, excluding local private notes.
-export function DownloadReceiptButton({ receipt }: { receipt: PaymentReceipt }) {
+// Requests a native PDF save from the stored receipt ID. The core adds the stored private note
+// only when includePrivateNote is set.
+export function DownloadReceiptButton({ receipt, includePrivateNote = false }: { receipt: PaymentReceipt; includePrivateNote?: boolean }) {
   const [busy, setBusy] = useState(false);
   async function download(): Promise<void> {
     if (busy) return;
     setBusy(true);
     try {
-      const result = await desktopAPI.downloadPaymentReceipt({ id: receipt.reviewId });
+      const result = await desktopAPI.downloadPaymentReceipt({ id: receipt.reviewId, ...(includePrivateNote ? { includePrivateNote: true } : {}) });
       if (result.openedInPreview) toast("Receipt opened in Preview. Use File > Save to keep a copy.");
       else if (result.saved) toast("Receipt saved");
     } catch (err) { toast(describeThrown(err).title, "error"); }

@@ -101,6 +101,8 @@ svg.i{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .nind{position:absolute;left:24px;right:24px;top:0;height:36px;border-radius:8px;background:var(--raise);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(var(--fg),.04),0 1px 3px rgba(0,0,0,.25);pointer-events:none;transition:transform .45s var(--ease),height .3s,opacity .2s;opacity:0}
 html[data-theme="light"] .nind{box-shadow:0 1px 3px rgba(20,24,40,.08)}
 .nind.on{opacity:1} .nind.instant{transition:none}
+/* The sections and the Chats header stay put while the chats scroll under them. */
+.snav-top{position:sticky;top:0;z-index:2;background:var(--side);margin:0 -24px;padding:0 24px;display:flex;flex-direction:column}
 .ni{position:relative;z-index:1;width:100%;height:36px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:8px;font-size:14px;color:var(--muted);text-align:left;transition:color .25s}
 .ni:hover{color:var(--text)} .ni.on{color:var(--text)}
 .ni svg.i{color:var(--faint);transition:color .25s,transform .3s var(--spring)} .ni:hover svg.i,.ni.on svg.i{color:var(--text)}

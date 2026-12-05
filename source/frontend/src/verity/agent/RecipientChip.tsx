@@ -11,8 +11,16 @@ export function RecipientChip({ text, onChange }: { text: string; onChange: (tex
   const [query, setQuery] = useState("");
   const [error, setError] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const match = /\b(?:send|pay|transfer)\b[^\n]*?\bto\s*(.*?)(?=\s+(?:for|with|on)\b|$)/i.exec(text);
-  const recipient = match?.[1]?.trim() ?? "";
+  const match = /\b(?:send|pay|transfer)\b[^\n]*?\bto\b\s*/i.exec(text);
+  // The recipient is what follows "to": the longest saved contact name it starts with (a name
+  // may hold spaces), or else one token, such as an address or an ENS name. The rest of the
+  // sentence ("every day for 7 days") is never part of it.
+  const start = match ? match.index + match[0].length : 0;
+  const rest = text.slice(start);
+  const named = contacts
+    .filter((c) => c.label && rest.toLowerCase().startsWith(c.label.toLowerCase()) && /^(?:$|[\s.,!?;:])/.test(rest.slice(c.label.length)))
+    .sort((a, b) => b.label.length - a.label.length)[0];
+  const recipient = named ? rest.slice(0, named.label.length) : (/^\S+/.exec(rest)?.[0] ?? "").replace(/[.,!?;:]+$/, "");
   const contact = contacts.find((c) => [c.address, c.label, c.ens ?? ""].some((v) => v.toLowerCase() === recipient.toLowerCase()));
   useEffect(() => {
     if (!match) return;
@@ -29,8 +37,7 @@ export function RecipientChip({ text, onChange }: { text: string; onChange: (tex
       <div class="recipient-picker" role="dialog" aria-label="Choose recipient">
         <input aria-label="Search contacts" placeholder="Search contacts" value={query} onInput={(e) => setQuery(e.currentTarget.value)} />
         {contacts.filter((c) => `${c.label} ${c.address}`.toLowerCase().includes(query.toLowerCase())).map((c) => <button type="button" class="pi" key={c.id} onClick={() => {
-          const start = match.index + match[0].length - (match[1]?.length ?? 0);
-          onChange(text.slice(0, start) + c.address + text.slice(start + (match[1]?.length ?? 0)));
+          onChange(text.slice(0, start) + c.address + text.slice(start + recipient.length));
           setOpen(false);
         }}><ContactAvatar name={c.label} cls="sm" /><span>{c.label}<small>{shortAddress(c.address)}</small></span></button>)}
         {error ? <p role="alert">Could not load contacts. Reopen to retry.</p> : !contacts.length && <p>No saved contacts. Add one in Contacts, or type an address in your message.</p>}

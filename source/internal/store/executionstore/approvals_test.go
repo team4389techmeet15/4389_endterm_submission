@@ -61,3 +61,61 @@ func TestApprovalScanRoundTrip(t *testing.T) {
 		t.Fatalf("zero spender = %v, want ErrInvalidApprovalScan", err)
 	}
 }
+
+// The any-token cursor (DA-146) round-trips with its pairs, keeps a pair once, and refuses a
+// cursor that names a token.
+func TestOwnerApprovalScanRoundTrip(t *testing.T) {
+	s := openConfigStore(t)
+	ctx := t.Context()
+	owner, token, spender := core.Address{0x0a}, core.Address{0x7e}, core.Address{0x51}
+	if _, err := s.GetOwnerApprovalScan(ctx, core.Sepolia, owner); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("empty: %v", err)
+	}
+	scan := ApprovalScan{ChainID: core.Sepolia, Owner: owner, FromBlock: 50, ToBlock: 100}
+	pair := OwnerApproval{Token: token, Spender: spender}
+	for range 2 {
+		if err := s.SaveOwnerApprovalScan(ctx, scan, []OwnerApproval{pair}, 1); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, err := s.GetOwnerApprovalScan(ctx, core.Sepolia, owner); err != nil || got != scan {
+		t.Fatalf("cursor = %+v, %v", got, err)
+	}
+	if got, err := s.ListOwnerApprovals(ctx, core.Sepolia, owner); err != nil || len(got) != 1 || got[0] != pair {
+		t.Fatalf("pairs = %+v, %v", got, err)
+	}
+	named := scan
+	named.Token = token
+	if err := s.SaveOwnerApprovalScan(ctx, named, nil, 1); !errors.Is(err, ErrInvalidApprovalScan) {
+		t.Fatalf("a cursor with a token: %v", err)
+	}
+}
+
+// A walk of an owner's transactions (DA-148) round-trips with its approvals, keeps an
+// approval once, and refuses a walk whose nonces or blocks run backwards.
+func TestNonceWalkRoundTrip(t *testing.T) {
+	s := openConfigStore(t)
+	ctx := t.Context()
+	owner := core.Address{0x0a}
+	if _, err := s.GetNonceWalk(ctx, core.Sepolia, owner); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("empty: %v", err)
+	}
+	w := NonceWalk{ChainID: core.Sepolia, Owner: owner, Low: 2, LowBlock: 100, Top: 5, TopBlock: 300}
+	found := []WalkApproval{{Token: core.Address{0x7e}, Spender: core.Address{0x51}, Block: 200}}
+	for range 2 {
+		if err := s.SaveNonceWalk(ctx, w, found, 1); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, err := s.GetNonceWalk(ctx, core.Sepolia, owner); err != nil || got != w {
+		t.Fatalf("walk = %+v, %v", got, err)
+	}
+	if got, err := s.ListWalkApprovals(ctx, core.Sepolia, owner); err != nil || len(got) != 1 || got[0] != (OwnerApproval{Token: core.Address{0x7e}, Spender: core.Address{0x51}}) {
+		t.Fatalf("approvals = %+v, %v", got, err)
+	}
+	bad := w
+	bad.Low = 6
+	if err := s.SaveNonceWalk(ctx, bad, nil, 1); !errors.Is(err, ErrInvalidApprovalScan) {
+		t.Fatalf("low above top: %v", err)
+	}
+}

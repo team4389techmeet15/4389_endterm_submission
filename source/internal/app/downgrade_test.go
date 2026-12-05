@@ -215,8 +215,8 @@ func TestUpgradesNeedNoDialog(t *testing.T) {
 			_, err := h.api.SetServiceMode(ctx, SetServiceModeRequest{Service: ServiceTor, Mode: store.ModeIncluded})
 			return err
 		}},
-		{"simulator off", func() error {
-			_, err := h.api.SetServiceMode(ctx, SetServiceModeRequest{Service: ServiceSim, Mode: store.ModeOff})
+		{"simulator included", func() error {
+			_, err := h.api.SetServiceMode(ctx, SetServiceModeRequest{Service: ServiceSim, Mode: store.ModeIncluded})
 			return err
 		}},
 		{"fallback true to false", func() error {

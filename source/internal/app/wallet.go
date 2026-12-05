@@ -359,6 +359,8 @@ func toBridgeAPIError(err error) *APIError {
 	if errors.As(err, &apiErr) && apiErr != nil {
 		return apiErr
 	}
+	// The page shows one generic line, so the cause goes to the diagnostics log.
+	logCause("wallet bridge", err)
 	return NewError("bridge_error", "wallet bridge operation failed")
 }
 

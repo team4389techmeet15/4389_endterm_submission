@@ -242,7 +242,9 @@ type fakeHostPort struct {
 	// connectErr, when set, decides the result of each connect before a pipe is made.
 	connectErr func(n int) error
 	// block, when set, holds every connect until it is closed.
-	block    chan struct{}
+	block chan struct{}
+	// openErr is what every open returns.
+	openErr  error
 	opens    int
 	connects int
 }
@@ -251,7 +253,7 @@ func (p *fakeHostPort) OpenHelperHost() error {
 	p.mu.Lock()
 	p.opens++
 	p.mu.Unlock()
-	return nil
+	return p.openErr
 }
 
 func (p *fakeHostPort) ConnectHelperHost() (io.ReadWriteCloser, error) {

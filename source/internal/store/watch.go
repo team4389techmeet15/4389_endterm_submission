@@ -416,3 +416,23 @@ func (s *Store) ListWatchState(ctx context.Context, owner, prefix string) (map[s
 	}
 	return out, rows.Err()
 }
+
+// ListWatchApprovalPairs returns the distinct token and spender of every approval that the
+// contract watcher recorded for owner on chain, as the checksummed text it stores (DA-147).
+func (s *Store) ListWatchApprovalPairs(ctx context.Context, owner string, chain uint64) ([][2]string, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT DISTINCT token, counterparty FROM watch_activity
+		WHERE owner=? AND chain_id=? AND kind='approval' AND token!='' AND counterparty!='' ORDER BY token, counterparty`, owner, chain)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out [][2]string
+	for rows.Next() {
+		var p [2]string
+		if err := rows.Scan(&p[0], &p[1]); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}

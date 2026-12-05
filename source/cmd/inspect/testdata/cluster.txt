@@ -2,11 +2,11 @@ databases 2 read, 2 skipped; turns 16, 0 not readable
 
 cohorts
   config        model        profile        mode            turns  signal  classes
-  b4e01d8bb7a9  test-model   hosted_native  hosted_strict   9      5       model 3, none 4, policy 1, provider 1
-  f84213985a8a  other-model  hosted_native  hosted_strict   3      2       model 2, none 1
-  cd4e51498506  local-model  local_json     local_standard  2      1       model 1, none 1
+  550c96267b10  test-model   hosted_native  hosted_strict   9      5       model 3, none 4, policy 1, provider 1
+  a3559e168e06  other-model  hosted_native  hosted_strict   3      2       model 2, none 1
+  31025a5a445b  local-model  local_json     local_standard  2      1       model 1, none 1
+  31025a5a445b  local-model  -              -               1      1       tool 1
   abababababab  test-model   hosted_native  hosted_strict   1      1       harness 1
-  cd4e51498506  local-model  -              -               1      1       tool 1
 
 clusters (largest first)
   turns  calls  models  class     tag          code                  tool           field   examples
@@ -29,7 +29,7 @@ recovery after the first signal the model can act on
   repeated_call  moved_on 1
 
 cache
-  measured requests 30  prefix breaks budget_notice 1, tainted_prior 1  reuse ratio 0.9707  requests with a cached-token count 0
+  measured requests 30  prefix breaks budget_notice 1, tainted_prior 1  reuse ratio 0.9716  requests with a cached-token count 0
 
 latency (nearest rank)
   metric       n   p50  p95

@@ -64,6 +64,7 @@ var (
 	selectorBalanceOf                      = [4]byte{0x70, 0xa0, 0x82, 0x31} // balanceOf(address)
 	selectorAllowance                      = [4]byte{0xdd, 0x62, 0xed, 0x3e} // allowance(address,address)
 	selectorGetAmountsOut                  = [4]byte{0xd0, 0x6c, 0xa6, 0x1f} // getAmountsOut(uint256,address[])
+	selectorGetAmountsIn                   = [4]byte{0x1f, 0x00, 0xca, 0x74} // getAmountsIn(uint256,address[])
 )
 
 // Quote is the best single-pool Uniswap v3 price found across the pinned fee
@@ -168,6 +169,37 @@ func V2AmountsOut(ctx context.Context, c Caller, v2 registry.UniswapV2, amountIn
 		return core.Units{}, ErrNoRoute
 	}
 	return w[3], nil
+}
+
+// V2AmountsIn asks a V2 router's getAmountsIn(amountOut, path) for a two-token path and
+// returns the amount in that buys amountOut. The answer must be exactly the uint256[] of
+// that path: offset 32, length 2, the amount in, then amountOut. A reverting quote, as for a
+// pair too shallow for amountOut, or a zero input means the pair cannot fill it.
+func V2AmountsIn(ctx context.Context, c Caller, router core.Address, amountOut core.Units, path [2]core.Address) (core.Units, error) {
+	if c == nil || router.IsZero() || amountOut.IsZero() || amountOut == maxUint256 ||
+		path[0].IsZero() || path[1].IsZero() || path[0] == path[1] {
+		return core.Units{}, ErrInvalid
+	}
+	data := slices.Concat(selectorGetAmountsIn[:], unitsWord(amountOut), uint64Word(2*wordSize),
+		uint64Word(2), addressWord(path[0]), addressWord(path[1]))
+	out, err := c.CallContract(ctx, router, data)
+	if errors.Is(err, read.ErrReverted) {
+		return core.Units{}, fmt.Errorf("%w: %w", ErrNoRoute, err)
+	}
+	if err != nil {
+		return core.Units{}, err
+	}
+	w, err := returnWords(out, 4)
+	if err != nil {
+		return core.Units{}, err
+	}
+	if w[0] != core.UnitsFromUint64(wordSize) || w[1] != core.UnitsFromUint64(2) || w[3] != amountOut {
+		return core.Units{}, fmt.Errorf("%w: getAmountsIn is not the array of the path", ErrBadResponse)
+	}
+	if w[2].IsZero() {
+		return core.Units{}, ErrNoRoute
+	}
+	return w[2], nil
 }
 
 // maxUint256 is never an explicit amount.

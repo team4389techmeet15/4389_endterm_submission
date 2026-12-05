@@ -352,6 +352,8 @@ func eventDisplay(f eventFacts) string {
 		return "Saved order " + f.ref + " (" + f.detail + ") expired before it triggered."
 	case store.EventOrderFilled, store.EventBridgeArrived, store.EventAttestationReady, store.EventGMXExecuted, store.EventGMXCancelled:
 		return backgroundEventText(f, f.tx)
+	case store.EventPrivateDone, store.EventPrivateFailed:
+		return privateEventText(f)
 	}
 	return Payment + "."
 }
@@ -438,6 +440,7 @@ func (a *API) recordCallEvent(ctx context.Context, id string, v callActionView, 
 	if !ok || len(draft.calls) != 1 || draft.calls[0].Proposal.Kind != "call" {
 		return
 	}
-	a.recordEvent(ctx, appEvent{conversationID: d.ConversationID, subject: eventSubject(d.ID, v.TxHash),
+	// The draft's ID links the event to the call's payment in the panel (appendCallPayments).
+	a.recordEvent(ctx, appEvent{conversationID: d.ConversationID, subject: eventSubject(d.ID, v.TxHash), reviewID: d.ID,
 		facts: eventFacts{kind: kind, tx: v.TxHash, drafts: []eventDraft{draft}}, live: live})
 }

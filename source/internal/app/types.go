@@ -258,6 +258,8 @@ type MessageView struct {
 	// PaymentOffers are immutable Go-verified handoff cards created by offer_external_payment
 	// for external-sourced recipients and/or amounts (documents, notes, activity, user URLs).
 	PaymentOffers []PaymentOfferView `json:"paymentOffers,omitempty"`
+	// PrivateWallet marks an assistant message whose turn used the Railgun private wallet.
+	PrivateWallet bool `json:"privateWallet,omitempty"`
 }
 
 // ExternalAddressView is one not-verified address that a message shows.

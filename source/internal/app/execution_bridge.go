@@ -177,8 +177,8 @@ func StartExecutionTracking(a *API) {
 // engine. Each has its own interval inside its tick.
 const backgroundTickEvery = 8 * time.Second
 
-// runBackgroundTicks pays due periodic grants (autopay) and keeps the background Railgun
-// engine running until ctx ends.
+// runBackgroundTicks pays due periodic grants (autopay), keeps the background Railgun
+// engine running, and extends the allowance scans (DA-147) until ctx ends.
 func (a *API) runBackgroundTicks(ctx context.Context) {
 	ticker := time.NewTicker(backgroundTickEvery)
 	defer ticker.Stop()
@@ -192,6 +192,9 @@ func (a *API) runBackgroundTicks(ctx context.Context) {
 			}
 			if ctx.Err() == nil {
 				a.railgunEngineTick(ctx)
+			}
+			if ctx.Err() == nil {
+				a.allowanceTick(ctx)
 			}
 			if ctx.Err() == nil {
 				a.reconcileX402Payments(ctx)

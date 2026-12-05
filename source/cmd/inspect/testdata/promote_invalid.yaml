@@ -5,7 +5,7 @@ kind: "observe.scenario_seed"
 version: 1
 source:
   turn_id: "turn_f1234d75178d892a133a410355a5a990"
-  config_hash: "b4e01d8bb7a9"
+  config_hash: "550c96267b10"
   model_id: "test-model"
   profile: "hosted_native"
   wire: "native"

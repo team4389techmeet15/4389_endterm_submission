@@ -32,7 +32,7 @@ func TestProbeReportsKeyAcceptedOnlyWhenAKeyWasSent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	keyed, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{Preset: "custom", BaseURL: srv.URL + "/v1", AuthKind: "api_key", APIKeySecretDraftID: capRes.SecretDraftID})
+	keyed, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{Preset: "llama-server", BaseURL: srv.URL + "/v1", AuthKind: "api_key", APIKeySecretDraftID: capRes.SecretDraftID})
 	if err != nil {
 		t.Fatal(err)
 	}

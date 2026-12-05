@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -53,12 +54,19 @@ const modelLinkNote = "The assistant wrote this link itself. It is not from you,
 // It never mints an [EXT_URL_N] handle in the conversation vault, so a declined or earlier
 // model-authored URL cannot be re-fetched later via web_fetch_page without modelLinkNote or
 // EgressFreeText policy checks (DA-132, Proposed).
+var urlHandleRe = regexp.MustCompile(`^` + slotURL + `$`)
+
 func (s *toolScope) openLink(ctx context.Context, raw json.RawMessage) (json.RawMessage, error) {
 	var args struct{ URL, Find string }
 	if err := json.Unmarshal(raw, &args); err != nil {
 		return nil, err
 	}
 	link := strings.TrimSpace(args.URL)
+	if urlHandleRe.MatchString(link) {
+		// A link the user typed reaches the model as its [URL_N] handle. The policy already
+		// allowed this call under the stricter rules of a written link, so fetch the handle.
+		return s.fetchPage(ctx, raw)
+	}
 	u, err := url.Parse(link)
 	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.Port() != "" || u.User != nil ||
 		u.RawQuery != "" || u.ForceQuery || u.Opaque != "" {

@@ -74,7 +74,8 @@ function Messages({ conv, destination, fresh }: { conv: ConversationView; destin
   const events = useStore(store, (s) => s.events[conv.id]);
   const payments = useStore(paymentActivity, (s) => s.conversationId === conv.id ? s.payments : null);
   const tracked = activities(payments);
-  const drafts = (payments?.proposals ?? []).filter((p) => p.kind === "admit" && p.mode !== "explain");
+  // A call draft, such as closing a liquidity position, waits for review as a transfer does.
+  const drafts = (payments?.proposals ?? []).filter((p) => (p.kind === "admit" && p.mode !== "explain") || (p.kind === "call" && !!p.call));
   const placed = placeEvents(messages, events ?? []);
   const walletCardId = messages.filter((m) => m.privateWallet).at(-1)?.id;
   return (

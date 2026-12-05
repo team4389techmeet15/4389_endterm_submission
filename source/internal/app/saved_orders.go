@@ -175,7 +175,7 @@ func (s *toolScope) saveOrder(ctx context.Context, raw json.RawMessage) (json.Ra
 	if args.AssetOut != "" {
 		what += " for " + args.AssetOut
 	}
-	yes, err := s.api.prompter.Confirm(ctx, ConfirmRequest{
+	yes, err := s.confirmSave(ctx, ConfirmRequest{
 		Title: "Save this order?",
 		Message: fmt.Sprintf("When ETH/USD on %s is %s %s USD before %s, the app prepares a draft: %s.",
 			env.profile.ChainID.Name(), args.Direction, args.Price, expires.UTC().Format(time.RFC822), what),

@@ -488,7 +488,7 @@ func TestSeatbeltChildWorkload(t *testing.T) {
 		t.Fatal("expected blocked loopback port probe to fail under Seatbelt")
 	}
 	if _, err := api.ProbeModelDraft(ctx, ModelDraftRequest{
-		Preset:   "custom",
+		Preset:   "llama-server",
 		BaseURL:  "https://seatbelt-denied.invalid/v1",
 		AuthKind: "none",
 	}); err == nil {

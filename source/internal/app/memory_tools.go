@@ -608,9 +608,8 @@ func (s *toolScope) saveMemory(ctx context.Context, raw json.RawMessage) (json.R
 		message, detail = label+": "+value, "Verity will use this in every chat. You can change or forget it on the Memory screen."
 	}
 	s.memorySaved = true
-	warning, _ := turn.UntrustedApproval(ctx)
-	approved, err := s.api.prompter.Confirm(ctx, ConfirmRequest{
-		Title: "Save to memory?", Message: message, Detail: warning + detail,
+	approved, err := s.confirmSave(ctx, ConfirmRequest{
+		Title: "Save to memory?", Message: message, Detail: detail,
 		ConfirmLabel: "Save", CancelLabel: "Don't save",
 	})
 	if err != nil {

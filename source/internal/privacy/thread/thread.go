@@ -160,6 +160,18 @@ type Coordinator struct {
 	// persisted in conversation_hosts so they survive across turns and restarts.
 	outsideHosts map[string]bool
 	userHosts    map[string]bool
+	// walletChanged says the last wallet bind moved [MY_WALLET] to another address than the
+	// conversation had bound before: the user switched accounts since an earlier turn.
+	walletChanged bool
+}
+
+// WalletChanged reports whether this turn's wallet bind moved [MY_WALLET] to a different
+// account than earlier turns of the conversation used. The handle stays [MY_WALLET], so
+// without this a model cannot tell that earlier results were for another account.
+func (c *Coordinator) WalletChanged() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.walletChanged
 }
 
 // Open hydrates a conversation's persisted vault state from SQLite and returns
@@ -256,6 +268,7 @@ func (c *Coordinator) BindWallet(ctx context.Context, addr core.Address, turnSeq
 	}
 
 	snap := c.vault.Snapshot()
+	prev, had := c.vault.WalletAddress()
 	ref, err := c.vault.BindWalletEntity(addr, entityID, vault.OriginUser, turnSeq, c.nowMs())
 	if err != nil {
 		return vault.TrustedRef{}, err
@@ -264,6 +277,7 @@ func (c *Coordinator) BindWallet(ctx context.Context, addr core.Address, turnSeq
 		_ = c.vault.Restore(snap)
 		return vault.TrustedRef{}, err
 	}
+	c.walletChanged = had && prev != addr
 	return ref, nil
 }
 
@@ -503,7 +517,10 @@ func (c *Coordinator) ScreenNewUserTurn(ctx context.Context, turnSeq int, rawTex
 		if ent, wErr := c.store.SyncWalletEntity(ctx, opts.Wallet, c.nowMs()); wErr == nil && ent.Kind == store.GlobalKindWallet {
 			walletEntityID = vault.EntityID(ent.ID)
 		}
-		_, err = c.vault.BindWalletEntity(opts.Wallet, walletEntityID, vault.OriginUser, turnSeq, c.nowMs())
+		prev, had := c.vault.WalletAddress()
+		if _, err = c.vault.BindWalletEntity(opts.Wallet, walletEntityID, vault.OriginUser, turnSeq, c.nowMs()); err == nil {
+			c.walletChanged = had && prev != opts.Wallet
+		}
 	}
 
 	var savedLabels []screen.SavedLabel

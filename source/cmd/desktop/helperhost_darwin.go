@@ -31,11 +31,8 @@ func (helperHostLauncher) OpenHelperHost() error {
 		defer C.free(unsafe.Pointer(cErr))
 	}
 	if ok == 0 {
-		msg := "macOS did not open the helper host"
-		if cErr != nil {
-			msg = C.GoString(cErr)
-		}
-		return errors.New(msg)
+		// The native side fails only when the bundle has no helper app.
+		return app.ErrNoHelperHost
 	}
 	return nil
 }

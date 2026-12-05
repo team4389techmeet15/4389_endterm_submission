@@ -18,6 +18,7 @@ import (
 	"accesslayer/internal/chain/sim"
 	"accesslayer/internal/core"
 	"accesslayer/internal/execution"
+	"accesslayer/internal/store"
 	"accesslayer/internal/walletbridge"
 
 	"github.com/ethereum/go-ethereum/common/hexutil"
@@ -36,7 +37,8 @@ func topicWord(a core.Address) string {
 	return "0x" + strings.Repeat("0", 24) + hex.EncodeToString(a[:])
 }
 
-// approvalLogs answers eth_getLogs from the given logs, within the asked window and token.
+// approvalLogs answers eth_getLogs from the given logs, within the asked window and token,
+// or of every token when the filter names none.
 func approvalLogs(logs []approvalAt) func(*testing.T, map[string]json.RawMessage) any {
 	return func(t *testing.T, filter map[string]json.RawMessage) any {
 		var fromText, toText, address string
@@ -52,7 +54,7 @@ func approvalLogs(logs []approvalAt) func(*testing.T, map[string]json.RawMessage
 		}
 		out := []any{}
 		for _, lg := range logs {
-			if lg.block < from || lg.block > to || !strings.EqualFold(lg.token.LowerHex(), address) {
+			if lg.block < from || lg.block > to || (address != "" && !strings.EqualFold(lg.token.LowerHex(), address)) {
 				continue
 			}
 			out = append(out, map[string]any{
@@ -129,8 +131,9 @@ func TestScanResumesFromCursor(t *testing.T) {
 
 	listAllowances(t, h)
 	first := filterRanges(t, w, 0)
-	// Eight listed tokens, five windows each, newest first.
-	if len(first) != 8*int(approvalScanWindows) {
+	// One search of the newest blocks learns the range the provider accepts (DA-147), then
+	// eight listed tokens, five windows each, newest first.
+	if len(first) != 1+8*int(approvalScanWindows) {
 		t.Fatalf("first read made %d log calls", len(first))
 	}
 	for _, r := range first {
@@ -190,6 +193,76 @@ func TestScanResumesFromCursor(t *testing.T) {
 	}
 	if tv := tokenView(t, out, "USDC"); tv.Incomplete || tv.ScannedFromBlock != 0 || tv.CheckedToBlock != 165_000 {
 		t.Fatalf("USDC after the gap = %+v", tv)
+	}
+}
+
+// logsFailure is an eth_getLogs answer of the fake node that is a JSON-RPC error.
+type logsFailure map[string]any
+
+// A token that fails is marked failed and the others are still read (DA-147); the scans
+// that finished are kept, so the next read goes on from there instead of sending the same
+// requests again.
+func TestFailedReadKeepsFinishedTokenScans(t *testing.T) {
+	h := newTestHarness(t)
+	reg, err := registry.Load(core.Anvil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tokens []registry.Token
+	for _, tok := range reg.Tokens() {
+		if !tok.IsNative() {
+			tokens = append(tokens, tok)
+		}
+	}
+	if len(tokens) < 2 {
+		t.Fatalf("need two tokens, have %d", len(tokens))
+	}
+	first, failing := tokens[0], tokens[1]
+	var mu sync.Mutex
+	fail := true
+	w := &accountWorld{head: makeFreshTestHeaderJSON(t, 100_000, uint64(h.clock().Unix())-5)}
+	w.logs = func(t *testing.T, filter map[string]json.RawMessage) any {
+		var address string
+		_ = json.Unmarshal(filter["address"], &address)
+		mu.Lock()
+		defer mu.Unlock()
+		if fail && strings.EqualFold(address, failing.Address.LowerHex()) {
+			return logsFailure{"code": -32603, "message": "internal error"}
+		}
+		return []any{}
+	}
+	serveAccountWorld(t, h, w)
+
+	out, err := h.api.ListAllowances(core.WithRef(t.Context(), "allowances"), ListAllowancesRequest{})
+	if err != nil {
+		t.Fatalf("one failing token failed the read: %v", err)
+	}
+	for _, tv := range out.Tokens {
+		if want := tv.Token == failing.Symbol; (tv.Failure == failUnavailable) != want || (want && !tv.Incomplete) {
+			t.Fatalf("token %s = %+v", tv.Token, tv)
+		}
+	}
+	last, err := h.api.executionStore.GetApprovalScan(t.Context(), core.Anvil, accountOwner, tokens[len(tokens)-1].Address)
+	if err != nil || last.ToBlock != 100_000 {
+		t.Fatalf("the token after the failing one was not read: %+v, %v", last, err)
+	}
+	saved, err := h.api.executionStore.GetApprovalScan(t.Context(), core.Anvil, accountOwner, first.Address)
+	if err != nil || saved.ToBlock != 100_000 || saved.FromBlock != 50_001 {
+		t.Fatalf("%s scan after the failed read = %+v, %v", first.Symbol, saved, err)
+	}
+	if _, err := h.api.executionStore.GetApprovalScan(t.Context(), core.Anvil, accountOwner, failing.Address); err == nil {
+		t.Fatalf("%s, which failed, has a saved scan", failing.Symbol)
+	}
+
+	mu.Lock()
+	fail = false
+	mu.Unlock()
+	mark := w.filterCount()
+	listAllowances(t, h)
+	for i, r := range filterRanges(t, w, mark) {
+		if i < int(approvalScanWindows) && r[1] >= 50_001 {
+			t.Fatalf("%s rescanned window %v it already had", first.Symbol, r)
+		}
 	}
 }
 
@@ -495,5 +568,230 @@ func TestRevokeAllowanceRefusesUnknownSpender(t *testing.T) {
 	}
 	if len(bridge.signs) != 0 || len(h.prompter.confirmReqs) != 0 {
 		t.Fatalf("an unknown spender reached the dialog or the wallet: %d, %d", len(h.prompter.confirmReqs), len(bridge.signs))
+	}
+}
+
+// An allowance on a token that is not listed is found by the any-token scan and shown as
+// unverified (DA-146): by token address only, with no symbol or amount, never revocable
+// here (TestRevokeAllowanceRefusesUnlistedToken), and to the model only by handle, with "unlimited" or "limited". A listed token's
+// approval in the same scan stays a listed row, and a zero allowance stays hidden.
+func TestUnlistedTokenAllowanceIsUnverified(t *testing.T) {
+	h := newTestHarness(t)
+	usdc := anvilToken(t, "USDC")
+	odd, spent := core.Address{0x7e, 19: 0x01}, core.Address{0x7e, 19: 0x02}
+	spender, live := core.Address{0xd4}, core.Address{0xd5}
+	w := &accountWorld{
+		head: makeFreshTestHeaderJSON(t, 9_000, uint64(h.clock().Unix())-5),
+		logs: approvalLogs([]approvalAt{
+			{block: 8_000, token: odd, spender: spender},
+			{block: 7_500, token: spent, spender: spender},
+			{block: 7_000, token: usdc.Address, spender: live},
+		}),
+		allowances: map[[2]core.Address]*big.Int{{odd, spender}: maxUint256, {usdc.Address, live}: unitsOf("5")},
+	}
+	serveAccountWorld(t, h, w)
+	out := listAllowances(t, h)
+	var unverified []allowanceView
+	for _, a := range out.Allowances {
+		if a.Unverified {
+			unverified = append(unverified, a)
+		} else if a.Token != "USDC" || a.Spender != live.Checksum() {
+			t.Fatalf("listed row = %+v", a)
+		}
+	}
+	if len(unverified) != 1 || unverified[0].TokenAddress != odd.Checksum() || unverified[0].Token != "" ||
+		unverified[0].Amount != "" || !unverified[0].Unlimited || unverified[0].Spender != spender.Checksum() {
+		t.Fatalf("unverified rows = %+v", unverified)
+	}
+	// The head is below one read's budget, so the any-token scan reached block 0 at once.
+	if out.Unverified == nil || out.Unverified.Incomplete || out.Unverified.Failed || out.Unverified.ScannedFromBlock != 0 {
+		t.Fatalf("any-token scan = %+v", out.Unverified)
+	}
+	if len(w.anyFilters) == 0 {
+		t.Fatal("no eth_getLogs without a token address")
+	}
+	// A revoke of an unlisted token is refused as token_not_listed: TestRevokeAllowanceRefusesUnlistedToken.
+
+	// The model sees the token and spender as handles, and no amount.
+	scope, catalog := accountReadScopeIn(t, h, w, "who can spend my tokens?")
+	raw, err := execAccountTool(t, catalog, chainAllowancesTool, `{}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got struct {
+		Unverified []string `json:"unverified_tokens"`
+	}
+	if err := json.Unmarshal(raw, &got); err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Unverified) != 1 || fortyHex.MatchString(string(raw)) {
+		t.Fatalf("model output = %s", raw)
+	}
+	spenderHandle, rest, _ := strings.Cut(got.Unverified[0], ": unlimited of unverified token ")
+	for _, handle := range []string{spenderHandle, rest} {
+		if !extAddrHandle.MatchString(handle) {
+			t.Fatalf("unverified row = %q", got.Unverified[0])
+		}
+		if _, ok := scope.privacy.LookupExternalHandle(handle); !ok {
+			t.Fatalf("%s is not an external handle", handle)
+		}
+	}
+	// Naming an asset skips the any-token scan.
+	mark := len(w.anyFilters)
+	if raw, err = execAccountTool(t, catalog, chainAllowancesTool, `{"assets":["USDC"]}`); err != nil || strings.Contains(string(raw), "unverified") {
+		t.Fatalf("named asset: %s, %v", raw, err)
+	}
+	if len(w.anyFilters) != mark {
+		t.Fatal("a named-asset read scanned every token")
+	}
+}
+
+// A failure of the any-token scan marks only that part: the listed tokens still answer.
+func TestUnverifiedScanFailureKeepsListedTokens(t *testing.T) {
+	h := newTestHarness(t)
+	usdc := anvilToken(t, "USDC")
+	live := core.Address{0xd5}
+	logs := approvalLogs([]approvalAt{{block: 7_000, token: usdc.Address, spender: live}})
+	w := &accountWorld{
+		head: makeFreshTestHeaderJSON(t, 9_000, uint64(h.clock().Unix())-5),
+		logs: func(t *testing.T, filter map[string]json.RawMessage) any {
+			if _, named := filter["address"]; !named {
+				return logsFailure{"code": -32005, "message": "query returned more than 10000 results"}
+			}
+			return logs(t, filter)
+		},
+		allowances: map[[2]core.Address]*big.Int{{usdc.Address, live}: unitsOf("5")},
+	}
+	serveAccountWorld(t, h, w)
+	out := listAllowances(t, h)
+	if len(out.Allowances) != 1 || out.Allowances[0].Token != "USDC" || out.Unverified == nil || !out.Unverified.Failed || !out.Unverified.Incomplete {
+		t.Fatalf("rows = %+v, any-token scan = %+v", out.Allowances, out.Unverified)
+	}
+}
+
+// A provider that refuses large log ranges gets smaller ones (DA-147): the first read learns
+// the range it accepts, every token is read in that range, and a later read asks no larger.
+func TestAllowanceReadLearnsTheProviderRange(t *testing.T) {
+	h := newTestHarness(t)
+	const accepted = 1_000
+	w := &accountWorld{head: makeFreshTestHeaderJSON(t, 100_000, uint64(h.clock().Unix())-5)}
+	w.logs = func(t *testing.T, filter map[string]json.RawMessage) any {
+		var fromText, toText string
+		_ = json.Unmarshal(filter["fromBlock"], &fromText)
+		_ = json.Unmarshal(filter["toBlock"], &toText)
+		from, _ := hexutil.DecodeUint64(fromText)
+		to, _ := hexutil.DecodeUint64(toText)
+		if to-from+1 > accepted {
+			return logsFailure{"code": -32602, "message": "block range too large"}
+		}
+		return []any{}
+	}
+	serveAccountWorld(t, h, w)
+	out := listAllowances(t, h)
+	for _, tv := range out.Tokens {
+		if tv.Failure != "" {
+			t.Fatalf("token %s failed: %+v", tv.Token, tv)
+		}
+	}
+	mark := w.filterCount()
+	listAllowances(t, h)
+	for _, r := range filterRanges(t, w, mark) {
+		if r[1]-r[0]+1 > accepted {
+			t.Fatalf("a later read asked for %v, larger than the provider accepts", r)
+		}
+	}
+}
+
+// An approval the contract watcher recorded on a token that is not listed is read and shown
+// as unverified even when the provider refuses the history search over every contract, and
+// the read says that the older history was not searched (DA-147).
+func TestWatcherApprovalsCountWhenHistoryIsRefused(t *testing.T) {
+	h := newTestHarness(t)
+	odd, spender := core.Address{0x7e, 19: 0x03}, core.Address{0xd6}
+	w := &accountWorld{
+		head: makeFreshTestHeaderJSON(t, 9_000, uint64(h.clock().Unix())-5),
+		logs: func(t *testing.T, filter map[string]json.RawMessage) any {
+			if _, named := filter["address"]; !named {
+				return logsFailure{"code": -32701, "message": "Please specify an address in your request"}
+			}
+			return []any{}
+		},
+		allowances: map[[2]core.Address]*big.Int{{odd, spender}: unitsOf("5")},
+	}
+	serveAccountWorld(t, h, w)
+	row := store.WatchActivity{ChainID: uint64(core.Anvil), Owner: accountOwner.Checksum(), Block: 8_500, TxHash: "0x" + strings.Repeat("ab", 32),
+		Kind: "approval", Counterparty: spender.Checksum(), Token: odd.Checksum(), Amount: "5", OK: true}
+	if _, err := h.store.SaveWatchPass(t.Context(), store.WatchPass{Activity: []store.WatchActivity{row}}); err != nil {
+		t.Fatal(err)
+	}
+	out := listAllowances(t, h)
+	var found bool
+	for _, a := range out.Allowances {
+		found = found || (a.Unverified && a.TokenAddress == odd.Checksum() && a.Spender == spender.Checksum() && !a.Unlimited)
+	}
+	if !found || out.Unverified == nil || !out.Unverified.HistoryRefused || out.Unverified.Failed || !out.Unverified.Incomplete {
+		t.Fatalf("rows = %+v, any-token part = %+v", out.Allowances, out.Unverified)
+	}
+	// The refusal is remembered for the session: the next read does not ask again.
+	mark := len(w.anyFilters)
+	listAllowances(t, h)
+	if len(w.anyFilters) != mark {
+		t.Fatal("a refused search was asked again")
+	}
+}
+
+// The walk of the wallet's own transactions (DA-148) finds every approval it sent, on a
+// listed token or any other, whatever the provider's log limits: here the log search finds
+// nothing. Once it covers them all, every token is complete. Two transactions in one block
+// read that block once. A wallet with code is walked but never covered.
+func TestAllowanceWalkFindsSentApprovals(t *testing.T) {
+	usdc := anvilToken(t, "USDC")
+	odd, oddSpender, usdcSpender := core.Address{0x7e, 19: 0x04}, core.Address{0xd7}, core.Address{0xd8}
+	world := func(h *testHarness, code map[core.Address]string) *accountWorld {
+		return &accountWorld{head: makeFreshTestHeaderJSON(t, 200_000, uint64(h.clock().Unix())-5), code: code,
+			txBlocks:   []uint64{150_000, 150_000, 170_500, 199_000},
+			receipts:   map[uint64][]approvalAt{150_000: {{token: usdc.Address, spender: usdcSpender}}, 170_500: {{token: odd, spender: oddSpender}}},
+			allowances: map[[2]core.Address]*big.Int{{odd, oddSpender}: unitsOf("3"), {usdc.Address, usdcSpender}: unitsOf("7")}}
+	}
+	h := newTestHarness(t)
+	w := world(h, map[core.Address]string{accountOwner: "0x"})
+	serveAccountWorld(t, h, w)
+	h.api.allowanceTick(t.Context())
+	out := listAllowances(t, h)
+	if out.Walk == nil || !out.Walk.Complete || out.Walk.Walked != 4 || out.Walk.Transactions != 4 || out.Walk.HasCode {
+		t.Fatalf("walk = %+v", out.Walk)
+	}
+	var listed, unverified bool
+	for _, a := range out.Allowances {
+		listed = listed || (a.Token == "USDC" && a.Spender == usdcSpender.Checksum() && a.Amount == "0.000007")
+		unverified = unverified || (a.Unverified && a.TokenAddress == odd.Checksum() && a.Spender == oddSpender.Checksum())
+	}
+	if !listed || !unverified {
+		t.Fatalf("rows = %+v", out.Allowances)
+	}
+	for _, tv := range out.Tokens {
+		if tv.Incomplete {
+			t.Fatalf("token %s incomplete after a covering walk: %+v", tv.Token, tv)
+		}
+	}
+	if out.Unverified == nil || out.Unverified.Incomplete {
+		t.Fatalf("any-token part = %+v", out.Unverified)
+	}
+	reads := 0
+	for _, m := range w.calls() {
+		if m == "eth_getBlockReceipts" {
+			reads++
+		}
+	}
+	if reads != 3 {
+		t.Fatalf("receipt reads = %d, want 3 blocks", reads)
+	}
+
+	h2 := newTestHarness(t)
+	serveAccountWorld(t, h2, world(h2, nil)) // every account has code in the fake
+	h2.api.allowanceTick(t.Context())
+	out = listAllowances(t, h2)
+	if out.Walk == nil || !out.Walk.Complete || !out.Walk.HasCode || !tokenView(t, out, "USDC").Incomplete {
+		t.Fatalf("a wallet with code was covered: walk %+v, USDC %+v", out.Walk, tokenView(t, out, "USDC"))
 	}
 }

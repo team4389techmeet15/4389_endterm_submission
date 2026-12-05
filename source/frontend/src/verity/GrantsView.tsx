@@ -144,8 +144,10 @@ function useGrants() {
   async function revoke(grantId: string) {
     await run("revoke:" + grantId, async () => {
       store.set({ walletOutcome: null });
-      await desktopAPI.revokeGrant({ grantId });
-      setStatus("Compare the matching code above with the browser page before approving the revoke.");
+      const { queued } = await desktopAPI.revokeGrant({ grantId });
+      setStatus(queued
+        ? "Another wallet request is still open. This revoke opens in your wallet, after its own dialog, once that one is on chain."
+        : "Compare the matching code above with the browser page before approving the revoke.");
       await refreshWallet();
     });
   }

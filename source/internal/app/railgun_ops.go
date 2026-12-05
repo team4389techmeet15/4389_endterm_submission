@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"accesslayer/internal/chain/read"
 	"accesslayer/internal/chain/registry"
 	"accesslayer/internal/core"
 	"accesslayer/internal/egress"
@@ -120,6 +121,10 @@ func (a *API) SetRailgunEnabled(ctx context.Context, req RailgunEnabledRequest) 
 	}
 	if !req.Enabled {
 		a.stopRailgunEngine()
+	} else if scope, err := a.grantScope(ctx); err == nil && scope.profile.ChainID == core.Sepolia {
+		// Bring back the account's wallet from its saved phrase. A failure leaves Create,
+		// which tries again and never writes over a saved phrase.
+		_, _ = a.restoreRailgunWallet(ctx, scope.profile.ChainID, scope.owner)
 	}
 	return a.GetRailgunWallet(ctx, RailgunWalletRequest{})
 }
@@ -322,6 +327,11 @@ func (a *API) startRailgun(ctx context.Context, action walletbridge.RailgunActio
 			br.Token = token.Checksum()
 		}
 		summary = railgunSummary{action: action, asset: strings.ToUpper(strings.TrimSpace(req.Asset)), amount: amount, decimals: decimals, token: token, base: base, from: scope.owner}
+		if action == walletbridge.RailgunShield {
+			if err := a.railgunShieldFunds(ctx, reg, summary); err != nil {
+				return RailgunOperationResponse{}, err
+			}
+		}
 		if action == walletbridge.RailgunTransfer {
 			zk, err := core.ParseZkAddress(strings.TrimSpace(req.Recipient))
 			if err != nil || (zk.ChainID != 0 && zk.ChainID != core.Sepolia) {
@@ -403,6 +413,39 @@ func railgunAsset(reg registry.Registry, asset string, shield bool) (core.Addres
 		return core.Address{}, 0, false, NewError("invalid_asset", "Choose ETH or a token listed for Sepolia.")
 	}
 	return tok.Address, tok.Decimals, false, nil
+}
+
+// railgunShieldFunds refuses a shield larger than the public balance, so the user reads
+// the reason here instead of a wallet failure. A failed read lets the shield go on: the
+// wallet still refuses a shield it cannot pay.
+func (a *API) railgunShieldFunds(ctx context.Context, reg registry.Registry, s railgunSummary) error {
+	rt, err := a.openChain(ctx, core.Sepolia)
+	if err != nil {
+		logCause("railgun shield balance", err)
+		return nil
+	}
+	defer rt.close()
+	var have core.Units
+	_, err = rt.reader.RunPass(ctx, func(ctx context.Context, p *read.ReadPass) error {
+		var rerr error
+		if s.base {
+			have, rerr = p.Balance(ctx, s.from)
+			return rerr
+		}
+		tok, _ := reg.BySymbol(s.asset)
+		have, rerr = p.TokenBalance(ctx, reg, tok, s.from)
+		return rerr
+	})
+	if err != nil {
+		logCause("railgun shield balance", err)
+		return nil
+	}
+	if have.Cmp(s.amount) >= 0 {
+		return nil
+	}
+	return NewError("insufficient_funds", fmt.Sprintf(
+		"Your public wallet holds %s %s on Sepolia, less than the %s %s to shield. Nothing was sent. Add %s to the wallet, or shield a smaller amount.",
+		have.FormatDecimals(s.decimals), s.asset, s.amount.FormatDecimals(s.decimals), s.asset, s.asset))
 }
 
 type railgunSummary struct {

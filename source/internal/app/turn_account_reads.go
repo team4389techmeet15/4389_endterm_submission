@@ -6,6 +6,7 @@ import (
 	"errors"
 	"math/big"
 	"slices"
+	"strconv"
 
 	"accesslayer/internal/chain/quote"
 	"accesslayer/internal/chain/read"
@@ -61,7 +62,7 @@ func (s *toolScope) accountTools(wallet *store.WalletState) turn.Catalog {
 	if len(protocols.Spenders()) > 0 {
 		tools = append(tools, turnTool{
 			name: chainAllowancesTool, spec: readSpec, api: s.api,
-			description: "Read the user's own non-zero token allowances. A known spender shows its name, and any other spender an external handle. incomplete_assets lists tokens whose older approvals are not checked yet. Omit assets to check all supported tokens.",
+			description: "Read the user's own non-zero token allowances. A known spender shows its name, and any other spender an external handle. incomplete_assets lists tokens whose older approvals are not checked yet. unchecked_assets lists tokens this read could not check and why (rate_limited, refused by the provider, unavailable). Omit assets to check all supported tokens and also unverified_tokens: allowances on tokens the app does not know, by external handle; say they are unverified and never suggest calling or trusting those tokens. unverified_history says if older approvals on such tokens were not searched.",
 			schema:      assets,
 			execute:     s.readAllowances,
 		})
@@ -218,24 +219,53 @@ func (s *toolScope) readAllowances(ctx context.Context, raw json.RawMessage) (js
 	}
 	defer rt.close()
 	tokens := accountTokens(rt.registry, requested, func(registry.Token) bool { return true })
-	head, results, err := s.api.readAllowancesAt(ctx, rt, protocols, owner, tokens)
+	// Asking for named assets skips the scan for unlisted tokens (DA-146).
+	unverified := len(requested) == 0
+	res, err := s.api.readAllowancesAt(ctx, rt, protocols, owner, tokens, unverified)
 	if err != nil {
 		return nil, err
 	}
+	others := res.others
 	var out struct {
-		Allowances        []string       `json:"allowances"`
-		AssetsNotDeployed []string       `json:"assets_not_deployed,omitempty"`
-		IncompleteAssets  []string       `json:"incomplete_assets,omitempty"`
-		Block             *uint64        `json:"block,omitempty"`
-		Applied           accountApplied `json:"applied"`
-		Note              string         `json:"note,omitempty"`
+		Allowances        []string `json:"allowances"`
+		AssetsNotDeployed []string `json:"assets_not_deployed,omitempty"`
+		IncompleteAssets  []string `json:"incomplete_assets,omitempty"`
+		UnverifiedTokens  []string `json:"unverified_tokens,omitempty"`
+		UnverifiedPartial bool     `json:"unverified_incomplete,omitempty"`
+		// UnverifiedHistory says why older approvals on unlisted tokens were not searched:
+		// not_allowed_by_provider or failed (DA-147).
+		UnverifiedHistory string `json:"unverified_history,omitempty"`
+		// UncheckedAssets are tokens this read could not check, each with its reason.
+		UncheckedAssets []string `json:"unchecked_assets,omitempty"`
+		// AllSentFound says that the walk of the wallet's own transactions found every
+		// approval it sent (DA-148); OwnWalked is that walk's progress while it runs, and
+		// OwnNote why it cannot cover them.
+		AllSentFound bool           `json:"all_sent_approvals_found,omitempty"`
+		OwnWalked    string         `json:"own_transactions_walked,omitempty"`
+		OwnNote      string         `json:"own_transactions_note,omitempty"`
+		Block        *uint64        `json:"block,omitempty"`
+		Applied      accountApplied `json:"applied"`
+		Note         string         `json:"note,omitempty"`
 	}
 	out.Allowances = []string{}
-	out.Block = s.out.block(head.Number)
+	out.Block = s.out.block(res.head.Number)
+	out.AllSentFound = res.walk.covers()
+	switch {
+	case res.walk.failure != "":
+		out.OwnNote = "the provider keeps no old state, so the wallet's own transactions cannot be walked"
+	case res.walk.hasCode:
+		out.OwnNote = "the wallet has code, so others' transactions can approve for it"
+	case !out.AllSentFound:
+		v := res.walk.view()
+		out.OwnWalked = strconv.FormatUint(v.Walked, 10) + " of " + strconv.FormatUint(v.Transactions, 10) + ", continuing in the background"
+	}
 	amounts := s.out.amounts()
-	for _, r := range results {
+	for _, r := range res.tokens {
 		out.Applied.Assets = append(out.Applied.Assets, r.token.Symbol)
 		switch {
+		case r.failure != "":
+			out.UncheckedAssets = append(out.UncheckedAssets, r.token.Symbol+": "+r.failure)
+			continue
 		case r.notDeployed:
 			out.AssetsNotDeployed = append(out.AssetsNotDeployed, r.token.Symbol)
 			continue
@@ -252,6 +282,32 @@ func (s *toolScope) readAllowances(ctx context.Context, raw json.RawMessage) (js
 				i := len(out.Allowances) - 1
 				amounts.balance(f.units.BigInt(), r.token.Decimals, r.token.Symbol, func(v string) { out.Allowances[i] = spender + ": " + v })
 			}
+		}
+	}
+	// Unverified tokens: by handle, with no symbol and no amount, which the token itself reports.
+	if unverified {
+		out.UnverifiedPartial = !others.complete()
+		switch others.history {
+		case "":
+		case failRefused:
+			out.UnverifiedHistory = "not_allowed_by_provider"
+		default:
+			out.UnverifiedHistory = "failed"
+		}
+		for _, f := range others.findings {
+			spender, err := s.spenderForModel(ctx, allowanceFinding{spender: f.spender, name: spenderName(protocols, rt.registry, f.spender)})
+			if err != nil {
+				return nil, err
+			}
+			token, err := s.out.address(ctx, f.token, nil)
+			if err != nil {
+				return nil, err
+			}
+			size := "limited"
+			if f.units.BigInt().Cmp(maxUint256) == 0 {
+				size = "unlimited"
+			}
+			out.UnverifiedTokens = append(out.UnverifiedTokens, spender+": "+size+" of unverified token "+token)
 		}
 	}
 	if out.Note, err = amounts.register(ctx); err != nil {

@@ -34,7 +34,7 @@ var (
 	errNoteArgs = toolFailure{code: "invalid_note", retry: turn.RetryFixArguments,
 		message: "Action save needs text, the user's own words; action forget needs note, an ID such as n2 from memory_recall kind notes."}
 	errNoteNotTyped = toolFailure{code: "note_not_typed", retry: turn.RetryFixArguments,
-		message: "A note must quote, as typed, a whole sentence of the user's message in this turn that asks you to remember it, or the rest of the sentence after \"remember that\". Quote it, or ask the user what to remember."}
+		message: "A note must quote, as typed, a whole sentence of the user's message in this turn, or of the message their answer to your question continues, or the rest of the sentence after \"remember that\". Quote it, or ask the user what to remember."}
 	errNoteTooLong = toolFailure{code: "note_too_long", retry: turn.RetryNever,
 		message: "A note holds at most 280 characters. Ask the user for a shorter note."}
 	errNoteExists = toolFailure{code: "note_exists", retry: turn.RetryNever,
@@ -388,7 +388,7 @@ func (s *toolScope) noteMemory(ctx context.Context, raw json.RawMessage) (json.R
 // saveNote saves the note that the quote marks in the user's message of this turn, as the
 // user typed it, after the user confirms the exact note in a native dialog.
 func (s *toolScope) saveNote(ctx context.Context, quote string) (json.RawMessage, error) {
-	text, err := s.typedNote(quote)
+	text, answered, err := s.typedNote(quote)
 	if err != nil {
 		return nil, err
 	}
@@ -410,12 +410,20 @@ func (s *toolScope) saveNote(ctx context.Context, quote string) (json.RawMessage
 		return nil, errNotesFull
 	}
 	s.memorySaved = true
-	warning, _ := turn.UntrustedApproval(ctx)
-	approved, err := s.api.prompter.Confirm(ctx, ConfirmRequest{
+	req := ConfirmRequest{
 		Title: "Save to memory?", Message: "Note: " + text,
-		Detail:       warning + "Verity will read this note in later chats when it helps. A note never pays, approves or signs anything. You can delete it on the Memory screen.",
+		Detail:       "Verity will read this note in later chats when it helps. A note never pays, approves or signs anything. You can delete it on the Memory screen.",
 		ConfirmLabel: "Save", CancelLabel: "Don't save",
-	})
+	}
+	var approved bool
+	if answered {
+		// The request to remember came from an answer to the assistant's question, whose
+		// words the model wrote, so the user sees the exact note every time (DA-150).
+		req.Detail = "You chose to remember this when you answered the assistant's question. It is a sentence you typed earlier in this chat. " + req.Detail
+		approved, err = s.api.prompter.Confirm(ctx, req)
+	} else {
+		approved, err = s.confirmSave(ctx, req)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -447,28 +455,42 @@ func (s *toolScope) saveNote(ctx context.Context, quote string) (json.RawMessage
 // (note_not_typed), and for a span that holds the amount memory gave an asset in this turn
 // (note_amount_without_asset): the note would keep the digits without the asset, so a later
 // recall could not hide them as an amount.
-func (s *toolScope) typedNote(quote string) (string, error) {
-	start, end, ok := noteSpan(s.typedText.Text, quote)
+func (s *toolScope) typedNote(quote string) (string, bool, error) {
+	var src noteSource
+	start, end, ok, answered := 0, 0, false, false
+	for _, c := range s.noteSources() {
+		if start, end, ok = noteSpan(c.Text, quote); ok {
+			src = c
+			break
+		}
+	}
+	if !ok && s.askedNote != nil {
+		// An answer to a question asked to remember it (DA-150): a whole sentence of the
+		// asking message, saved only after a dialog that always shows.
+		if start, end, ok = sentenceSpan(s.askedNote.Text, quote); ok {
+			src, answered = *s.askedNote, true
+		}
+	}
 	if !ok {
-		return "", errNoteNotTyped
+		return "", false, errNoteNotTyped
 	}
-	if h := s.typedText.RememberedAmount; h != "" && strings.Contains(s.typedText.Text[start:end], h) {
-		return "", errNoteAmountNoAsset
+	if h := src.Remembered; h != "" && strings.Contains(src.Text[start:end], h) {
+		return "", false, errNoteAmountNoAsset
 	}
-	rs, re, ok := s.typedText.RawSpan(start, end)
-	if !ok || re > len(s.typedRaw) {
-		return "", errNoteNotTyped
+	rs, re, ok := src.rawSpan(start, end)
+	if !ok || re > len(src.Raw) {
+		return "", false, errNoteNotTyped
 	}
 	known := true
-	text := vault.NameHandleRe.ReplaceAllStringFunc(s.typedRaw[rs:re], func(h string) string {
+	text := vault.NameHandleRe.ReplaceAllStringFunc(src.Raw[rs:re], func(h string) string {
 		name, found := s.names[h]
 		known = known && found
 		return name
 	})
 	if text = cleanNote(text); !known || text == "" {
-		return "", errNoteNotTyped
+		return "", false, errNoteNotTyped
 	}
-	return text, nil
+	return text, answered, nil
 }
 
 // cleanNote is a note on one line with plain spaces and no format characters, such as a
@@ -569,3 +591,76 @@ func (s *toolScope) savedNotesLine(ctx context.Context) string {
 
 // noteID is the ID a note has in a recall.
 func noteID(id int64) string { return "n" + strconv.FormatInt(id, 10) }
+
+// noteSource is a typed message whose sentences a note may quote: its screened text, the raw
+// input behind it, the map from one to the other (screen.UserResult.RawMap), and the amount
+// handle that took a remembered asset in that turn (DA-150).
+type noteSource struct {
+	Text       string `json:"text"`
+	Raw        string `json:"raw"`
+	ToRaw      []int  `json:"toRaw"`
+	Remembered string `json:"remembered,omitempty"`
+}
+
+// rawSpan maps a span of Text to the raw input, as screen.UserResult.RawSpan does.
+func (n noteSource) rawSpan(start, end int) (int, int, bool) {
+	if len(n.ToRaw) != len(n.Text)+1 || start < 0 || end < start || end > len(n.Text) {
+		return 0, 0, false
+	}
+	rs, re := n.ToRaw[start], n.ToRaw[end]
+	if re < rs || rs < 0 {
+		return 0, 0, false
+	}
+	return rs, re, true
+}
+
+// typedSource is the user's typed message of this turn as a note source, if it has one.
+func (s *toolScope) typedSource() (noteSource, bool) {
+	if s.typedText.Text == "" {
+		return noteSource{}, false
+	}
+	return noteSource{Text: s.typedText.Text, Raw: s.typedRaw, ToRaw: s.typedText.RawMap(), Remembered: s.typedText.RememberedAmount}, true
+}
+
+// noteSources are the messages a note may quote: this turn's typed message, then, in an
+// answer turn, the typed message of the turn that asked (DA-150), so a note the user asked
+// for by clicking an answer can quote what they typed before the question.
+func (s *toolScope) noteSources() []noteSource {
+	var out []noteSource
+	if src, ok := s.typedSource(); ok {
+		out = append(out, src)
+	}
+	if s.askedNote != nil {
+		out = append(out, *s.askedNote)
+	}
+	return out
+}
+
+// sentenceSpan finds a quote that is one whole sentence of message, words compared as in
+// noteSpan, and returns the bytes it covers. A question is no sentence to note. It is the
+// note of an answer turn whose answer asked to remember (DA-150): the asking message need not
+// hold a request of its own.
+func sentenceSpan(message, quote string) (int, int, bool) {
+	msg, q := noteTokens(message), noteTokens(quote)
+	if len(q) < 2 {
+		return 0, 0, false
+	}
+	for at := 0; at+len(q) <= len(msg); at++ {
+		end := at + len(q)
+		if at > 0 && !strings.ContainsAny(noteGap(message, msg, at), noteSentenceBreaks) ||
+			end < len(msg) && !strings.ContainsAny(noteGap(message, msg, end), noteSentenceBreaks) {
+			continue
+		}
+		match := true
+		for j := range q {
+			if msg[at+j].word != q[j].word || (j > 0 && strings.ContainsAny(noteGap(message, msg, at+j), noteSentenceBreaks)) {
+				match = false
+				break
+			}
+		}
+		if match && !questionAt(message, msg, end-1) {
+			return msg[at].start, msg[end-1].end, true
+		}
+	}
+	return 0, 0, false
+}

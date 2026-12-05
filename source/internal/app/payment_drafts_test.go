@@ -881,7 +881,8 @@ func TestSpokenSwapAmountNeedsTyping(t *testing.T) {
 	}
 }
 
-// The save_contact dialog says that an address came from an ENS name the user typed.
+// The save_contact dialog, shown after outside text, says that an address came from an ENS
+// name the user typed.
 func TestSaveContactDialogNamesTheENSOrigin(t *testing.T) {
 	h, conv := newPaymentHarness(t)
 	addr := mustAddress(t, payee(5))
@@ -889,11 +890,13 @@ func TestSaveContactDialogNamesTheENSOrigin(t *testing.T) {
 		ChainID: uint64(core.Anvil), BlockNumber: 1, ResolvedAtMs: 1}); err != nil {
 		t.Fatal(err)
 	}
-	if res, _ := saveContactTurn(t, h, conv, "Save "+payee(5)+" as Carol", "Carol", ""); res.Status != turn.StatusOK {
-		t.Fatalf("save_contact = %+v", res)
+	coord, _, err := h.api.screenUserTurn(t.Context(), conv, 1, "Save carol.eth as Carol", nil, nil, false)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if d := h.prompter.lastConfirm(); !strings.Contains(d.Detail, "the address of the ENS name carol.eth that you typed in this chat") {
-		t.Fatalf("dialog detail = %q", d.Detail)
+	scope := toolScope{api: h.api, privacy: coord, seq: 1}
+	if origin, err := scope.addressOrigin(t.Context(), addr); err != nil || !strings.Contains(origin, "the address of the ENS name carol.eth that you typed in this chat") {
+		t.Fatalf("origin = %q, %v", origin, err)
 	}
 }
 

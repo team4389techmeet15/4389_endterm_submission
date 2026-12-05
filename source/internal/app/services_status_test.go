@@ -312,11 +312,13 @@ func TestRapidTogglesEndInLastState(t *testing.T) {
 		wg.Add(3)
 		go func() {
 			defer wg.Done()
-			mode := store.ModeOff
+			// The simulator has no Off, so the flips go between Included and My own; both
+			// change whether the host runs the bundled one.
+			req := SetServiceModeRequest{Service: ServiceSim, Mode: store.ModeOwn, OwnAddr: "http://127.0.0.1:8545"}
 			if i%2 == 0 {
-				mode = store.ModeIncluded
+				req = SetServiceModeRequest{Service: ServiceSim, Mode: store.ModeIncluded}
 			}
-			if _, err := h.api.SetServiceMode(ctx, SetServiceModeRequest{Service: ServiceSim, Mode: mode}); err != nil {
+			if _, err := h.api.SetServiceMode(ctx, req); err != nil {
 				t.Error(err)
 			}
 		}()

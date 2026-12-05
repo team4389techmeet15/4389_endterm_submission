@@ -298,6 +298,13 @@ body{box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-in
 .receipt-subtotal{border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
 
 .review-amount{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;font:inherit}
+.review-amount span{white-space:nowrap}
+/* The amount column may shrink, so a long amount never pushes past the card. */
+.review-transfer .amt>div{min-width:0}
+/* Warnings on a review card each stand apart instead of touching. */
+.review-transfer .rc-b>.banner+.banner{margin-top:12px}
+.review-transfer .rc-b>.banner .banner-body{gap:6px}
+.review-transfer .rc-b>.banner .banner-text{line-height:1.5}
 .review-amount input{min-width:0;max-width:100%;padding:2px 0;border:0;border-bottom:1px dashed var(--line2);border-radius:0;background:transparent;color:var(--text);font:inherit;text-align:right;outline-offset:4px}
 .review-amount input:focus{border-bottom-color:var(--blue2)}
 .review-amount input[aria-invalid="true"]{border-bottom-color:var(--neg)}

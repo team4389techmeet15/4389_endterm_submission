@@ -67,6 +67,11 @@ func (a *API) PayExternalAddress(ctx context.Context, req PayExternalAddressRequ
 		if entry.Kind != vault.KindAddress {
 			return NewError("invalid_params", "This handle is not an address.")
 		}
+		// The same rule as the reply's rows (DA-145): an address read from the chain is not
+		// offered for payment, so a click on one is refused before any dialog.
+		if !payableExternal(entry) {
+			return NewError("address_not_payable", "Only an address from an attached document or a web page can be paid from a reply. If you trust this address, save it as a contact first.")
+		}
 		addr, err := entry.Address()
 		if err != nil {
 			return err

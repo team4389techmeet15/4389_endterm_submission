@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"accesslayer/internal/core"
 	"accesslayer/internal/railgun"
@@ -317,4 +318,53 @@ func mustAppAddr(t *testing.T, s string) core.Address {
 		t.Fatal(err)
 	}
 	return a
+}
+
+// A shield larger than the public balance stops before the wallet opens and names what
+// the wallet holds; a shield within it goes on to the bridge.
+func TestRailgunShieldRefusesShortBalance(t *testing.T) {
+	f, fb := newRailgunOpsFixture(t)
+	ctx := context.Background()
+	if _, err := f.h.api.RailgunSync(ctx, RailgunWalletRequest{}); err != nil {
+		t.Fatal(err)
+	}
+	keys, err := f.h.api.railgunKeys(ctx, core.Sepolia, f.owner)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer keys.Zero()
+	res := walletbridge.Result{Status: walletbridge.StatusOK, Kind: walletbridge.KindRailgun, Railgun: &walletbridge.RailgunResult{
+		Action: walletbridge.RailgunSync, ZkAddress: core.EncodeZkAddress([32]byte{1}, [32]byte(keys.ViewingPublicKey()), 0),
+		SpendingPublicKey: strings.Repeat("ab", 64), ScanComplete: true, ScanPercent: 100,
+	}}
+	if err := f.h.api.rememberRailgunResult(ctx, res); err != nil {
+		t.Fatal(err)
+	}
+	// The fake chain reports 2.5 USDC and 1 ETH.
+	srv, _ := newFakeBalanceRPC(t, core.Sepolia)
+	f.h.useRPC(t, core.Sepolia, srv.URL)
+	// Its block is from 1700000000; a fresh clock lets the read pass the head-age check.
+	f.h.api.now = func() time.Time { return time.Unix(1700000010, 0) }
+
+	sent := len(fb.got)
+	for _, short := range []RailgunAmountRequest{{Asset: "USDC", Amount: "20"}, {Asset: "ETH", Amount: "2"}} {
+		_, err := f.h.api.RailgunShield(ctx, short)
+		wantAPIError(t, err, "insufficient_funds")
+		if !strings.Contains(err.Error(), "Nothing was sent") {
+			t.Errorf("shield %+v: message %q", short, err)
+		}
+	}
+	_, err = f.h.api.RailgunShield(ctx, RailgunAmountRequest{Asset: "USDC", Amount: "20"})
+	if !strings.Contains(err.Error(), "2.5 USDC") {
+		t.Errorf("message does not name the balance: %q", err)
+	}
+	if len(fb.got) != sent {
+		t.Fatal("a short shield reached the wallet bridge")
+	}
+	if _, err := f.h.api.RailgunShield(ctx, RailgunAmountRequest{Asset: "USDC", Amount: "1"}); err != nil {
+		t.Fatal(err)
+	}
+	if len(fb.got) != sent+1 {
+		t.Fatal("a funded shield did not reach the wallet bridge")
+	}
 }

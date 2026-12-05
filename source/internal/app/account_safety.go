@@ -2,6 +2,8 @@ package app
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"slices"
 
 	"accesslayer/internal/chain/query"
@@ -9,6 +11,8 @@ import (
 	"accesslayer/internal/chain/registry"
 	"accesslayer/internal/core"
 	"accesslayer/internal/privacy/vault"
+	"accesslayer/internal/turn"
+	"accesslayer/internal/walletbridge"
 )
 
 // Warning codes of the account safety checks.
@@ -59,11 +63,19 @@ func (a *API) GetAccountSafety(ctx context.Context, _ GetAccountSafetyRequest) (
 	if wallet == nil {
 		return AccountSafetyView{}, NewError("wallet_not_set", "Connect a wallet or set a watch-only address first.")
 	}
-	_, profile, err := a.activeChainProfile(ctx, 0)
+	ctx, recordID, err := panelScope(ctx)
 	if err != nil {
 		return AccountSafetyView{}, err
 	}
-	ctx, recordID, err := panelScope(ctx)
+	view, err := a.accountSafety(ctx, wallet.Address)
+	view.RecordID = recordID
+	return view, err
+}
+
+// accountSafety reads the account's code at one pinned block in the scope of ctx: a panel
+// scope for the Wallet view, the turn's scope for the chat tool.
+func (a *API) accountSafety(ctx context.Context, account core.Address) (AccountSafetyView, error) {
+	_, profile, err := a.activeChainProfile(ctx, 0)
 	if err != nil {
 		return AccountSafetyView{}, err
 	}
@@ -76,19 +88,17 @@ func (a *API) GetAccountSafety(ctx context.Context, _ GetAccountSafetyRequest) (
 	var delegated, contract bool
 	head, err := rt.reader.RunPass(ctx, func(ctx context.Context, pass *read.ReadPass) error {
 		var err error
-		if delegate, delegated, err = query.Delegation(ctx, pass, wallet.Address); err != nil || delegated {
+		if delegate, delegated, err = query.Delegation(ctx, pass, account); err != nil || delegated {
 			return err
 		}
-		code, err := pass.Code(ctx, wallet.Address)
+		code, err := pass.Code(ctx, account)
 		contract = len(code) > 0
 		return err
 	})
 	if err != nil {
 		return AccountSafetyView{}, mapChainAPIError(err)
 	}
-	view := accountSafetyView(profile.ChainID, wallet.Address, head.Number, delegate, delegated, contract)
-	view.RecordID = recordID
-	return view, nil
+	return accountSafetyView(profile.ChainID, account, head.Number, delegate, delegated, contract), nil
 }
 
 func accountSafetyView(chainID core.ChainID, account core.Address, block uint64, delegate core.Address, delegated, contract bool) AccountSafetyView {
@@ -153,4 +163,157 @@ func (a *API) flagLookalikeSenders(ctx context.Context, chainID core.ChainID, ac
 		}
 	}
 	return nil
+}
+
+// accountDelegationTool lets the chat check or remove the account's EIP-7702 delegation
+// (Proposal DA-141); account_upgrade sets one up. Only the wallet can sign a removal: the
+// app holds no key, and wallets do not let an app ask for that signature. So the tool reads
+// the chain, tells the user what to do in the wallet, and a later check confirms the change.
+const accountDelegationTool = "account_delegation"
+
+func (s *toolScope) delegationTool() turnTool {
+	return turnTool{
+		name: accountDelegationTool, spec: readSpec, api: s.api,
+		description: "EIP-7702 delegation: check it, or get the wallet steps to remove it. To set one up, use account_upgrade.",
+		schema:      schema(`"action":{"type":"string","enum":["check","remove"]}`, `"action"`),
+		execute:     s.accountDelegation,
+	}
+}
+
+func (s *toolScope) accountDelegation(ctx context.Context, raw json.RawMessage) (json.RawMessage, error) {
+	var args struct {
+		Action string `json:"action"`
+	}
+	if err := json.Unmarshal(raw, &args); err != nil {
+		return nil, err
+	}
+	view, err := s.api.accountSafety(ctx, s.wallet)
+	if err != nil {
+		return nil, err
+	}
+	out := struct {
+		// Account is the account read: [MY_WALLET], the wallet connected in this turn.
+		Account    string `json:"account"`
+		Switched   bool   `json:"account_switched_since_last_message,omitempty"`
+		Delegation string `json:"delegation"` // none, app_delegator or unknown_contract
+		Delegate   string `json:"delegate_address,omitempty"`
+		Name       string `json:"delegate_name,omitempty"`
+		Contract   bool   `json:"account_is_contract,omitempty"`
+		Block      uint64 `json:"checked_at_block"`
+		// Changed is always false: this tool reads the chain and changes nothing.
+		Changed bool   `json:"app_changed_anything"`
+		Next    string `json:"next,omitempty"`
+	}{Account: vault.MyWalletHandle, Delegation: "none", Name: view.DelegateName, Contract: view.ContractCode, Block: view.CheckedAtBlock}
+	if s.privacy != nil {
+		out.Switched = s.privacy.WalletChanged()
+	}
+	if view.Delegate != "" {
+		// The delegate's address as a handle: the user's screen shows the full address.
+		delegate, err := core.ParseAddress(view.Delegate)
+		if err != nil {
+			return nil, err
+		}
+		if out.Delegate, err = s.out.address(ctx, delegate, nil); err != nil {
+			return nil, err
+		}
+	}
+	switch {
+	case view.Delegate == "":
+	case view.DelegateKnown:
+		out.Delegation = "app_delegator"
+	default:
+		out.Delegation = "unknown_contract"
+	}
+	out.Next = delegationNext(args.Action, out.Delegation)
+	return json.Marshal(out)
+}
+
+// delegationNext is the fixed instruction for an action in a delegation state.
+func delegationNext(action, state string) string {
+	const walletOnly = "Only the user's wallet can sign this change: the app holds no key, and wallets do not let an app ask for that signature. "
+	switch {
+	case action == "remove" && state == "none":
+		return "The account has no delegation. Nothing to remove."
+	case action == "remove":
+		note := ""
+		if state == "app_delegator" {
+			note = "Grants stop working once the delegation is gone. "
+		}
+		return "NOT REMOVED: the delegation is still active, and the app started nothing. Tell the user it is not removed yet; never say the removal was started or initiated. " + walletOnly + note +
+			"In the wallet, open this account's settings and switch it back to a standard account. Then call check again to confirm."
+	case state == "unknown_contract":
+		return "An unknown contract can act for this account. If the user did not set it, offer to remove it."
+	}
+	return ""
+}
+
+// accountUpgradeTool asks the wallet to switch the account to a smart account, with no
+// grant or payment (Proposal DA-141). The app cannot sign a delegation, so it sends the
+// wallet an EIP-5792 atomic batch of two calls that move nothing: a wallet that can
+// upgrade the account (capability status "ready") asks the user to switch it first. The
+// wallet picks the delegate; a later check reads which one it set.
+const accountUpgradeTool = "account_upgrade"
+
+func (s *toolScope) upgradeTool() turnTool {
+	return turnTool{
+		name: accountUpgradeTool, spec: draftSpec, api: s.api,
+		description: "Enable or set up EIP-7702 delegation (smart account) with no grant or payment. Call it directly: it checks the account first. A dialog reviews, then the wallet asks.",
+		schema:      schema(``, ``), extract: noFields, execute: s.accountUpgrade,
+	}
+}
+
+func (s *toolScope) accountUpgrade(ctx context.Context, _ json.RawMessage) (json.RawMessage, error) {
+	op, err := s.api.startAccountUpgrade(ctx)
+	if err != nil {
+		var apiErr *APIError
+		if errors.As(err, &apiErr) && apiErr != nil && apiErr.Code == "already_delegated" {
+			return nil, turn.RecoverableError{Code: apiErr.Code, Data: apiErr.Message, Retry: turn.RetryNever}
+		}
+		return nil, err
+	}
+	return json.Marshal(map[string]string{
+		"status": "awaiting_wallet_approval", "matching_code": op.MatchingCode,
+		"next": "NOT SET UP YET: the wallet is open. Tell the user to accept the switch to a smart account, then confirm the batch, which sends nothing. Then call account_delegation with check to confirm.",
+	})
+}
+
+// startAccountUpgrade reviews and opens the upgrade batch for the connected wallet.
+func (a *API) startAccountUpgrade(ctx context.Context) (WalletOperationInfo, error) {
+	scope, err := a.grantScope(ctx)
+	if err != nil {
+		return WalletOperationInfo{}, err
+	}
+	view, err := a.accountSafety(ctx, scope.owner)
+	if err != nil {
+		return WalletOperationInfo{}, err
+	}
+	if view.Delegate != "" {
+		return WalletOperationInfo{}, NewError("already_delegated", "The account already has a delegation. Call account_delegation with check to see it.")
+	}
+	if a.prompter == nil || a.actionBridge == nil {
+		return WalletOperationInfo{}, NewError("wallet_open_failed", "The browser wallet could not be opened.")
+	}
+	yes, err := a.prompter.Confirm(ctx, ConfirmRequest{
+		Title:   "Switch to a smart account?",
+		Message: "Your wallet will offer to switch " + scope.owner.Checksum() + " to a smart account (EIP-7702).",
+		Detail: "The wallet chooses and shows the smart account contract. To carry the request, the app sends two calls to your own account with no ETH and no data, so nothing moves. " +
+			"You can switch back in the wallet's account settings.",
+		ConfirmLabel: "Open wallet", CancelLabel: "Cancel",
+	})
+	if err != nil || !yes {
+		return WalletOperationInfo{}, NewError("approval_declined", "The account upgrade was cancelled.")
+	}
+	browser, err := a.resolveWalletBrowser(ctx)
+	if err != nil {
+		return WalletOperationInfo{}, err
+	}
+	op, err := a.actionBridge.StartSendBatch(ctx, browser, walletbridge.SendBatchRequest{
+		From: scope.owner.Checksum(), ChainID: scope.profile.ChainID, Calls: walletbridge.UpgradeCalls(scope.owner),
+	})
+	if err != nil {
+		return WalletOperationInfo{}, NewError("wallet_open_failed", "The browser wallet could not be opened.")
+	}
+	// The answer only needs a notice: no payment or order follows it.
+	budgetOperations.Store(op.OperationID, accountUpgradeTool)
+	return WalletOperationInfo{OperationID: op.OperationID, Kind: string(op.Kind), MatchingCode: op.MatchingCode, TargetChainID: uint64(op.TargetChainID), ExpiresAtMs: op.ExpiresAt.UnixMilli()}, nil
 }

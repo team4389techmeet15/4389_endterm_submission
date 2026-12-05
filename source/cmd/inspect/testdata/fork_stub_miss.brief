@@ -2,7 +2,7 @@ fork source=turn_3b066804f6d1d077173cfe4d06002e6a from=1 endpoint=loopback overr
 ended=stub_miss step=2 tool=get_balance args={account:handle:MY_WALLET,asset:enum:USDC} reason=no_result first_difference=1
 a=turn_3b066804f6d1d077173cfe4d06002e6a state=answered class=none b=turn_b24fe3786022b2de047a3efd9eca80b7 state=stopped class=user
 diag class=none->user first=-->2 recovery=-->-
-totals model_steps=2->1 prompt_tokens=200->60 output_tokens=16->7 prefix_reused_bytes=5661->- request_bytes=11499->5660 prefix_reuse_ratio=0.9697->-
+totals model_steps=2->1 prompt_tokens=200->60 output_tokens=16->7 prefix_reused_bytes=5887->- request_bytes=11951->5886 prefix_reuse_ratio=0.9708->-
 only_b stopped@2:get_balance user
 step pos=2 a=2:tool:get_balance:ok b=2:tool:get_balance:stopped:[user]
 step pos=3 a=3:model:reply b=-

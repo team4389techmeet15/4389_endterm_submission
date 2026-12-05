@@ -1093,7 +1093,16 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
     ({ id, kind: "admit", mode: "send", tier: "exact", asset: "ETH", amount, recipient: PAYEE, ...extra });
   const draft = (id: string, ref: string, calls: PaymentProposal[]): PaymentProposal => ({ ...calls[0]!, ref, calls });
   const pay = {
-    proposals: paymentScenario
+    proposals: scenario === "payment-call-draft"
+      // One bridge call draft, as internal/app/call_drafts.go shows it.
+      ? [{ conversationId: "conv_gas", proposal: { id: "draft_call", kind: "call", ref: "D1", call: {
+          action: "cctp_send", target: PAYEE, calls: 2, sends: params.get("noSends") === "1" ? [] : ["10 USDC"], receives: [params.get("noSends") === "1" ? "9.900247 USDC" : "10 USDC on base_sepolia"],
+          maxFeeWei: "42000000000000", simulator: "anvil", block: 6021490, reviewedAtMs: now() } } as PaymentProposal },
+        // ?twoCalls=1 adds a second call draft, newer than the first, as two LP closes are.
+        ...(params.get("twoCalls") === "1" ? [{ conversationId: "conv_gas", proposal: { id: "draft_call2", kind: "call", ref: "D2", call: {
+          action: "lp_decrease", target: PAYEE, calls: 1, sends: [], receives: ["29.699999 USDC"],
+          maxFeeWei: "42000000000000", simulator: "anvil", block: 6021491, reviewedAtMs: now() } } as PaymentProposal }] : [])]
+      : paymentScenario
       ? [
           {
             conversationId: "conv_gas",
@@ -1148,7 +1157,7 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
       chainId: 11155111,
       from: ADDRESS,
       legs: legs.map((x) => ({
-        id: x.leg, draft: x.draft, to: x.recipient ?? PAYEE, asset: params.get("mixedTokens") === "1" && x.leg.endsWith("-1") ? "USDC" : x.asset ?? "ETH", amount: x.amount ?? "0",
+        id: x.leg, draft: x.draft, to: x.recipient ?? PAYEE, asset: params.get("mixedTokens") === "1" && x.leg.endsWith("-1") ? "USDC" : x.asset ?? "ETH", amount: params.get("amount") ?? x.amount ?? "0",
         ...(scenario === "payment-ens" ? { name: "alice.eth" } : {}),
         ...(scenario === "payment-usd"
           ? {
@@ -1163,7 +1172,8 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
       warnings: scenario === "payment-first" ? ["First payment to this address from this account. Check the address with the recipient before you approve."]
         : scenario === "payment-ens" ? ["This name's address does not name it back as its primary name. Check the address with the recipient."] : [],
       ...(scenario === "payment-first" ? { warningCodes: ["first_recipient"] } : {}),
-      ...(scenario === "payment-ens" ? { warningCodes: ["ens_not_reverse"] } : {}),
+      // ?firstToo=1 adds the first-payment warning, to show two warnings together.
+      ...(scenario === "payment-ens" ? { warningCodes: params.get("firstToo") === "1" ? ["ens_not_reverse", "first_recipient"] : ["ens_not_reverse"] } : {}),
       public: ["sender", "recipient", "amount"],
       expiresAtMs: now() + 2 * MIN,
       ...(scenario === "payment-contract" ? { contractRecipients: [PAYEE] } : {}),
@@ -1313,6 +1323,11 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
       spenderName: "", amount: "2.5", unlimited: false, incomplete: true,
     },
   ];
+  // An allowance on a token outside the list: address only, no symbol or amount, no revoke.
+  const unverifiedAllowance: AllowanceView = {
+    token: "", tokenAddress: "0x7E00000000000000000000000000000000000001", spender: "0xD400000000000000000000000000000000000000",
+    spenderName: "", amount: "", unlimited: true, incomplete: true, unverified: true,
+  };
   const pendingGrants = params.get("pendingGrant") === "returned" ? [{ operationId: "request_waiting", status: "returned" }] : [];
   const grantList: GrantView[] = scenario === "grants"
     ? [
@@ -2347,6 +2362,10 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
       if (!picked.length || picked.length !== ids.length) {
         throw new MockError("review_changed", "Only an authorized payment draft can be prepared.");
       }
+      // Go refuses drafts that cannot share one batch, such as a transfer and a swap.
+      if (params.get("noBatch") === "1" && picked.length > 1) {
+        throw new MockError("invalid_batch", "These payments cannot be combined into a single batch.");
+      }
       const review = mockReview(picked.map((x) => x.proposal));
       if (params.get("shortcutMismatch") === "network") review.chainId = 1;
       if (params.get("shortcutMismatch") === "amount") review.legs[0]!.amount = "0.01";
@@ -2382,6 +2401,35 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
       const review = mockReview(picked.map((x) => x.proposal));
       pay.requoted.add(review.id);
       return { review };
+    },
+    // As internal/app/call_drafts.go ApproveDraft: the native dialog, then the wallet opens.
+    // Go then lists the sent call from its call action: pending, then a receipt (appendCallPayments).
+    ApproveDraft: (p) => {
+      const id = String(p.id ?? "");
+      const draft = pay.proposals.find((x) => x.proposal.id === id)?.proposal;
+      pay.proposals = pay.proposals.filter((x) => x.proposal.id !== id);
+      const op: WalletOperationInfo = { operationId: "op_call", kind: "sign_call", matchingCode: "CALL-0001", targetChainId: 11155111, expiresAtMs: now() + 600_000 };
+      st.wallet.activeOperation = op;
+      const [amount = "", asset = ""] = (draft?.call?.sends[0] ?? "").split(" ");
+      const pending: PendingPayment = { reviewId: id, state: "dispatching",
+        details: { transfer: false, chainId: 11155111, from: ADDRESS, legs: [{ id, draft: id, to: draft?.call?.target ?? PAYEE, asset, amount }], updatedAtMs: now() } };
+      pay.pending = [...pay.pending, pending];
+      const txHash = "0x" + "ce".repeat(32);
+      const status = (state: string) => emit({ kind: "call.status_updated", payload: { id, kind: "defi_call", chainId: 11155111, state, txHash, active: state !== "final", createdAtMs: now(), updatedAtMs: now() } });
+      const opms = Number(params.get("opms") ?? 6000);
+      window.setTimeout(() => {
+        finishOperation(op, "ok");
+        pending.state = "submitted";
+        pending.txHash = txHash;
+        status("submitted");
+      }, opms);
+      window.setTimeout(() => {
+        pay.pending = pay.pending.filter((x) => x !== pending);
+        pay.receipts = [...pay.receipts, { reviewId: id, txHash, status: "succeeded", chainId: 11155111, feeEdited: false, ...(pending.details ? { details: pending.details } : {}),
+          blockNumber: 7654322, confirmations: 3, quotedFeeCapWei: "2000000000", signedFeeCapWei: "2000000000", actualFeeWei: "42000000000000", logFindings: [] }];
+        status("final");
+      }, opms * 2);
+      return { operation: op };
     },
     DiscardPayment: (p) => {
       pay.proposals = pay.proposals.filter((x) => x.proposal.id !== p.id);
@@ -2675,8 +2723,24 @@ export function installMockBackend(emit: Emit): { postMessage(payload: string): 
       account: st.wallet.address ?? ADDRESS,
       checkedAtBlock: 7_412_903,
       recordId: rid("rec_"),
-      allowances: scenario === "allowances" ? allowanceRows.map((row) => ({ ...row })) : [],
-      tokens: [
+      allowances: scenario === "allowances"
+        ? allowanceRows.map((row) => ({ ...row }))
+        : scenario === "allowances-unverified" || scenario === "allowances-provider"
+          ? [{ ...allowanceRows[0] }, unverifiedAllowance]
+          : [],
+      // "allowances-unverified": the any-token scan (DA-146) found one unlisted token and has not reached block 0.
+      // "allowances-provider" (DA-147): one token rate limited, the history search refused by the
+      // provider, and the walk of the wallet's own transactions still running.
+      walk: scenario === "allowances-provider" ? { transactions: 40, walked: 12, complete: false } : undefined,
+      unverified: scenario === "allowances-unverified"
+        ? { incomplete: true, scannedFromBlock: 7_362_904, checkedToBlock: 7_412_903 }
+        : scenario === "allowances-provider"
+          ? { incomplete: true, historyRefused: true, scannedFromBlock: 0, checkedToBlock: 0 }
+        : { incomplete: false, scannedFromBlock: 0, checkedToBlock: 7_412_903 },
+      tokens: scenario === "allowances-provider" ? [
+        { token: "USDC", incomplete: true, scannedFromBlock: 0, checkedToBlock: 0, failure: "rate_limited" },
+        { token: "WETH", incomplete: false, scannedFromBlock: 0, checkedToBlock: 7_412_903 },
+      ] : [
         { token: "USDC", incomplete: false, scannedFromBlock: 0, checkedToBlock: 7_412_903 },
         { token: "WETH", incomplete: scenario === "allowances", scannedFromBlock: scenario === "allowances" ? 7_362_904 : 0, checkedToBlock: 7_412_903 },
         // A scan that reached the first block earlier, with newer blocks still to check.

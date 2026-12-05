@@ -150,7 +150,7 @@ func setupLines(f SetupFile) []string {
 		lines = append(lines, fmt.Sprintf("Network: %s at %s (chain %d)", n.Label, n.RPCURL, n.ChainID))
 	}
 	if f.Helios {
-		lines = append(lines, "Chain data check: Helios on this computer")
+		lines = append(lines, "Chain data verification: Helios on this computer")
 	}
 	if f.Simulator != "" {
 		lines = append(lines, "Payment simulator: "+f.Simulator)

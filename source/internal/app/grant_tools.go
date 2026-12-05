@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"slices"
 	"strings"
 	"time"
 
@@ -39,31 +38,6 @@ var (
 		`"to","amount","asset","period","days"`)
 	revokeGrantSchema = schema(`"grant":{"type":"string"}`, `"grant"`)
 )
-
-// grantWords mark a message about grants. The grant tools are offered only then (or on
-// follow-up turns of a conversation whose user messages mentioned grants), so the catalog
-// of every other turn stays within its byte budget (catalog_budget_test.go).
-var grantWords = []string{
-	"grant", "permission", "subscription", "subscribe", "recurring", "autopay",
-	"auto-pay", "auto pay", "allowance", "revoke", "spending cap", "spending limit", "delegat", "periodic",
-}
-
-func mentionsGrants(text string) bool {
-	text = strings.ToLower(text)
-	return slices.ContainsFunc(grantWords, func(w string) bool { return strings.Contains(text, w) })
-}
-
-// priorMentionsGrants reports whether an earlier user turn in the conversation mentioned
-// grants (for example, before an ask_user pause). Only screened user text is inspected,
-// never untrusted web or tool output.
-func priorMentionsGrants(prior []turn.Prior) bool {
-	for _, p := range prior {
-		if mentionsGrants(p.UserText) {
-			return true
-		}
-	}
-	return false
-}
 
 func (s *toolScope) grantTools() turn.Catalog {
 	return turn.Catalog{
@@ -228,9 +202,13 @@ func (s *toolScope) revokeGrant(ctx context.Context, raw json.RawMessage) (json.
 	if id == "" {
 		return nil, turn.RecoverableError{Code: "grant_unknown", Data: "Use a grant id from chain_get_grants."}
 	}
-	resp, err := s.api.revokeGrant(ctx, RevokeGrantRequest{GrantID: id}, true)
+	resp, err := s.api.revokeOrQueue(ctx, RevokeGrantRequest{GrantID: id}, true)
 	if err != nil {
 		return nil, grantToolError(err, declinedRevoke)
+	}
+	if resp.Queued {
+		return json.Marshal(map[string]string{"status": "queued",
+			"detail": "Another wallet request is still open. This revoke opens in the wallet, after its own dialog, once that one is on chain or has ended."})
 	}
 	return json.Marshal(map[string]string{"status": "awaiting_wallet_signature", "matching_code": resp.Operation.MatchingCode})
 }
@@ -242,6 +220,7 @@ func (s *toolScope) listGrants(ctx context.Context, _ json.RawMessage) (json.Raw
 	if err != nil {
 		return nil, grantToolError(err, nil)
 	}
+	s.api.finishReturnedGrants(ctx, scope)
 	saved, err := s.api.executionStore.ListVerifiedGrants(ctx, scope.profile.ChainID, scope.owner)
 	if err != nil {
 		return nil, err

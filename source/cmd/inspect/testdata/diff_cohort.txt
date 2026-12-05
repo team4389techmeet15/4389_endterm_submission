@@ -27,7 +27,7 @@ cache (A -> B)
   breaks:tainted_prior  1 -> 0
   cached_token_requests  0 -> 0
   measured_requests  20 -> 3
-  reuse_ratio  0.973 -> 0.969
+  reuse_ratio  0.9738 -> 0.9701
 
 latency p50/p95 (A -> B)
   ttft_ms  3/3 (n 20) -> -/- (n 0)

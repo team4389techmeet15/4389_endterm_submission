@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 const redactedText = "[REDACTED]"
@@ -106,14 +107,33 @@ func (s Secret) Format(f fmt.State, verb rune) { _, _ = f.Write([]byte(redactedT
 func (s Secret) MarshalText() ([]byte, error)  { return []byte(redactedText), nil }
 func (s Secret) MarshalJSON() ([]byte, error)  { return []byte(`"` + redactedText + `"`), nil }
 
-// NewID generates a 128-bit cryptographically random lowercase hex logical secret ID.
+// NewID generates a 128-bit cryptographically random lowercase hex logical secret ID. It
+// never returns a kept ID, so the orphan sweep still deletes every unreferenced random one.
 func NewID() (string, error) {
-	var raw [16]byte
-	if _, err := rand.Read(raw[:]); err != nil {
-		return "", err
+	for {
+		var raw [16]byte
+		if _, err := rand.Read(raw[:]); err != nil {
+			return "", err
+		}
+		if id := hex.EncodeToString(raw[:]); !IsKeptID(id) {
+			return id, nil
+		}
 	}
-	return hex.EncodeToString(raw[:]), nil
 }
+
+// keptMarker starts every kept ID: "keep" in hex.
+const keptMarker = "6b656570"
+
+// KeptID is the fixed ID of a secret named name that outlives its SQLite row, such as a
+// wallet recovery phrase that holds funds: the orphan sweep never deletes it, and the same
+// name finds it again after its row is lost.
+func KeptID(name string) string {
+	sum := sha256.Sum256([]byte("kept-secret:" + name))
+	return keptMarker + hex.EncodeToString(sum[:(32-len(keptMarker))/2])
+}
+
+// IsKeptID reports whether id is a KeptID.
+func IsKeptID(id string) bool { return strings.HasPrefix(id, keptMarker) }
 
 // ValidateID checks that id is strictly 32 lowercase hex characters (128-bit logical ID).
 func ValidateID(id string) error {

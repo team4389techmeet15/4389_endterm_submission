@@ -1,5 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
-import type { DecodedCall, PaymentReview } from "../bridge/api";
+import type { CallDraftView, DecodedCall, PaymentReview } from "../bridge/api";
 import { gasPreference, gasSpeeds, type GasSpeed } from "../lib/gasSpeed";
 import { addDecimals, chainName, formatWeiETH, shortAddress } from "../lib/format";
 import { useNow } from "../lib/hooks";
@@ -53,6 +53,11 @@ export function revisableAmount(typed: string, spoken: string): string | null {
   const t = typed.trim().replaceAll(",", "");
   if (!/^\d+(\.\d+)?$/.test(t) || !/[1-9]/.test(t) || sameAmount(t, spoken)) return null;
   return t;
+}
+
+// Shrinks a long amount so it stays on one line with its asset in a card's header.
+function amountSize(text: string): { fontSize: string } | undefined {
+  return text.length > 14 ? { fontSize: `${Math.max(18, Math.floor((30 * 14) / text.length))}px` } : undefined;
 }
 
 export function ReviewCard({ review, busy, stale = false, onBack, onRefresh, onApprove, onReviseAmount, onReviseTransfer, onUseAllowance, onDiscardLeg }: {
@@ -128,7 +133,7 @@ export function ReviewCard({ review, busy, stale = false, onBack, onRefresh, onA
   function amountField(item: PaymentReview["legs"][number], index: number) {
     const value = amountEdits[item.id] ?? item.amount;
     const valid = /^\d+(\.\d{1,36})?$/.test(value) && /[1-9]/.test(value);
-    return <label class="review-amount"><span class="visually-hidden">Amount for payment {index + 1}</span><input aria-label={`Amount for payment ${index + 1}`} value={value} inputMode="decimal" autoComplete="off" disabled={busy || stale || expired || !!item.swap}
+    return <label class="review-amount" style={amountSize(`${value} ${item.asset}`)}><span class="visually-hidden">Amount for payment {index + 1}</span><input aria-label={`Amount for payment ${index + 1}`} value={value} inputMode="decimal" autoComplete="off" disabled={busy || stale || expired || !!item.swap}
       aria-invalid={!valid} style={{ width: `${Math.min(22, Math.max(4, value.length))}ch` }}
       onInput={(e) => setAmountEdits((old) => ({ ...old, [item.id]: e.currentTarget.value }))}
       onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); } if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setAmountEdits((old) => ({ ...old, [item.id]: item.amount })); } }}
@@ -214,14 +219,13 @@ export function ReviewCard({ review, busy, stale = false, onBack, onRefresh, onA
     )}
     {firstRecipient && (
       <Banner tone="warning" title="First payment to this address">
-        This account has not paid this address on this network before, and it is not a saved contact. Check the address with the recipient before you approve.
+        You have not paid this address on this network, and it is not a saved contact. Check it with the recipient.
       </Banner>
     )}
     {needsNameAck && (
       <Banner tone="warning" title="The name does not point back">
         <p>
-          The address of {review.legs.filter((l) => l.name).map((l) => l.name).join(", ")} does not name it back as its primary name. The name may
-          belong to someone else now. Check the address with the recipient.
+          {review.legs.filter((l) => l.name).map((l) => l.name).join(", ")} may now belong to someone else: its address does not name it back. Check the address with the recipient.
         </p>
         <Checkbox
           label="I checked the address of this name"
@@ -281,5 +285,37 @@ export function ReviewCard({ review, busy, stale = false, onBack, onRefresh, onA
       <HoldButton label={batch ? `Hold to send all ${review.legs.length}` : "Hold to confirm"} key={review.id + review.riskHash} disabled={disabled} onConfirm={() => onApprove(privateNote, needsContractAck && contractAck, needsNameAck && nameAck,
           spokenLegs.map((l) => (spokenTyped[l.id] ?? "").trim()), walletSetsFees ? undefined : gasSpeed)} />
     </div><p class="note">{expired ? "Review expired" : `Review expires at ${new Date(review.expiresAtMs).toLocaleTimeString()}`} · Your wallet approves the final transaction.</p></div>
+  </section>;
+}
+
+// A call draft, such as a bridge, in the transfer card's form: what it sends and receives,
+// the contract, the most its fee can be, then Discard draft and Hold to confirm. Approval
+// prepares the call again in Go and shows the native dialog before the wallet opens.
+export function CallReviewCard({ title, call, chainId, busy, onDiscard, onApprove }: {
+  title: string; call: CallDraftView; chainId: number | undefined; busy: boolean; onDiscard: () => void; onApprove: () => void;
+}) {
+  // A call that sends nothing, such as a withdrawal, heads with what it receives.
+  const head = call.sends.length ? call.sends : call.receives;
+  const asset = (head[0] ?? "").split(" ").at(-1) || "Others";
+  return <section class="rcard review-transfer" aria-label={title}>
+    <div class="rc-h"><span>{title}</span><span class="sp" /><span class="pill wait">Awaiting approval</span></div>
+    <div class="rc-b">
+      <div class="amt"><span class="ethi tkh"><TokBadge sym={asset} size={44} /></span><div><b style={amountSize(head.join(", "))}>{head.join(", ") || title}</b><small>{[call.sends.length ? "" : "You receive", chainId !== undefined ? chainName(chainId) : ""].filter(Boolean).join(" · ")}</small></div></div>
+      <div class="rc-rows">
+        {call.sends.length > 0 && <div class="rc-row"><span>Receives</span><b>{call.receives.join(", ") || "Nothing"}</b></div>}
+        <div class="rc-row"><span>From</span><b>Your wallet</b></div>
+        <div class="rc-row"><span>Contract</span><b><span class="mono" title={call.target}>{shortAddress(call.target)}</span></b></div>
+        <div class="rc-row"><span>Maximum network fee</span><b>{formatWeiETH(call.maxFeeWei)}<small>Check the final fee in your wallet</small></b></div>
+      </div>
+      {call.condition && <p class="field-help">{call.condition}</p>}
+      <div class="checks">
+        <div class="chk"><span class="ic" aria-hidden="true">✓</span>Simulation succeeded at block {call.block}</div>
+        {call.calls > 1 && <div class="chk"><span class="ic" aria-hidden="true">✓</span>{call.calls} wallet calls in one batch</div>}
+      </div>
+    </div>
+    <div class="rc-f"><div class="rc-acts">
+      <Button disabled={busy} onClick={onDiscard}>Discard draft</Button>
+      <HoldButton label="Hold to confirm" disabled={busy} onConfirm={onApprove} />
+    </div><p class="note">Approving simulates it again. Your wallet approves the final transaction.</p></div>
   </section>;
 }

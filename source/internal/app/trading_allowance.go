@@ -29,8 +29,9 @@ type OrderBudgetRequest struct {
 	ID string `json:"id"`
 }
 
-// budgetOperations maps a budget approval's wallet operation to its order, so its
-// result is recorded here: it is not a payment, so the payment path has no record of it.
+// budgetOperations maps a budget approval's wallet operation to its order, and an account
+// upgrade's to the tool name, so its result is recorded here: it is not a payment, so the
+// payment path has no record of it.
 var budgetOperations sync.Map
 
 // recordBudgetResult takes the wallet's answer to a budget approval. It reports false

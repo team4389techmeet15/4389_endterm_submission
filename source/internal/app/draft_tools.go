@@ -12,12 +12,14 @@ import (
 	"strings"
 
 	"accesslayer/internal/chain"
+	"accesslayer/internal/chain/quote"
 	"accesslayer/internal/chain/read"
 	"accesslayer/internal/chain/registry"
 	"accesslayer/internal/chain/sim"
 	"accesslayer/internal/core"
 	"accesslayer/internal/egress"
 	"accesslayer/internal/execution"
+	"accesslayer/internal/privacy/screen"
 	"accesslayer/internal/privacy/vault"
 	"accesslayer/internal/record"
 	"accesslayer/internal/store"
@@ -45,13 +47,13 @@ const (
 
 var (
 	transferSchema = schema(`"transfers":`+transfersArgument, `"transfers"`)
-	swapSchema     = schema(`"sell_asset":`+symbolArgument+`,"buy_asset":`+symbolArgument+`,"amount":`+amountArgument+`,"unit":`+symbolArgument, `"sell_asset","buy_asset","amount"`)
+	swapSchema     = schema(`"sell_asset":`+symbolArgument+`,"buy_asset":`+symbolArgument+`,"amount":`+amountArgument+`,"receive":`+amountArgument+`,"unit":`+symbolArgument, `"sell_asset","buy_asset"`)
 	discardSchema  = schema(`"draft":`+draftRefArgument, `"draft"`)
 )
 
 const (
 	transferWords = "Each transfer copies the recipient handle ([CONTACT_N], [ADDR_N] or [NAME_N]), the amount and the asset. An amount is a decimal or an AMT reference. If the user gave an amount in another unit than the asset, such as a currency, pass that unit as unit. "
-	swapWords     = "A swap trades ETH and a listed token, one for the other, on the active network's Uniswap V2 router; it cannot swap on another chain, such as a bridge's destination, so say that instead. The amount is of the sold asset, as a decimal or an AMT reference; if the user gave it in another unit, pass that unit as unit. "
+	swapWords     = "A swap trades ETH and a listed token, one for the other, on the active network's Uniswap V2 router; it cannot swap on another chain, such as a bridge's destination, so say that instead. The amount is of the sold asset, as a decimal or an AMT reference; if the user gave it in another unit, pass that unit as unit. To receive at least an amount of the bought asset, pass that amount as receive instead of amount; the app sells enough to get at least that much at the current price. "
 	resultWords   = "The result lists the calls the wallet would sign, the balance changes, the maximum network fee and warning codes."
 )
 
@@ -103,7 +105,9 @@ type swapArgs struct {
 	SellAsset string `json:"sell_asset"`
 	BuyAsset  string `json:"buy_asset"`
 	Amount    string `json:"amount"`
-	Unit      string `json:"unit"`
+	// Receive is the least amount of BuyAsset the user wants, given instead of Amount.
+	Receive string `json:"receive"`
+	Unit    string `json:"unit"`
 }
 
 func (s *toolScope) simulateTransfer(ctx context.Context, args json.RawMessage) (json.RawMessage, error) {
@@ -334,6 +338,17 @@ func (s *toolScope) swap(ctx context.Context, args json.RawMessage, save bool) (
 	}
 	from := strings.ToUpper(strings.TrimSpace(req.SellAsset))
 	to := strings.ToUpper(strings.TrimSpace(req.BuyAsset))
+	receive := strings.TrimSpace(req.Receive)
+	switch {
+	case (receive == "") == (strings.TrimSpace(req.Amount) == ""):
+		return nil, turn.RecoverableError{Code: "invalid_amount", Data: "Pass amount, of the sold asset, or receive, of the bought asset: one of them."}
+	case receive != "" && req.Unit != "":
+		return nil, turn.RecoverableError{Code: "invalid_amount", Data: "receive is an amount of the bought asset; pass no unit with it."}
+	case receive != "" && from != "ETH" && to != "ETH":
+		// shortcut: receive sizes only the V2 route of ETH and a token; size the V3 token
+		// pairs with quote.UniswapExactOut when users ask for them.
+		return nil, turn.RecoverableError{Code: "unsupported_swap_pair", Data: "receive works for a swap of ETH and a listed token. For two tokens, pass amount."}
+	}
 	env, err := s.paymentEnv(ctx)
 	if err != nil {
 		return nil, err
@@ -347,7 +362,11 @@ func (s *toolScope) swap(ctx context.Context, args json.RawMessage, save bool) (
 			return s.actionCall(ctx, actionArgs{Action: swapAction, Asset: in.Symbol, AssetOut: to, Amount: req.Amount}, save)
 		}
 	}
-	if err := s.out.chargeProbeOnce(ctx, s.api.store, s.out.probeKey(env, "swap", to, req.Amount, from, req.Unit), req.Amount, from, req.Unit); err != nil {
+	if receive != "" {
+		if err := s.out.chargeProbeOnce(ctx, s.api.store, s.out.probeKey(env, "swap_receive", from, receive, to, ""), receive, to, ""); err != nil {
+			return nil, err
+		}
+	} else if err := s.out.chargeProbeOnce(ctx, s.api.store, s.out.probeKey(env, "swap", to, req.Amount, from, req.Unit), req.Amount, from, req.Unit); err != nil {
 		return nil, err
 	}
 	router, ok := swapRouter(env.registry)
@@ -383,7 +402,16 @@ func (s *toolScope) swap(ctx context.Context, args json.RawMessage, save bool) (
 		sold, decimals = tok.Symbol, tok.Decimals
 	}
 	trimmedAmount := strings.TrimSpace(req.Amount)
-	amount, conv, err := s.out.proposalAmount(ctx, s.resolver(), trimmedAmount, sold, decimals, req.Unit, s.usdQuote(env.profile))
+	var (
+		amount core.Units
+		conv   *usdConversion
+	)
+	if receive != "" {
+		v2, _ := env.registry.V2Venue()
+		amount, err = s.sellForAtLeast(ctx, env, v2, tok, sell, receive)
+	} else {
+		amount, conv, err = s.out.proposalAmount(ctx, s.resolver(), trimmedAmount, sold, decimals, req.Unit, s.usdQuote(env.profile))
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -407,6 +435,18 @@ func (s *toolScope) swap(ctx context.Context, args json.RawMessage, save bool) (
 			return nil, err
 		}
 	}
+	if receive != "" && save {
+		// The amount sold is derived from the amount to receive, which stays its input.
+		meta := vault.AmountMeta{Asset: sold, Decimals: decimals, BaseUnits: amount.String(), Origin: "derived"}
+		if vault.AmountHandleFullRe.MatchString(receive) {
+			meta.Inputs = []string{receive}
+		}
+		ref, err := s.privacy.RegisterDerivedAmount(ctx, s.seq, screen.FormatBalanceForModel(amount.BigInt(), decimals, sold, false), meta)
+		if err != nil {
+			return nil, err
+		}
+		call.AmountHandle = ref.Handle()
+	}
 	s.attachDerivedLineage(&call, trimmedAmount)
 	// DA-58: a spoken swap amount is typed again on the review before the wallet opens.
 	if s.isSpokenAmount(call.Proposal.Amount) {
@@ -415,6 +455,52 @@ func (s *toolScope) swap(ctx context.Context, args json.RawMessage, save bool) (
 		call.Proposal.Warnings = append(call.Proposal.Warnings, warnPastedAmount)
 	}
 	return s.simulateCalls(ctx, env, []admittedPayment{call}, save)
+}
+
+// sellForAtLeast sizes a V2 swap from the least amount the user wants to receive (Proposal
+// DA-153): the amount in that the router quotes for receive / (1 - SwapSlippageBps). The
+// swap's minimum is the live quote of that amount less the same tolerance, so it is at least
+// receive while the price holds; a later review at a moved price shows its own minimum.
+func (s *toolScope) sellForAtLeast(ctx context.Context, env paymentEnv, v registry.V2Venue, tok registry.Token, sell bool, receive string) (core.Units, error) {
+	bought, decimals, path := tok.Symbol, tok.Decimals, [2]core.Address{v.WETH, tok.Address}
+	if sell {
+		bought, decimals, path = "ETH", 18, [2]core.Address{tok.Address, v.WETH}
+	}
+	want, _, err := s.out.proposalAmount(ctx, s.resolver(), receive, bought, decimals, "", nil)
+	if err != nil {
+		return core.Units{}, err
+	}
+	// DA-58: the review confirms a spoken amount by typing it, and it shows the sold amount,
+	// not this one.
+	if s.isSpokenAmount(want.FormatDecimals(decimals)) {
+		return core.Units{}, turn.RecoverableError{Code: "amount_spoken", Data: "This amount to receive came from voice. Ask the user to type it, or to give the amount to sell."}
+	}
+	d := big.NewInt(10_000 - execution.SwapSlippageBps)
+	target := new(big.Int).Mul(want.BigInt(), big.NewInt(10_000))
+	target.Add(target, new(big.Int).Sub(d, big.NewInt(1))).Quo(target, d)
+	t, err := core.UnitsFromBigInt(target)
+	if err != nil {
+		return core.Units{}, errInvalidAmount
+	}
+	// The same chain access as the swap's own quote and simulation.
+	coord, done, err := s.api.paymentChain(ctx, env.profile)
+	if err != nil {
+		return core.Units{}, recoverableOr(ctx, s, err)
+	}
+	defer done()
+	var in core.Units
+	_, err = coord.Reader.RunPass(ctx, func(ctx context.Context, p *read.ReadPass) error {
+		var err error
+		in, err = quote.V2AmountsIn(ctx, p, v.Router, t, path)
+		return err
+	})
+	if errors.Is(err, quote.ErrNoRoute) {
+		return core.Units{}, failNoSwapRoute
+	}
+	if err != nil {
+		return core.Units{}, recoverableOr(ctx, s, err)
+	}
+	return in, nil
 }
 
 // simulateCalls runs the preflight and simulation of the calls as a draft of this turn on

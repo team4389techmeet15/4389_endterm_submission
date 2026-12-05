@@ -34,6 +34,7 @@ type openingBridge struct {
 	signs    []walletbridge.SignTxRequest
 	calls    []walletbridge.SignCallRequest
 	disables []walletbridge.DisableGrantRequest
+	batches  []walletbridge.SendBatchRequest
 }
 
 func (b *openingBridge) open(ctx context.Context, kind walletbridge.OperationKind, chainID core.ChainID, before func(context.Context, walletbridge.Operation) error) (walletbridge.Operation, error) {
@@ -61,6 +62,9 @@ func (b *openingBridge) StartSignTx(ctx context.Context, _ string, req walletbri
 	return b.open(ctx, walletbridge.KindSignTx, req.ChainID, req.BeforeOpen)
 }
 func (b *openingBridge) StartSendBatch(ctx context.Context, _ string, req walletbridge.SendBatchRequest) (walletbridge.Operation, error) {
+	b.mu.Lock()
+	b.batches = append(b.batches, req)
+	b.mu.Unlock()
 	return b.open(ctx, walletbridge.KindSendBatch, req.ChainID, req.BeforeOpen)
 }
 func (b *openingBridge) StartRequestGrant(ctx context.Context, _ string, req walletbridge.RequestGrantRequest) (walletbridge.Operation, error) {

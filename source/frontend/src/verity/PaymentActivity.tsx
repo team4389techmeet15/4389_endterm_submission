@@ -8,6 +8,7 @@ import { copyText } from "./copy";
 import { usePaymentDisplay } from "./usePaymentDisplay";
 import { ICopy, LogoMark } from "./icons";
 import { TokBadge } from "./overview/TokBadge";
+import { actionNames } from "../views/PaymentView";
 import { activities, openPayment, PAYMENT_STEPS, paymentActivity, paymentPane, paymentProgress, receiptTotal, type PaymentActivity } from "./paymentState";
 
 // Uses the reviewed asset and amount; batch payments retain their individual legs.
@@ -34,8 +35,10 @@ export function PaymentStatus({ payment }: { payment: PaymentActivity }) {
 export function PaymentMini({ payment, conversationId }: { payment: PaymentActivity; conversationId: string }) {
   const selected = useStore(paymentPane, (s) => s.open && s.conversationId === conversationId && s.reviewId === payment.reviewId);
   const status = paymentProgress(payment);
+  // A typed call, such as a bridge or an LP close, is not a payment to a recipient.
+  const call = !!payment.details && !payment.details.transfer && !payment.details.allowance && !payment.details.grantId;
   return <button type="button" class={`txmini${selected ? " on" : ""}`} aria-controls="xpane" aria-expanded={selected} onClick={() => openPayment(conversationId, payment.reviewId)}>
-    <Token payment={payment} /><span class="ti"><b>{status.success ? "Paid" : status.failed ? "Payment" : "Sending"} {summary(payment)}</b><small>to {recipient(payment)} · {status.label}{(payment.details?.allowance || payment.details?.grantId) ? " · allowance" : ""}</small></span>
+    <Token payment={payment} /><span class="ti"><b>{call ? (status.success ? "Confirmed" : status.failed ? "Transaction" : "Sending") : status.success ? "Paid" : status.failed ? "Payment" : "Sending"} {summary(payment)}</b><small>{call ? "with contract" : "to"} {recipient(payment)} · {status.label}{(payment.details?.allowance || payment.details?.grantId) ? " · allowance" : ""}</small></span>
     <span class="tm-r"><PaymentStatus payment={payment} /></span><span class="cv" aria-hidden="true">→</span>
     <span class={`tm-bar${status.success ? " ok" : ""}`}><i style={{ width: `${status.stage / PAYMENT_STEPS.length * 100}%` }} /></span>
   </button>;
@@ -141,10 +144,13 @@ function PaymentFacts({ payment, conversationId }: { payment: PaymentActivity; c
 export function DraftMini({ drafts, conversationId }: { drafts: PaymentProposal[]; conversationId: string }) {
   const draft = drafts[0]!;
   const count = drafts.reduce((n, p) => n + (p.calls?.length || 1), 0);
+  // A call draft names its action and what it moves, not a recipient.
+  const call = count === 1 ? draft.call : undefined;
+  const moves = call ? (call.sends.length ? call.sends : call.receives)[0] : undefined;
   const open = useStore(paymentPane, (s) => s.open && s.conversationId === conversationId && !s.reviewId);
   return <button type="button" class={`txmini ask${open ? " on" : ""}`} aria-controls="xpane" aria-expanded={open}
     onClick={() => paymentPane.set({ conversationId, reviewId: "", draftId: draft.id, open: true })}>
-    <span class="ethi tkh"><TokBadge sym={draft.asset ?? "Others"} size={40} /></span><span class="ti"><b>Review {count > 1 ? `${count} payments` : `${draft.amount ?? ""} ${draft.asset ?? "payment"}`}</b><small>{count > 1 ? "Review and approve together" : `to ${draft.name || (draft.recipient ? shortAddress(draft.recipient) : "your recipient")}`}</small></span>
+    <span class="ethi tkh"><TokBadge sym={(call ? moves?.split(" ").at(-1) : draft.asset) ?? "Others"} size={40} /></span><span class="ti"><b>Review {count > 1 ? `${count} payments` : call ? `${draft.ref ? draft.ref + " · " : ""}${actionNames[call.action] ?? call.action.replaceAll("_", " ")}` : `${draft.amount ?? ""} ${draft.asset ?? "payment"}`}</b><small>{count > 1 ? "Review and approve together" : call ? (call.sends.length ? `Sends ${call.sends.join(", ")}` : `You receive ${call.receives.join(", ")}`) : `to ${draft.name || (draft.recipient ? shortAddress(draft.recipient) : "your recipient")}`}</small></span>
     <span class="pill wait">Awaiting approval</span><span class="cv" aria-hidden="true">→</span>
   </button>;
 }

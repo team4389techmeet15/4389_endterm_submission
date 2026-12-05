@@ -122,7 +122,9 @@ function AllowanceControls({ canRevoke }: { canRevoke: boolean }) {
     }
   }
 
-  const incomplete = list?.tokens.filter((t) => t.incomplete) ?? [];
+  // A token the read could not check says why; it is not "incomplete" (DA-147).
+  const failed = list?.tokens.filter((t) => t.failure) ?? [];
+  const incomplete = list?.tokens.filter((t) => t.incomplete && !t.failure) ?? [];
   return (
     <div class="row-form">
       {list && (
@@ -132,10 +134,21 @@ function AllowanceControls({ canRevoke }: { canRevoke: boolean }) {
               const key = row.tokenAddress + row.spender;
               return (
                 <li key={key}>
-                  <strong>{row.unlimited ? "Unlimited" : row.amount}</strong> {row.token} for{" "}
+                  {row.unverified ? (
+                    <>
+                      <strong>{row.unlimited ? "An unlimited amount" : "A limited amount"}</strong> of unverified token{" "}
+                      <span class="mono" title={row.tokenAddress}>{row.tokenAddress}</span> for{" "}
+                    </>
+                  ) : (
+                    <>
+                      <strong>{row.unlimited ? "Unlimited" : row.amount}</strong> {row.token} for{" "}
+                    </>
+                  )}
                   {row.spenderName ? <>{row.spenderName} (<span class="mono" title={row.spender}>{row.spender}</span>)</> : <span class="mono">{row.spender}</span>}
                   {" "}
-                  {row.revokePending ? (
+                  {row.unverified ? (
+                    <Badge tone="warning">Unverified token</Badge>
+                  ) : row.revokePending ? (
                     <Badge tone="warning">Revoke pending</Badge>
                   ) : canRevoke ? (
                     <Button size="sm" busy={busy === "revoke:" + key} disabled={!!busy || !!activeOperation} onClick={() => void revoke(row)}>
@@ -151,6 +164,18 @@ function AllowanceControls({ canRevoke }: { canRevoke: boolean }) {
           <p class="field-help">No allowance found for the checked blocks.</p>
         )
       )}
+      {failed.length > 0 && (
+        <Banner tone="warning" title="Some tokens could not be checked">
+          <ul aria-label="Tokens not checked">
+            {failed.map((t) => (
+              <li key={t.token}>
+                {t.token}: {failureText[t.failure ?? "unavailable"]}
+              </li>
+            ))}
+          </ul>
+          The other tokens were checked.
+        </Banner>
+      )}
       {incomplete.length > 0 && (
         <Banner tone="info" title="This list may be missing older approvals">
           <ul aria-label="Tokens not fully checked">
@@ -165,10 +190,33 @@ function AllowanceControls({ canRevoke }: { canRevoke: boolean }) {
           Check again to scan further back.
         </Banner>
       )}
-      {list && !incomplete.length && (
-        <p class="field-help">Every listed token was checked back to its first block. Checked at block {list.checkedAtBlock}.</p>
+      {list?.allowances.some((a) => a.unverified) && (
+        <p class="field-help">
+          An unverified token is a contract the app does not know, found only because it reported an approval for this account.
+          The app cannot tell what it is, so it shows its address only and offers no revoke here. Do not interact with it unless you know it.
+        </p>
       )}
-      {list && incomplete.length > 0 && <p class="field-help">Checked at block {list.checkedAtBlock}.</p>}
+      {list?.unverified && (list.unverified.historyRefused ? (
+        <p class="field-help">
+          Your network provider does not allow searching older approvals on tokens outside the app&apos;s list. Those shown come from the
+          app&apos;s activity watcher, since it started watching this wallet. Another provider in Settings may allow the older search.
+        </p>
+      ) : list.unverified.failed ? (
+        <p class="field-help">Older approvals on tokens outside the app&apos;s list could not be searched this time. Check again to try once more.</p>
+      ) : list.unverified.incomplete ? (
+        <p class="field-help">
+          Approvals on tokens outside the app&apos;s list are checked back to block {list.unverified.scannedFromBlock}
+          {list.unverified.skipped ? `, and ${list.unverified.skipped} more were found but not read yet` : ""}. Check again to scan further back.
+        </p>
+      ) : null)}
+      {list?.walk && <WalkLine walk={list.walk} />}
+      {list && !incomplete.length && !failed.length && (
+        <p class="field-help">
+          Every listed token was checked {walkCovers(list) ? "through every transaction your wallet sent" : "back to its first block"}.
+          Checked at block {list.checkedAtBlock}.
+        </p>
+      )}
+      {list && (incomplete.length > 0 || failed.length > 0) && <p class="field-help">Checked at block {list.checkedAtBlock}.</p>}
       {list?.recordId && <RecordToggle key={list.recordId} scope={list.recordId} />}
       {!canRevoke && list && <p class="field-help">Connect a browser wallet to revoke an allowance.</p>}
       {error && <Banner tone="error" title={error} live />}
@@ -332,4 +380,32 @@ function PausedSequences({ canRevoke }: { canRevoke: boolean }) {
       {error && <Banner tone="error" title={error} live />}
     </div>
   );
+}
+
+// failureText words why a token could not be checked (DA-147).
+const failureText: Record<string, string> = {
+  rate_limited: "your network provider is limiting requests. Wait a minute and check again.",
+  refused: "your network provider refused this search. Another provider in Settings may allow it.",
+  unavailable: "the check failed. The cause is in the diagnostics log.",
+};
+
+// walkCovers says that the walk of the wallet's own transactions found every approval it
+// sent (DA-148).
+function walkCovers(list: AllowanceList): boolean {
+  return !!list.walk?.complete && !list.walk.hasCode && !list.walk.failure;
+}
+
+// WalkLine says how far the walk of the wallet's own transactions reached (DA-148).
+function WalkLine({ walk }: { walk: NonNullable<AllowanceList["walk"]> }) {
+  let text: string;
+  if (walk.failure) {
+    text = "Your network provider keeps no old state, so the app cannot walk your wallet's own transactions to find older approvals.";
+  } else if (!walk.complete) {
+    text = `Walking your wallet's own transactions for approvals: ${walk.walked} of ${walk.transactions}. This continues in the background while the app is open.`;
+  } else if (walk.hasCode) {
+    text = `All ${walk.transactions} of your wallet's transactions were walked, but your wallet has code (for example a delegation), so other transactions could approve for it. Those are not covered.`;
+  } else {
+    text = `Every approval your wallet sent was found by walking its ${walk.transactions} transactions. An approval made by signature and sent by someone else is not covered.`;
+  }
+  return <p class="field-help">{text}</p>;
 }

@@ -285,6 +285,12 @@ func (c *fakeChainCaller) Call(_ context.Context, method string, args ...any) (j
 				out := new(big.Int).Add(new(big.Int).Quo(in, big.NewInt(1000)), big.NewInt(1))
 				return json.Marshal("0x" + word(big.NewInt(32)) + word(big.NewInt(2)) + word(in) + word(out))
 			}
+		case "0x1f00ca74": // getAmountsIn: the inverse of getAmountsOut above
+			out, ok := new(big.Int).SetString(data[10:74], 16)
+			if ok && out.Cmp(big.NewInt(1)) > 0 {
+				in := new(big.Int).Mul(new(big.Int).Sub(out, big.NewInt(1)), big.NewInt(1000))
+				return json.Marshal("0x" + word(big.NewInt(32)) + word(big.NewInt(2)) + word(in) + word(out))
+			}
 		}
 		return nil, errors.New("fake chain: unexpected eth_call")
 	}

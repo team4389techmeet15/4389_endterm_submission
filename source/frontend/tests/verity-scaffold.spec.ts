@@ -96,6 +96,10 @@ test("receipt copying excludes private notes and Escape returns focus", async ({
   expect(copied).toContain("Actual fee: 420000000000000 wei");
   expect(copied).toContain("Fee changed in wallet");
   expect(copied).not.toContain("Synthetic local note");
+  await dialog.getByRole("checkbox", { name: "Include private note in the downloaded and copied receipt" }).check();
+  await dialog.getByRole("button", { name: "Copy receipt", exact: true }).click();
+  const withNote = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+  expect(withNote).toContain("Private note: Synthetic local note");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(row).toBeFocused();

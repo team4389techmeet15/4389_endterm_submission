@@ -20,7 +20,7 @@ const (
 
 // sepoliaPublicNotice is what the public endpoint learns. The native dialog repeats it, so the page
 // cannot leave it out.
-const sepoliaPublicNotice = "publicnode.com sees your IP address and every balance and payment the app reads. Turn on Tor to hide your IP address."
+const sepoliaPublicNotice = "publicnode.com can see your IP address and what the app looks up. Turn on Tor to hide your IP address."
 
 type networkPreset struct {
 	url     string

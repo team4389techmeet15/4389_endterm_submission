@@ -29,10 +29,15 @@ const (
 	EventAttestationReady EventKind = "attestation_ready"
 	EventGMXExecuted      EventKind = "gmx_executed"
 	EventGMXCancelled     EventKind = "gmx_cancelled"
+	// Outcomes of a shield or private transfer started in chat, after it was sent.
+	EventPrivateDone   EventKind = "private_done"
+	EventPrivateFailed EventKind = "private_failed"
 )
 
 // Settles reports whether k ends a payment on chain in a way that a follow-up turn reports.
-func (k EventKind) Settles() bool { return k == EventConfirmed || k == EventReverted }
+func (k EventKind) Settles() bool {
+	return k == EventConfirmed || k == EventReverted || k == EventPrivateDone || k == EventPrivateFailed
+}
 
 // FollowUpState is where the follow-up turn of an event is. A settlement event that may
 // start one on its own is pending until a turn claims it (running) and that turn ends (done);
@@ -184,7 +189,7 @@ func followUpsAtStartTx(ctx context.Context, tx *sql.Tx, conversationID, turnID 
 	if claim.EventID != "" {
 		res, err := tx.ExecContext(ctx, `
 			UPDATE conversation_events SET follow_up_state = 'running', follow_up_turn_id = ?
-			WHERE id = ? AND conversation_id = ? AND kind IN ('confirmed', 'reverted') AND follow_up_turn_id IS NULL
+			WHERE id = ? AND conversation_id = ? AND kind IN ('confirmed', 'reverted', 'private_done', 'private_failed') AND follow_up_turn_id IS NULL
 				AND follow_up_state IN ('none', 'skipped')
 		`, turnID, claim.EventID, conversationID)
 		if err != nil {

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"accesslayer/internal/attempt"
+	"accesslayer/internal/chain/observe"
 	"accesslayer/internal/chain/read"
 	"accesslayer/internal/chain/registry"
 	"accesslayer/internal/chain/sim"
@@ -230,5 +231,64 @@ func TestBridgeArrivalRecordsAnEventForItsDraft(t *testing.T) {
 	}
 	if len(arrived) != 1 || !strings.Contains(arrived[0].ModelText, "D1") || !strings.Contains(arrived[0].ModelText, "arrived") {
 		t.Fatalf("bridge_arrived events %+v", arrived)
+	}
+}
+
+// A sent call draft is in its chat's payment list as a pending payment, and once its
+// transaction is in a block as a receipt, so the panel tracks it as it tracks a transfer.
+func TestSentCallDraftIsListedAsAPayment(t *testing.T) {
+	h, conv, _, _ := callDraftHarness(t, 100)
+	if _, state := draftActionTurn(t, h, conv, `{"action":"weth_wrap","amount":"0.5"}`); state != "proposed" {
+		t.Fatalf("turn %s", state)
+	}
+	list, err := h.api.ListPayments(t.Context(), ListPaymentsRequest{ConversationID: conv})
+	if err != nil || len(list.Proposals) != 1 || len(list.Pending) != 0 || len(list.Receipts) != 0 {
+		t.Fatalf("before approval: %+v, %v", list, err)
+	}
+	id := list.Proposals[0].ID
+	h.prompter.confirmAllow = true
+	if _, err := h.api.ApproveDraft(t.Context(), ApproveDraftRequest{ID: id}); err != nil {
+		t.Fatal(err)
+	}
+	list, err = h.api.ListPayments(t.Context(), ListPaymentsRequest{ConversationID: conv})
+	if err != nil || len(list.Pending) != 1 || len(list.Receipts) != 0 {
+		t.Fatalf("after approval: %+v, %v", list, err)
+	}
+	p := list.Pending[0]
+	if p.ReviewID != id || p.Details == nil || len(p.Details.Legs) != 1 || p.Details.Legs[0].Amount != "0.5" || p.Details.Legs[0].Asset != "ETH" {
+		t.Fatalf("pending %+v %+v", p, p.Details)
+	}
+	// The transaction lands in a block.
+	action, err := h.api.executionStore.GetCallAction(t.Context(), id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var snap execution.CallSnapshot
+	if err := json.Unmarshal(action.Snapshot, &snap); err != nil {
+		t.Fatal(err)
+	}
+	hash := [32]byte{0x12}
+	snap.Observation = &observe.Observation{Status: observe.Succeeded, TxHash: hash, BlockNumber: 77, Confirmations: 2,
+		ActualFeeWei: core.UnitsFromUint64(42_000), EffectiveGasPrice: core.UnitsFromUint64(7), FeeCap: core.UnitsFromUint64(9)}
+	after := action
+	after.State, after.TxHash, after.Active = string(attempt.Included), hash, true
+	if after.Snapshot, err = json.Marshal(snap); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.api.executionStore.ApplyCallAction(t.Context(), action, after); err != nil {
+		t.Fatal(err)
+	}
+	list, err = h.api.ListPayments(t.Context(), ListPaymentsRequest{ConversationID: conv})
+	if err != nil || len(list.Pending) != 0 || len(list.Receipts) != 1 {
+		t.Fatalf("after the block: %+v, %v", list, err)
+	}
+	r := list.Receipts[0]
+	if r.ReviewID != id || r.Status != string(observe.Succeeded) || r.BlockNumber != 77 || r.ActualFeeWei != "42000" || r.TxHash != "0x12"+strings.Repeat("00", 31) {
+		t.Fatalf("receipt %+v", r)
+	}
+	// Another chat lists none of it.
+	other, err := h.api.ListPayments(t.Context(), ListPaymentsRequest{ConversationID: "conv_other"})
+	if err != nil || len(other.Receipts) != 0 || len(other.Pending) != 0 {
+		t.Fatalf("other chat: %+v, %v", other, err)
 	}
 }

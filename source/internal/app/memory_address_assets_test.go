@@ -90,9 +90,8 @@ func TestMemorySaveForATypedAddressAcrossChats(t *testing.T) {
 	if saveCode != "" {
 		t.Fatalf("memory_save code = %q", saveCode)
 	}
-	reqs := h.prompter.confirmReqs
-	if len(reqs) == 0 || reqs[len(reqs)-1].Message != "Pay "+addr[:6]+"..."+addr[len(addr)-4:]+" in LINK" || !strings.Contains(reqs[len(reqs)-1].Detail, addr) {
-		t.Fatalf("dialogs = %+v", reqs)
+	if n := len(h.prompter.confirmReqs); n != 0 {
+		t.Fatalf("%d dialogs opened for a save the user asked for", n)
 	}
 	got, err := h.store.AddressAssets(ctx)
 	if err != nil || got[strings.ToLower(addr)].Asset != "LINK" || got[strings.ToLower(addr)].Source != store.PrefSourceChat {

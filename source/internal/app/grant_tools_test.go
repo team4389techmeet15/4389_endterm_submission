@@ -30,13 +30,13 @@ func TestGrantToolsDeclarePermissionEffects(t *testing.T) {
 	}
 }
 
-// The grant tools are offered on a message about grants, and not on any other, so the
-// catalog of an ordinary turn keeps its byte budget.
-func TestGrantToolsOnlyForGrantMessages(t *testing.T) {
+// The grant tools are offered whenever the native dialog can show, whatever the words of the
+// message (DA-130 as amended): no word list decides it.
+func TestGrantToolsOfferedWhateverTheWords(t *testing.T) {
 	h := newTestHarness(t)
 	setupHarnessCleanupRuntime(t, h, core.Sepolia, false, "")
 	conv := newConversation(t, h)
-	for text, want := range map[string]bool{"hello": false, "Give my landlord a monthly grant": true, "Revoke the old permission": true} {
+	for text, want := range map[string]bool{"hello": true, "Give my landlord a monthly grant": true, "Pay Alice 2 USDC every day automatically for 7 days": true} {
 		coord, screened, err := h.api.screenUserTurn(t.Context(), conv, 1, text, nil, nil, false)
 		if err != nil {
 			t.Fatal(err)
@@ -55,8 +55,9 @@ func TestGrantToolsOnlyForGrantMessages(t *testing.T) {
 	}
 }
 
-// A grant message adds only the three grant tools to the catalog, and every tool schema is
-// accepted by the model layer (DA-130 removed the fixed 30,000-byte ceiling).
+// The grant tools and the two account tools are in the catalog of every turn, so a grant message
+// adds nothing to it, and every tool schema is accepted by the model layer (DA-130 removed the
+// fixed 30,000-byte ceiling).
 func TestGrantTurnCatalogBudget(t *testing.T) {
 	size := func(t *testing.T, chain core.ChainID, text string) (int, int, int) {
 		h := newTestHarness(t)
@@ -75,7 +76,7 @@ func TestGrantTurnCatalogBudget(t *testing.T) {
 			}
 			b := len(tool.Name) + len(tool.Description) + len(tool.Params)
 			n += b
-			if tool.Name == listGrantsTool || tool.Name == requestGrantTool || tool.Name == revokeGrantTool {
+			if tool.Name == listGrantsTool || tool.Name == requestGrantTool || tool.Name == revokeGrantTool || tool.Name == accountDelegationTool || tool.Name == accountUpgradeTool {
 				grantBytes += b
 			}
 		}
@@ -84,7 +85,7 @@ func TestGrantTurnCatalogBudget(t *testing.T) {
 	for _, chain := range []core.ChainID{core.Anvil, core.Sepolia} {
 		base, baseTools, _ := size(t, chain, "hello")
 		grant, grantTools, grantBytes := size(t, chain, "Give my landlord a monthly grant")
-		if grantTools != baseTools+3 || grant != base+grantBytes {
+		if grantTools != baseTools || grant != base || grantBytes == 0 {
 			t.Fatalf("chain %d: grant turn %d tools %d bytes, base %d tools %d bytes, grant tools %d bytes", chain, grantTools, grant, baseTools, base, grantBytes)
 		}
 		t.Logf("chain %d: grant turn %d bytes (grant tools %d)", chain, grant, grantBytes)

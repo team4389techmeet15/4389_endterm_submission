@@ -316,7 +316,7 @@ func TestModelDraftBindingConfirmationDenialAndConcurrentActivation(t *testing.T
 	// Declined test confirmation sends ZERO outbound requests!
 	h.prompter.confirmAllow = false
 	_, err = h.api.ProbeModelDraft(ctx, ModelDraftRequest{
-		Preset:              "custom",
+		Preset:              "llama-server",
 		BaseURL:             srv.URL + "/v1",
 		AuthKind:            "api_key",
 		APIKeySecretDraftID: capRes.SecretDraftID,
@@ -328,7 +328,7 @@ func TestModelDraftBindingConfirmationDenialAndConcurrentActivation(t *testing.T
 	// Approve probe -> discovery echoes of API key are redacted.
 	h.prompter.confirmAllow = true
 	probeRes, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{
-		Preset:              "custom",
+		Preset:              "llama-server",
 		BaseURL:             srv.URL + "/v1",
 		AuthKind:            "api_key",
 		APIKeySecretDraftID: capRes.SecretDraftID,
@@ -346,7 +346,7 @@ func TestModelDraftBindingConfirmationDenialAndConcurrentActivation(t *testing.T
 	draftReq := ModelDraftRequest{
 		DraftID:             probeRes.DraftID,
 		Label:               "My Keyed Model",
-		Preset:              "custom",
+		Preset:              "llama-server",
 		BaseURL:             srv.URL + "/v1",
 		ModelID:             "qwen-test",
 		AuthKind:            "api_key",
@@ -408,7 +408,7 @@ func TestModelDraftBindingConfirmationDenialAndConcurrentActivation(t *testing.T
 	}
 	h.advance(draftTTL + time.Second)
 	if _, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{
-		Preset:              "custom",
+		Preset:              "llama-server",
 		BaseURL:             srv.URL + "/v1",
 		AuthKind:            "api_key",
 		APIKeySecretDraftID: cap2.SecretDraftID,
@@ -419,7 +419,7 @@ func TestModelDraftBindingConfirmationDenialAndConcurrentActivation(t *testing.T
 	// Unauthenticated remote PublicHTTPS ProbeModelDraft must require native confirmation (zero silent remote egress).
 	h.prompter.confirmAllow = false
 	if _, err := h.api.ProbeModelDraft(ctx, ModelDraftRequest{
-		Preset:   "custom",
+		Preset:   "llama-server",
 		BaseURL:  "https://example.invalid/v1",
 		AuthKind: "none",
 	}); err == nil || !strings.Contains(err.Error(), "canceled") {
@@ -483,7 +483,7 @@ func TestConversationPinningKeyRotationFreezeAndIsolation(t *testing.T) {
 		req := ModelDraftRequest{
 			ConnectionID:        connID,
 			Label:               "Conn " + modelID,
-			Preset:              "custom",
+			Preset:              "llama-server",
 			BaseURL:             baseURL,
 			ModelID:             modelID,
 			AuthKind:            "api_key",
@@ -663,7 +663,7 @@ func TestChatStreamingStopSplitKeyRedactionIdempotencyAndGuard(t *testing.T) {
 	streamOn := true
 	draft := ModelDraftRequest{
 		Label:               "Stream Model",
-		Preset:              "custom",
+		Preset:              "llama-server",
 		BaseURL:             srv.URL + "/v1",
 		ModelID:             "qwen-stream",
 		AuthKind:            "api_key",

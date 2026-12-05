@@ -251,10 +251,15 @@ func (s *toolScope) extractSwapFields(_ context.Context, raw json.RawMessage) ([
 	if err := json.Unmarshal(raw, &req); err != nil {
 		return nil, nil
 	}
+	// A swap sized from the amount to receive takes its amount from receive.
+	amount := s.fieldForAmount("amount", req.Amount)
+	if req.Receive != "" {
+		amount = s.fieldForAmount("receive", req.Receive)
+	}
 	return []turn.Field{
 		s.fieldForAsset("sell_asset", req.SellAsset),
 		s.fieldForAsset("buy_asset", req.BuyAsset),
-		s.fieldForAmount("amount", req.Amount),
+		amount,
 	}, nil
 }
 

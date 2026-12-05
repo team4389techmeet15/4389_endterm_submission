@@ -5,6 +5,12 @@ import (
 	"errors"
 )
 
+// orphan reports whether the sweep may delete id: no row references it and it is not kept.
+func orphan(id string, refs map[string]struct{}) bool {
+	_, referenced := refs[id]
+	return !referenced && !IsKeptID(id)
+}
+
 // Locker serializes Keychain and SQLite state mutations under one exclusive lock (DA-08).
 type Locker interface {
 	WithLock(ctx context.Context, fn func() error) error
@@ -123,7 +129,7 @@ func (c *Coordinator) PruneOrphans(ctx context.Context, referencedRefs func() (m
 			return err
 		}
 		for _, id := range ids {
-			if _, keep := refs[id]; !keep {
+			if orphan(id, refs) {
 				if dErr := c.store.Delete(ctx, id); dErr != nil {
 					return dErr
 				}
@@ -145,7 +151,7 @@ func (c *Coordinator) pruneLockedBestEffort(ctx context.Context, referencedRefs 
 		return
 	}
 	for _, id := range ids {
-		if _, keep := refs[id]; !keep {
+		if orphan(id, refs) {
 			_ = c.store.Delete(ctx, id)
 		}
 	}

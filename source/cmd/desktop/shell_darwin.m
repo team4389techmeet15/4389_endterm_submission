@@ -1533,10 +1533,14 @@ int al_open_bridge_url(const char *bundle_id, const char *bridge_url, int activa
             dispatch_semaphore_signal(sem);
         }];
 
-        dispatch_time_t timeout = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(10 * NSEC_PER_SEC));
+        // Short, because the connect card shows its matching code only after this returns.
+        // A launch error comes back well within it.
+        dispatch_time_t timeout = dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC));
         if (dispatch_semaphore_wait(sem, timeout) != 0) {
-            if (out_err) *out_err = strdup("timed out launching browser");
-            return 0;
+            // A slow browser start is not a failure: Launch Services still delivers the URL,
+            // and the page opens later. Failing here would clear the operation, so that page
+            // would get 401 for its one-time token. The operation still expires on its TTL.
+            return 1;
         }
         if (!success) {
             if (out_err) *out_err = al_dup_nsstring(errText ?: @"failed to launch browser");
@@ -2228,6 +2232,11 @@ static NSString *ALField(NSDictionary *d, NSString *key) {
     // Transaction hash and notes.
     y += [self text:@"TRANSACTION HASH" font:label color:faint kern:0.8 rect:NSMakeRect(M, y, CW, 12) align:NSTextAlignmentLeft] + 6;
     y += [self text:ALField(d, @"txHash") font:[NSFont monospacedSystemFontOfSize:8.2 weight:NSFontWeightRegular] color:ink kern:0 rect:NSMakeRect(M, y, CW, 60) align:NSTextAlignmentLeft] + 10;
+    NSString *note = ALField(d, @"note");
+    if (note.length) {
+        y += [self text:@"PRIVATE NOTE" font:label color:faint kern:0.8 rect:NSMakeRect(M, y, CW, 12) align:NSTextAlignmentLeft] + 6;
+        y += [self text:note font:[NSFont systemFontOfSize:10.5] color:ink kern:0 rect:NSMakeRect(M, y, CW, 200) align:NSTextAlignmentLeft] + 10;
+    }
 
     // Footer.
     y += 8;

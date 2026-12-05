@@ -17,6 +17,7 @@ import (
 	"accesslayer/internal/lending"
 	"accesslayer/internal/lp"
 	"accesslayer/internal/morpho"
+	"accesslayer/internal/railgun"
 	"accesslayer/internal/staking"
 	"accesslayer/internal/store"
 	"accesslayer/internal/watch"
@@ -258,6 +259,8 @@ func watchApprovalTokens() (tokens []core.Address, spenders map[core.Address]str
 	}
 	spenders[lp.Manager()] = "Uniswap V3 position manager"
 	spenders[cctp.Messenger] = "CCTP TokenMessenger"
+	// A shield approves the token to the Railgun proxy, which takes it in the same batch.
+	spenders[railgun.SepoliaProxy] = "Railgun proxy"
 	addToken(cctp.USDC)
 	if reserves, err := lending.Reserves(core.Sepolia); err == nil {
 		for _, m := range reserves {

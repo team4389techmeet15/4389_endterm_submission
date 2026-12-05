@@ -77,6 +77,9 @@ func (s *toolScope) environment(ctx context.Context, conversationID string) stri
 	wallet := "none"
 	if s.hasWallet {
 		wallet = vault.MyWalletHandle
+		if s.privacy != nil && s.privacy.WalletChanged() {
+			wallet += " (the user switched to another account since the last message: earlier results in this chat were for the previous account, so read again and never compare them as one account's history)"
+		}
 	}
 	drafts := "none"
 	if len(s.drafts) > 0 {
@@ -120,6 +123,9 @@ func (s *toolScope) environment(ctx context.Context, conversationID string) stri
 		lines = append(lines, line)
 	}
 	if line := s.amountAssetsLine(); line != "" {
+		lines = append(lines, line)
+	}
+	if line := s.listedContractsLine(); line != "" {
 		lines = append(lines, line)
 	}
 	if line := s.savedNotesLine(ctx); line != "" {

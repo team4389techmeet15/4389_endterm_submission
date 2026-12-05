@@ -165,7 +165,7 @@ func (a *API) startRailgunOperation(ctx context.Context, owner string, kind wall
 
 // changeRailgun loads the operation that find returns, applies change under the lock and
 // saves it when change reports a change.
-func (a *API) changeRailgun(ctx context.Context, find func() (store.RailgunOperation, error), change func(*store.RailgunOperation) bool) {
+func (a *API) changeRailgun(ctx context.Context, find func() (store.RailgunOperation, error), change func(*store.RailgunOperation) bool) (store.RailgunOperation, bool) {
 	p := &a.rgProgress
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -174,13 +174,16 @@ func (a *API) changeRailgun(ctx context.Context, find func() (store.RailgunOpera
 		if !errors.Is(err, store.ErrNotFound) {
 			logCause("railgun progress", err)
 		}
-		return
+		return op, false
 	}
-	if change(&op) {
-		if err := a.store.UpdateRailgunOperation(ctx, op); err != nil {
-			logCause("railgun progress", err)
-		}
+	if !change(&op) {
+		return op, false
 	}
+	if err := a.store.UpdateRailgunOperation(ctx, op); err != nil {
+		logCause("railgun progress", err)
+		return op, false
+	}
+	return op, true
 }
 
 func (a *API) railgunByID(ctx context.Context, id string) func() (store.RailgunOperation, error) {
@@ -240,7 +243,7 @@ func (a *API) railgunWalletResult(res walletbridge.Result) {
 		ms := now.UnixMilli()
 		op.UpdatedAtMs = ms
 		if res.Status != walletbridge.StatusOK {
-			logf("railgun", "%s: wallet answered %s %s; nothing was sent", op.Kind, res.Status, res.ErrorCode)
+			logf("railgun", "%s: wallet answered %s %s", op.Kind, res.Status, res.ErrorCode)
 			op.State, op.EndedAtMs, op.Code = railgunStateFailed, ms, res.ErrorCode
 			if res.Status == walletbridge.StatusRejected {
 				op.Code, op.Message = "approval_declined", "You declined it in the wallet. Nothing was sent."
@@ -248,7 +251,7 @@ func (a *API) railgunWalletResult(res walletbridge.Result) {
 				if op.Code == "" {
 					op.Code = string(res.Status)
 				}
-				op.Message = "The wallet did not send it. Nothing was sent."
+				op.Message = railgunFailureMessage(op.Code)
 			}
 			return true
 		}
@@ -308,7 +311,7 @@ func (a *API) railgunFollowing(ctx context.Context, hash string) (store.RailgunO
 
 // railgunMined records the receipt of hash.
 func (a *API) railgunMined(ctx context.Context, hash string, success bool, block uint64, now time.Time) {
-	a.changeRailgun(ctx, a.railgunByTx(ctx, hash), func(op *store.RailgunOperation) bool {
+	op, changed := a.changeRailgun(ctx, a.railgunByTx(ctx, hash), func(op *store.RailgunOperation) bool {
 		if op.State != railgunStateSent || op.EndedAtMs != 0 {
 			return false
 		}
@@ -322,18 +325,21 @@ func (a *API) railgunMined(ctx context.Context, hash string, success bool, block
 		}
 		op.State, op.MinedAtMs = railgunStateMined, ms
 		if op.Kind == string(walletbridge.RailgunShield) {
-			op.Message = "Mined. Railgun checks every new shield (Proof of Innocence) before it can be spent; on Sepolia this usually takes about an hour."
+			op.Message = "Mined. Railgun checks every new shield (Proof of Innocence) before it can be spent."
 		} else {
 			op.Message = "Mined. Waiting for the private wallet to sync it and for Railgun's Proof of Innocence check."
 		}
 		return true
 	})
+	if changed && op.State == railgunStateReverted {
+		a.railgunOutcome(ctx, op)
+	}
 }
 
 // railgunChecked records that the private history shows hash with a passed Proof of
 // Innocence check.
 func (a *API) railgunChecked(ctx context.Context, hash string, now time.Time) {
-	a.changeRailgun(ctx, a.railgunByTx(ctx, hash), func(op *store.RailgunOperation) bool {
+	op, changed := a.changeRailgun(ctx, a.railgunByTx(ctx, hash), func(op *store.RailgunOperation) bool {
 		if op.State != railgunStateMined || op.EndedAtMs != 0 {
 			return false
 		}
@@ -346,11 +352,14 @@ func (a *API) railgunChecked(ctx context.Context, hash string, now time.Time) {
 		}
 		return true
 	})
+	if changed {
+		a.railgunOutcome(ctx, op)
+	}
 }
 
 // railgunGiveUp stops following hash in its current state and says why.
 func (a *API) railgunGiveUp(ctx context.Context, hash string, now time.Time) {
-	a.changeRailgun(ctx, a.railgunByTx(ctx, hash), func(op *store.RailgunOperation) bool {
+	op, changed := a.changeRailgun(ctx, a.railgunByTx(ctx, hash), func(op *store.RailgunOperation) bool {
 		if op.EndedAtMs != 0 {
 			return false
 		}
@@ -365,6 +374,30 @@ func (a *API) railgunGiveUp(ctx context.Context, hash string, now time.Time) {
 		}
 		return true
 	})
+	if changed {
+		a.railgunOutcome(ctx, op)
+	}
+}
+
+// railgunOutcome tells the user that a sent shield or private transfer finished: a popup in
+// the app and, for one started in chat, an event in that chat, which the model follows up.
+func (a *API) railgunOutcome(ctx context.Context, op store.RailgunOperation) {
+	kind := store.EventPrivateDone
+	if op.State != railgunStateDone {
+		kind = store.EventPrivateFailed
+	}
+	what := "Private transfer"
+	if op.Kind == string(walletbridge.RailgunShield) {
+		what = "Shield"
+	}
+	if a.notifier != nil {
+		a.notifier.Notify(Notice{Kind: "railgun.finished", Payload: map[string]any{
+			"ok": kind == store.EventPrivateDone, "text": what + " of " + op.Amount + " " + op.Asset + ": " + op.Message,
+		}})
+	}
+	// The event names no amount: its text can reach a hosted model.
+	a.recordEvent(ctx, appEvent{conversationID: op.ConversationID, subject: op.ID, live: true,
+		facts: eventFacts{kind: kind, detail: what, outcome: op.Message}})
 }
 
 // railgunOperations returns owner's operations for the panel, newest first: those the app
@@ -378,13 +411,25 @@ func (a *API) railgunOperations(ctx context.Context, owner string, now time.Time
 		logCause("railgun progress", err)
 		return nil
 	}
+	// Without an aggregator the proxy refuses every POI request, so the check never passes.
+	noPOI := false
+	if s, err := a.store.GetRailgunSettings(ctx); err == nil && s.POIURL == "" {
+		noPOI = true
+	}
 	out := make([]RailgunOperationView, 0, len(ops))
 	for i := range ops {
 		a.expireRailgunLocked(ctx, &ops[i], now.UnixMilli())
-		out = append(out, railgunView(ops[i]))
+		v := railgunView(ops[i])
+		if noPOI && ops[i].State == railgunStateMined && ops[i].EndedAtMs == 0 {
+			v.Message = railgunNoPOIMessage
+		}
+		out = append(out, v)
 	}
 	return out
 }
+
+const railgunNoPOIMessage = "Mined, but Railgun's Proof of Innocence check cannot finish: no aggregator is set. " +
+	"Add a Proof of Innocence aggregator URL in Settings, under Private wallet; the check then runs on the next sync."
 
 // resumeRailgunOperations runs at start-up. The watchers of sent and mined operations
 // start again. An operation that was being built, or that waited for the wallet, cannot
@@ -580,4 +625,32 @@ func railgunHistoryChecked(h RailgunHistoryView, hash string) bool {
 		return true
 	}
 	return false
+}
+
+// railgunFailureMessage says in plain words what a wallet failure means for the funds. The
+// page reports railgun_tx_reverted only when the transaction reached the chain and reverted
+// (EIP-5792 status 500 or 600, or a receipt with status 0), and railgun_batch_not_sent when
+// the wallet failed the batch before it reached the chain (status 400).
+func railgunFailureMessage(code string) string {
+	switch code {
+	case "railgun_tx_reverted":
+		return "The transaction reached the network and reverted: nothing moved into the private balance, and the network fee was spent. The wallet's activity shows the reason."
+	case "railgun_batch_not_sent":
+		return "The wallet failed the batch before it reached the network. Nothing was sent. The wallet's activity shows the reason; a common one is too little of the token or of ETH for the fee."
+	case "railgun_failed", "railgun_load_failed":
+		return "The Railgun engine could not build the transaction, so your wallet was never asked. Nothing was sent. Often the network (RPC) did not answer; try again in a minute."
+	case "railgun_proof_failed":
+		return "The private proof could not be generated, so your wallet was never asked. Nothing was sent. Try again."
+	case "railgun_sync_incomplete":
+		return "The private wallet has not finished syncing, so the transaction could not be built. Nothing was sent. Try again after the sync finishes."
+	case "signer_mismatch":
+		return "Your browser wallet has a different account selected than the one connected to the app. Nothing was sent. Switch the wallet to the connected account, then try again."
+	case "no_accounts":
+		return "Your browser wallet is locked or not connected. Nothing was sent. Unlock it, then try again."
+	case "chain_mismatch":
+		return "Your browser wallet did not switch to Sepolia. Nothing was sent. Switch it to Sepolia, then try again."
+	case "no_provider":
+		return "No wallet extension was found in the browser. Nothing was sent. Open the browser that has your wallet, then try again."
+	}
+	return "The wallet did not send it. Nothing was sent."
 }

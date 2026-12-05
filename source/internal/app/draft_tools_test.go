@@ -343,49 +343,40 @@ func saveContactTurn(t *testing.T, h *testHarness, conv, text, label, handle str
 	return res, handle
 }
 
-// save_contact always asks in a native dialog that shows the label and the full address.
-// An approved dialog saves the contact and returns its handle, a declined one saves nothing.
-func TestSaveContactWritesOnlyAfterTheDialog(t *testing.T) {
+// In a chat without outside text, save_contact saves at once with no dialog, as the user
+// asked, and returns the contact's handle. A saved address and a look-alike are refused.
+func TestSaveContactSavesWithoutADialog(t *testing.T) {
 	h, conv := newPaymentHarness(t)
 	h.prompter.confirmAllow = false
-	declined, _ := saveContactTurn(t, h, conv, "Save "+payee(1)+" as Bob", "Bob", "")
-	if declined.Status != turn.StatusDeclined || tableRows(t, h.store, "contacts") != 0 || len(h.prompter.confirmReqs) != 1 {
-		t.Fatalf("declined result %+v, %d contacts, %d dialogs", declined, tableRows(t, h.store, "contacts"), len(h.prompter.confirmReqs))
-	}
-
-	h.prompter.confirmAllow = true
 	saved, carol := saveContactTurn(t, h, conv, "Save "+payee(2)+" as Carol", "Carol", "")
 	var data struct{ Saved string }
 	if err := json.Unmarshal(saved.Data, &data); err != nil || saved.Status != turn.StatusOK || !strings.HasPrefix(data.Saved, "[CONTACT_") {
 		t.Fatalf("saved result %+v (%s), %v", saved, saved.Data, err)
 	}
-	dialog := h.prompter.lastConfirm()
-	if dialog.Title != "Save contact?" || !strings.Contains(dialog.Message, "Carol") || !strings.Contains(dialog.Message, payee(2)) ||
-		!strings.Contains(dialog.Detail, "an address you typed in this chat") {
-		t.Fatalf("dialog = %+v", dialog)
+	if n := len(h.prompter.confirmReqs); n != 0 {
+		t.Fatalf("%d dialogs opened for a save the user asked for", n)
 	}
 	contacts, err := h.store.ListContacts(t.Context())
 	if err != nil || len(contacts) != 1 || contacts[0].Label != "Carol" || contacts[0].Address != payee(2) {
 		t.Fatalf("contacts = %+v, %v", contacts, err)
 	}
 
-	// A saved address, by the handle it had when the user typed it, and a look-alike of a
-	// saved address are refused before any dialog.
 	lookalike := core.Address{2, 0x5a, 0x5a, 9: 0x01, 17: 0x77, 18: 2, 19: 2}.Checksum()
 	for _, tc := range []struct{ text, label, handle, code string }{
 		{"Save Carol's address as Dave too", "Dave", carol, "contact_exists"},
 		{"Save " + lookalike + " as Erin", "Erin", "", "contact_lookalike"},
 	} {
 		res, _ := saveContactTurn(t, h, conv, tc.text, tc.label, tc.handle)
-		if res.Status != turn.StatusError || res.Code != tc.code || len(h.prompter.confirmReqs) != 2 || tableRows(t, h.store, "contacts") != 1 {
-			t.Fatalf("%q: result %+v, %d dialogs, %d contacts", tc.text, res, len(h.prompter.confirmReqs), tableRows(t, h.store, "contacts"))
+		if res.Status != turn.StatusError || res.Code != tc.code || tableRows(t, h.store, "contacts") != 1 {
+			t.Fatalf("%q: result %+v, %d contacts", tc.text, res, tableRows(t, h.store, "contacts"))
 		}
 	}
 }
 
-// save_contact refuses an address from outside the user's typing, even the address the
-// user typed when the model passes its external handle, with no dialog and no write.
-func TestSaveContactRefusesAnExternalAddress(t *testing.T) {
+// An address from outside the user's typing, such as one they pasted or one a chain read
+// gave, is saved only through a dialog that always shows and says so (DA-149): Cancel saves
+// nothing, Save stores it.
+func TestSaveContactAsksBeforeSavingAnExternalAddress(t *testing.T) {
 	h, conv := newPaymentHarness(t)
 	ctx := t.Context()
 	coord, _, err := h.api.screenUserTurn(ctx, conv, 1, "Save "+payee(1)+" as Bob", nil, nil, false)
@@ -393,18 +384,32 @@ func TestSaveContactRefusesAnExternalAddress(t *testing.T) {
 		t.Fatal(err)
 	}
 	scope := toolScope{api: h.api, privacy: coord, out: newResultBuilder(thread.ModeLocalStandard, coord, 1), seq: 1}
-	for _, addr := range []core.Address{{0x99, 0x01}, mustAddress(t, payee(1))} {
-		handle, err := coord.ScreenChainAddress(ctx, 1, addr)
-		if err != nil || !strings.HasPrefix(handle, "[EXT_ADDR_") {
-			t.Fatalf("external handle %q, %v", handle, err)
-		}
-		_, err = scope.saveContact(ctx, json.RawMessage(`{"label":"Bob","address":"`+handle+`"}`))
-		if !errors.Is(err, failAddressUntrusted) {
-			t.Fatalf("save_contact of %s = %v", handle, err)
-		}
+	addr := core.Address{0x99, 0x01}
+	handle, err := coord.ScreenChainAddress(ctx, 1, addr)
+	if err != nil || !strings.HasPrefix(handle, "[EXT_ADDR_") {
+		t.Fatalf("external handle %q, %v", handle, err)
 	}
-	if n := tableRows(t, h.store, "contacts"); n != 0 || len(h.prompter.confirmReqs) != 0 {
-		t.Fatalf("%d contacts, %d dialogs", n, len(h.prompter.confirmReqs))
+	h.prompter.confirmAllow = false
+	if _, err := scope.saveContact(ctx, json.RawMessage(`{"label":"Bob","address":"`+handle+`"}`)); err == nil {
+		t.Fatal("a declined dialog saved the contact")
+	}
+	if n := tableRows(t, h.store, "contacts"); n != 0 || len(h.prompter.confirmReqs) != 1 {
+		t.Fatalf("after Cancel: %d contacts, %d dialogs", n, len(h.prompter.confirmReqs))
+	}
+	if c := h.prompter.confirmReqs[0]; c.Title != "Save an address from outside this app?" || !strings.Contains(c.Message, addr.Checksum()) ||
+		!strings.Contains(c.Detail, "came from a chain read") {
+		t.Fatalf("dialog = %+v", c)
+	}
+	h.prompter.confirmAllow = true
+	if _, err := scope.saveContact(ctx, json.RawMessage(`{"label":"Bob","address":"`+handle+`"}`)); err != nil {
+		t.Fatal(err)
+	}
+	if n := tableRows(t, h.store, "contacts"); n != 1 {
+		t.Fatalf("after Save: %d contacts", n)
+	}
+	// A handle that is not an address is still refused.
+	if _, err := scope.saveContact(ctx, json.RawMessage(`{"label":"Carol","address":"[EXT_URL_9]"}`)); !errors.Is(err, failAddressUntrusted) {
+		t.Fatalf("a non-address handle: %v", err)
 	}
 }
 
@@ -577,9 +582,6 @@ func TestSaveContactTakesThePersonReference(t *testing.T) {
 	contacts, err := h.store.ListContacts(t.Context())
 	if err != nil || label == "" || res.Status != turn.StatusOK || len(contacts) != 1 || contacts[0].Label != "Bob" || contacts[0].Address != payee(4) {
 		t.Fatalf("label %q, result %+v, contacts %+v, %v", label, res, contacts, err)
-	}
-	if dialog := h.prompter.lastConfirm(); !strings.Contains(dialog.Message, "Bob will receive payments at "+payee(4)) {
-		t.Fatalf("dialog = %+v", dialog)
 	}
 	for _, req := range m.reqs {
 		raw, _ := json.Marshal(req.History)
@@ -955,5 +957,105 @@ func TestReviewRevertErrorIsFixedText(t *testing.T) {
 		if !errors.As(paymentError(tc.err), &apiErr) || apiErr.Code != "simulation_reverted" || apiErr.Message != tc.want {
 			t.Errorf("paymentError(%v) = %+v", tc.err, apiErr)
 		}
+	}
+}
+
+// "Save <address> as Bob" when "Bob Smith" is saved: the screen puts Bob Smith's
+// [CONTACT_N] where the user typed "Bob". save_contact takes that handle as the label and
+// saves the typed "Bob", never the saved label or a made-up one.
+func TestSaveContactTakesTheTypedNameBehindAContactHandle(t *testing.T) {
+	h, conv := newPaymentHarness(t)
+	if _, err := h.api.AddContact(t.Context(), AddContactRequest{Label: "Bob Smith", Address: payee(7)}); err != nil {
+		t.Fatal(err)
+	}
+	var label, seen string
+	var res turn.Result
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		func(req model.Request) (model.Outcome, error) {
+			seen = lastUserText(req)
+			label = findHandlePrefix(seen, "[CONTACT_")
+			addr := findHandlePrefix(seen, "[ADDR_")
+			return callStep(saveContactTool, func([]string) json.RawMessage {
+				return json.RawMessage(`{"label":"` + label + `","address":"` + addr + `"}`)
+			})(req)
+		},
+		keepResult(t, &res, replyStep("Saved.")),
+	}}
+	sendAndWait(t, h, conv, "Save "+payee(8)+" as Bob", "req-bob")
+	if label == "" || res.Status != turn.StatusOK {
+		t.Fatalf("model saw %q, result %+v", seen, res)
+	}
+	contacts, err := h.store.ListContacts(t.Context())
+	if err != nil || !slices.ContainsFunc(contacts, func(c store.Contact) bool { return c.Label == "Bob" && c.Address == payee(8) }) {
+		t.Fatalf("contacts = %+v, %v", contacts, err)
+	}
+
+	// A contact handle that stands for no text of this message is refused, not guessed.
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		callStep(saveContactTool, func(hs []string) json.RawMessage {
+			return json.RawMessage(`{"label":"` + label + `","address":"` + hs[0] + `"}`)
+		}),
+		keepResult(t, &res, replyStep("Which name?")),
+	}}
+	sendAndWait(t, h, conv, "Save "+payee(9)+" too", "req-noname")
+	if res.Code != "invalid_label" {
+		t.Fatalf("an old contact handle as label = %+v", res)
+	}
+}
+
+// A typed address that is already saved reaches the model as that contact's [CONTACT_N].
+// save_contact answers contact_exists and names the contact, instead of a schema error.
+func TestSaveContactOfASavedAddressNamesTheContact(t *testing.T) {
+	h, conv := newPaymentHarness(t)
+	if _, err := h.api.AddContact(t.Context(), AddContactRequest{Label: "Carol", Address: payee(2)}); err != nil {
+		t.Fatal(err)
+	}
+	var res turn.Result
+	var handle string
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		func(req model.Request) (model.Outcome, error) {
+			handle = findHandlePrefix(lastUserText(req), "[CONTACT_")
+			return callStep(saveContactTool, func([]string) json.RawMessage {
+				return json.RawMessage(`{"label":"Dave","address":"` + handle + `"}`)
+			})(req)
+		},
+		keepResult(t, &res, replyStep("Already saved.")),
+	}}
+	sendAndWait(t, h, conv, "Save "+payee(2)+" as Dave", "req-dave")
+	var data struct{ Contact string }
+	_ = json.Unmarshal(res.Data, &data)
+	if !strings.HasPrefix(handle, "[CONTACT_") || res.Code != "contact_exists" || data.Contact != handle {
+		t.Fatalf("handle %q, result %+v (%s)", handle, res, res.Data)
+	}
+	if contacts, _ := h.store.ListContacts(t.Context()); len(contacts) != 1 || contacts[0].Label != "Carol" {
+		t.Fatalf("contacts = %+v", contacts)
+	}
+}
+
+// A swap given the amount to receive sells enough that its minimum, the quote less the
+// swap tolerance, is at least that amount; amount and receive together are refused.
+func TestSwapSizedFromTheAmountToReceive(t *testing.T) {
+	h := newTestHarness(t)
+	setupHarnessCleanupRuntime(t, h, core.Sepolia, false, "")
+	var res, both turn.Result
+	h.api.modelAdapter = &scriptedModel{steps: []func(model.Request) (model.Outcome, error){
+		callStep(simulateSwapTool, func([]string) json.RawMessage {
+			return json.RawMessage(`{"sell_asset":"ETH","buy_asset":"USDC","amount":"0.01","receive":"50"}`)
+		}),
+		keepResult(t, &both, callStep(simulateSwapTool, func([]string) json.RawMessage {
+			return json.RawMessage(`{"sell_asset":"ETH","buy_asset":"USDC","receive":"50"}`)
+		})),
+		keepResult(t, &res, replyStep("You would sell enough ETH.")),
+	}}
+	done := sendAndWait(t, h, newConversation(t, h), "Swap ETH so that I receive at least 50 USDC", "swap")
+	if done.State != "answered" || both.Code != "invalid_amount" {
+		t.Fatalf("turn %+v, both = %+v", done, both)
+	}
+	var got struct {
+		MinimumOut string `json:"minimum_received"`
+	}
+	// The fake router quotes in/1000 + 1: 50251257 units for 50251256000 wei, less 50 bps.
+	if err := json.Unmarshal(res.Data, &got); err != nil || res.Status != turn.StatusOK || got.MinimumOut != "50 USDC" {
+		t.Fatalf("result %+v (%s), %v", res, res.Data, err)
 	}
 }

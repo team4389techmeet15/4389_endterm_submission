@@ -132,8 +132,10 @@ type API struct {
 	chainGate      chan struct{}
 	executionStore *executionstore.Store
 	paymentWork    *paymentBackground
-	tradeCancel    context.CancelFunc
-	tradeDone      chan struct{}
+	// revokes holds grant revokes that wait for the wallet's next nonce (grant_revoke_queue.go).
+	revokes     revokeQueue
+	tradeCancel context.CancelFunc
+	tradeDone   chan struct{}
 	// Contract watcher (DA-99): its loop, runtime state, and test seams for its sources.
 	watchCancel     context.CancelFunc
 	watchDone       chan struct{}
@@ -165,6 +167,9 @@ type API struct {
 	// allowances remembers the allowance rows shown in this app session, the only
 	// spenders RevokeAllowance accepts.
 	allowances listedAllowances
+	// allowanceScan is what allowance reads learned about providers and the wallet in this
+	// app session, and the background scan's schedule (DA-147).
+	allowanceScan allowanceScanState
 	// allowanceClicks holds the drafts whose "Use allowance" click is running (DA-57).
 	allowanceClicks sync.Map
 	// morphoDraftClicks prevents overlapping approvals of the same draft.
@@ -212,10 +217,10 @@ type API struct {
 	// probedWindows maps a base URL and model ID to the context window a models listing
 	// stated, until ActivateModel keeps the chosen model's.
 	probedWindows sync.Map
-	compactMu sync.Mutex // guards compactJobs
+	compactMu     sync.Mutex // guards compactJobs
 	// compactJobs maps a conversation ID to the compaction running after its last turn,
 	// which its next turn waits for and DeleteConversation cancels and awaits (conversation_context.go).
-	compactJobs map[string]*compactJob
+	compactJobs    map[string]*compactJob
 	contextMu      sync.Mutex
 	contextSources []contextSource
 

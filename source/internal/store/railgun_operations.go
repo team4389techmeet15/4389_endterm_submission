@@ -20,16 +20,18 @@ type RailgunOperation struct {
 	TxHash                 string
 	BlockNumber            uint64
 	Code, Message          string
+	// ConversationID is the chat that started it, or empty for the Private wallet panel.
+	ConversationID string
 }
 
 const railgunOperationFields = `id, owner, kind, state, asset, amount, started_at_ms, updated_at_ms, ended_at_ms,
-	operation_id, wallet_expires_at_ms, sent_at_ms, mined_at_ms, tx_hash, block_number, code, message`
+	operation_id, wallet_expires_at_ms, sent_at_ms, mined_at_ms, tx_hash, block_number, code, message, conversation_id`
 
 func scanRailgunOperation(row interface{ Scan(...any) error }) (RailgunOperation, error) {
 	var op RailgunOperation
 	var block int64
 	err := row.Scan(&op.ID, &op.Owner, &op.Kind, &op.State, &op.Asset, &op.Amount, &op.StartedAtMs, &op.UpdatedAtMs,
-		&op.EndedAtMs, &op.OperationID, &op.WalletExpiresAtMs, &op.SentAtMs, &op.MinedAtMs, &op.TxHash, &block, &op.Code, &op.Message)
+		&op.EndedAtMs, &op.OperationID, &op.WalletExpiresAtMs, &op.SentAtMs, &op.MinedAtMs, &op.TxHash, &block, &op.Code, &op.Message, &op.ConversationID)
 	if errors.Is(err, sql.ErrNoRows) {
 		return RailgunOperation{}, ErrNotFound
 	}
@@ -43,9 +45,9 @@ func scanRailgunOperation(row interface{ Scan(...any) error }) (RailgunOperation
 // InsertRailgunOperation saves a new operation.
 func (s *Store) InsertRailgunOperation(ctx context.Context, op RailgunOperation) error {
 	if _, err := s.db.ExecContext(ctx, `INSERT INTO railgun_operations (`+railgunOperationFields+`)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		op.ID, op.Owner, op.Kind, op.State, op.Asset, op.Amount, op.StartedAtMs, op.UpdatedAtMs, op.EndedAtMs,
-		op.OperationID, op.WalletExpiresAtMs, op.SentAtMs, op.MinedAtMs, op.TxHash, int64(op.BlockNumber), op.Code, op.Message); err != nil {
+		op.OperationID, op.WalletExpiresAtMs, op.SentAtMs, op.MinedAtMs, op.TxHash, int64(op.BlockNumber), op.Code, op.Message, op.ConversationID); err != nil {
 		return fmt.Errorf("store: insert railgun operation: %w", err)
 	}
 	return nil
@@ -55,9 +57,9 @@ func (s *Store) InsertRailgunOperation(ctx context.Context, op RailgunOperation)
 func (s *Store) UpdateRailgunOperation(ctx context.Context, op RailgunOperation) error {
 	res, err := s.db.ExecContext(ctx, `UPDATE railgun_operations SET state = ?, asset = ?, amount = ?, updated_at_ms = ?,
 		ended_at_ms = ?, operation_id = ?, wallet_expires_at_ms = ?, sent_at_ms = ?, mined_at_ms = ?, tx_hash = ?,
-		block_number = ?, code = ?, message = ? WHERE id = ?`,
+		block_number = ?, code = ?, message = ?, conversation_id = ? WHERE id = ?`,
 		op.State, op.Asset, op.Amount, op.UpdatedAtMs, op.EndedAtMs, op.OperationID, op.WalletExpiresAtMs, op.SentAtMs,
-		op.MinedAtMs, op.TxHash, int64(op.BlockNumber), op.Code, op.Message, op.ID)
+		op.MinedAtMs, op.TxHash, int64(op.BlockNumber), op.Code, op.Message, op.ConversationID, op.ID)
 	if err != nil {
 		return fmt.Errorf("store: update railgun operation: %w", err)
 	}

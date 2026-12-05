@@ -43,9 +43,11 @@ export function TransactionPane({ conversationId }: { conversationId: string }) 
         }
       }}>
       <div class="xp-in">
-        <div class="xp-h"><span>{selected ? (selected.details?.allowance || selected.details?.grantId) ? "Allowance payment" : "Payment" : awaitingReview ? paymentCount > 1 ? `Review ${paymentCount} payments` : "Review transfer" : "Payment review"}</span><span class="sp" />{selected ? <PaymentStatus payment={selected} /> : awaitingReview ? <span class="pill wait">Awaiting approval</span> : null}<button type="button" class="xbtn" ref={heading} aria-label="Close payment review" onClick={close}>×</button></div>
+        <div class="xp-h"><span>{selected ? (selected.details?.allowance || selected.details?.grantId) ? "Allowance payment" : "Payment" : awaitingReview ? paymentCount > 1 ? `Review ${paymentCount} payments` : paymentCount === 0 ? "Review transaction" : "Review transfer" : "Payment review"}</span><span class="sp" />{selected ? <PaymentStatus payment={selected} /> : awaitingReview ? <span class="pill wait">Awaiting approval</span> : null}<button type="button" class="xbtn" ref={heading} aria-label="Close payment review" onClick={close}>×</button></div>
         <div class="xp-b">
           {selected && <PaymentDetail key={selected.reviewId} payment={selected} conversationId={conversationId} />}
+          {/* A sent payment's details must not hide a draft that still waits for review. */}
+          {selected && awaitingReview && <button type="button" class="btn payment-history-link" onClick={() => paymentPane.set({ conversationId, open: true, reviewId: "" })}>Review the draft that is still open</button>}
           <div hidden={!!selected} inert={!!selected}><PaymentView conversationId={conversationId} onDraftsChange={draftsChanged} onPaymentsChange={(result) => {
             const previous = paymentActivity.get();
             const before = previous.conversationId === conversationId ? activities(previous.payments) : null;

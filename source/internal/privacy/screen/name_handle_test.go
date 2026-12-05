@@ -59,3 +59,15 @@ func TestExternalTextDefusesNameHandles(t *testing.T) {
 		t.Fatalf("user text = %q", user.Text)
 	}
 }
+
+func TestModelOutputRewordsPlaceholderHandles(t *testing.T) {
+	v, _ := vault.New("c")
+	res, err := ScreenModelOutput(v, "Router [EXT_ADDR_N], amount [AMT_N], not [ADDR_7] or [addr_n].", ModelOutputOptions{TurnSeq: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "Router (address not looked up), amount (amount not looked up), not [UNKNOWN_HANDLE: ADDR_7] or [UNKNOWN_HANDLE: addr_n]."
+	if res.Text != want || len(res.UnknownHandles) != 2 {
+		t.Fatalf("screened = %q, unknown %v", res.Text, res.UnknownHandles)
+	}
+}

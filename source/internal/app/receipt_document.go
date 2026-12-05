@@ -11,7 +11,8 @@ import (
 )
 
 // ReceiptDocument is a receipt's public facts, formatted for a shell that lays the receipt out
-// itself (the macOS PDF). It never holds the private note, and leaves out the simulator's
+// itself (the macOS PDF). It holds the private note only when the caller left it on the view
+// (the user opted in), and leaves out the simulator's
 // log findings, which are diagnostics for the app, not facts of the payment.
 type ReceiptDocument struct {
 	Network     string        `json:"network"`
@@ -29,6 +30,7 @@ type ReceiptDocument struct {
 	Confirms    string        `json:"confirmations"`
 	PaidBy      string        `json:"paidBy"`
 	TxHash      string        `json:"txHash"`
+	Note        string        `json:"note,omitempty"`
 	Footer      string        `json:"footer"`
 }
 
@@ -48,7 +50,7 @@ func receiptDocument(r receiptView) ReceiptDocument {
 	successful := receiptSuccessful(r)
 	doc := ReceiptDocument{
 		Network: r.ChainID.Name(), Chain: fmt.Sprintf("CHAIN %d", uint64(r.ChainID)), Successful: successful,
-		Status: "Succeeded", Block: "Unavailable", Gas: "Unavailable", Confirms: "Unavailable", PaidBy: "Your wallet", TxHash: r.TxHash,
+		Status: "Succeeded", Block: "Unavailable", Gas: "Unavailable", Confirms: "Unavailable", PaidBy: "Your wallet", TxHash: r.TxHash, Note: r.PrivateNote,
 		Footer: "VERIFY THIS HASH ON A " + strings.ToUpper(r.ChainID.Name()) + " BLOCK EXPLORER",
 	}
 	if !successful {

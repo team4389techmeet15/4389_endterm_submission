@@ -66,9 +66,87 @@ type RailgunBalanceUIView struct {
 	Total     string `json:"total"`
 }
 
+// railgunSecretRef is the Keychain item of the account's Railgun phrase. It is a kept ID,
+// so the phrase outlives its row: turning private payments back on, or creating the wallet
+// again after the database is lost, finds and reuses it.
 func railgunSecretRef(chainID core.ChainID, owner core.Address) string {
+	return secrets.KeptID("railgun-wallet:" + strconv.FormatUint(uint64(chainID), 10) + ":" + owner.LowerHex())
+}
+
+// railgunLegacyRef is the item name wallets used before the kept name. The orphan sweep
+// deletes it once no row references it.
+func railgunLegacyRef(chainID core.ChainID, owner core.Address) string {
 	sum := sha256.Sum256([]byte("railgun-wallet:" + strconv.FormatUint(uint64(chainID), 10) + ":" + owner.LowerHex()))
 	return hex.EncodeToString(sum[:16])
+}
+
+// restoreRailgunWallet links the account's saved phrase to a wallet row. It adds the row
+// when the phrase is in the Keychain but the row is gone, and moves a row's phrase from the
+// legacy item to the kept one. It reports whether the account has a wallet afterwards. A
+// Keychain error is returned, never read as "no phrase", so no caller overwrites a phrase.
+func (a *API) restoreRailgunWallet(ctx context.Context, chainID core.ChainID, owner core.Address) (bool, error) {
+	if a.secrets == nil {
+		return false, mapKeychainAPIError(secrets.ErrUnavailable)
+	}
+	keep, legacy := railgunSecretRef(chainID, owner), railgunLegacyRef(chainID, owner)
+	cid, own := uint64(chainID), owner.Checksum()
+	found := false
+	err := a.store.Locker().WithLock(ctx, func() error {
+		w, err := a.store.GetRailgunWallet(ctx, cid, own)
+		if err == nil && w.SecretRef == keep {
+			found = true
+			return nil
+		}
+		if err != nil && !errors.Is(err, store.ErrNotFound) {
+			return err
+		}
+		from := w.SecretRef
+		if from == "" {
+			from = keep
+		}
+		sec, gErr := a.secrets.Get(ctx, from)
+		if errors.Is(gErr, secrets.ErrNotFound) && w.SecretRef == "" {
+			from = legacy
+			sec, gErr = a.secrets.Get(ctx, from)
+		}
+		if errors.Is(gErr, secrets.ErrNotFound) && w.SecretRef == "" {
+			return nil // no saved phrase: the caller may create a wallet
+		}
+		a.updateKeychainStatus(gErr)
+		if gErr != nil {
+			return mapKeychainAPIError(gErr)
+		}
+		defer sec.Zero()
+		if from != keep {
+			if err := a.secrets.Put(ctx, keep, sec); err != nil {
+				a.updateKeychainStatus(err)
+				return mapKeychainAPIError(err)
+			}
+		}
+		if w.SecretRef != "" {
+			found = true
+			return a.store.SetRailgunSecretRef(ctx, cid, own, keep)
+		}
+		raw := sec.Bytes()
+		defer clear(raw)
+		keys, err := railgun.DeriveKeys(strings.TrimSpace(string(raw)), 0)
+		if err != nil {
+			return NewError("railgun_phrase_invalid", "The Railgun recovery phrase saved in the Keychain is not valid. Nothing was changed.")
+		}
+		vpub := hex.EncodeToString(keys.ViewingPublicKey())
+		keys.Zero()
+		if err := a.store.AddRailgunWallet(ctx, store.RailgunWallet{
+			ChainID: cid, Owner: own, SecretRef: keep, ViewingPublicKey: vpub, CreatedAtMs: a.clock().UnixMilli(),
+		}); err != nil {
+			return err
+		}
+		found = true
+		return nil
+	})
+	if err != nil {
+		return false, err
+	}
+	return found, nil
 }
 
 // GetRailgunWallet reports whether the connected account has a Railgun wallet here.
@@ -91,6 +169,11 @@ func (a *API) GetRailgunWallet(ctx context.Context, _ RailgunWalletRequest) (Rai
 	}
 	if err != nil {
 		return RailgunWalletView{}, err
+	}
+	if w.SecretRef != railgunSecretRef(scope.profile.ChainID, scope.owner) {
+		// A wallet from before the kept Keychain name: move its phrase once. A failure
+		// (locked Keychain) leaves the wallet usable and is tried again on the next read.
+		_, _ = a.restoreRailgunWallet(ctx, scope.profile.ChainID, scope.owner)
 	}
 	view.Exists, view.ZkAddress, view.BackedUp = true, w.ZkAddress, w.BackedUpAtMs > 0
 	view.Synced, view.SyncedAtMs = w.SpendingPublicKey != "", w.SyncedAtMs
@@ -195,6 +278,13 @@ func (a *API) CreateRailgunWallet(ctx context.Context, _ RailgunWalletRequest) (
 		return RailgunWalletView{}, NewError("railgun_wallet_exists", "This account already has a Railgun wallet on Sepolia.")
 	} else if !errors.Is(err, store.ErrNotFound) {
 		return RailgunWalletView{}, err
+	}
+	// The account's phrase may still be in the Keychain (its row was lost with the database):
+	// use it again instead of writing a new phrase over it.
+	if restored, err := a.restoreRailgunWallet(ctx, scope.profile.ChainID, scope.owner); err != nil {
+		return RailgunWalletView{}, err
+	} else if restored {
+		return a.GetRailgunWallet(ctx, RailgunWalletRequest{})
 	}
 	ok, err := a.prompter.Confirm(ctx, ConfirmRequest{
 		Title:        "Create a Railgun private wallet?",

@@ -42,8 +42,8 @@ func TestMemorySaveTakesTheDollarAsUSDC(t *testing.T) {
 			switch {
 			case tc.message == "" && len(reqs) != 0:
 				t.Fatalf("a refused save opened %d dialogs", len(reqs))
-			case tc.message != "" && (len(reqs) == 0 || reqs[len(reqs)-1].Message != tc.message):
-				t.Fatalf("dialogs = %+v, want %q", reqs, tc.message)
+			case tc.message != "" && len(reqs) != 0:
+				t.Fatalf("a save the user asked for opened dialogs %+v", reqs)
 			}
 			if p, _ := h.store.GetPreferences(t.Context()); p.DefaultAsset != tc.defaultAsset {
 				t.Fatalf("default asset = %q, want %q", p.DefaultAsset, tc.defaultAsset)

@@ -82,6 +82,8 @@ func modelErrorText(code string) string {
 		return "Reduce the amount and review the resulting position."
 	case "repay_exceeds_debt":
 		return "The amount exceeds the current debt. Ask to repay all, or use a smaller amount."
+	case "helios_needs_setup":
+		return "Checking chain data on this Mac is on but not set up, so nothing was read. Waiting does not help. Tell the user to finish its setup in Settings, for example by choosing a consensus server, or to turn it off there."
 	case "simulation_reverted", "simulation_effects", "simulation_unavailable":
 		return "The simulation could not establish the expected result. The app stopped before opening the wallet."
 	}

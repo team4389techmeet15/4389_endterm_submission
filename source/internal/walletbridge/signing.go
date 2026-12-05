@@ -302,6 +302,15 @@ func validateSendBatchRequest(req SendBatchRequest) (core.Address, *sessionSendB
 	if len(req.Calls) < MinBatchCalls || len(req.Calls) > MaxBatchCalls {
 		return core.Address{}, nil, fmt.Errorf("%w: batch requires %d to %d calls", ErrInvalidBatchRequest, MinBatchCalls, MaxBatchCalls)
 	}
+	upgrades := 0
+	for _, c := range req.Calls {
+		if c.Summary.Kind == upgradeKind {
+			upgrades++
+		}
+	}
+	if upgrades > 0 && upgrades != len(req.Calls) {
+		return core.Address{}, nil, fmt.Errorf("%w: an upgrade batch holds upgrade calls only", ErrInvalidBatchRequest)
+	}
 	calls := make([]sessionCall, len(req.Calls))
 	for i, c := range req.Calls {
 		validated, err := validateTypedCall(fromAddr, c.To, c.ValueWei, c.Data, c.Summary)
@@ -469,6 +478,9 @@ func validateRequestGrantRequest(req RequestGrantRequest) (core.Address, *sessio
 // 68-byte ERC-20 transfer(address,uint256) call using internal/chain/decode
 // and verifies exact parity with CallSummary.
 func validateTypedCall(fromAddr core.Address, toRaw string, valueWei core.Units, data []byte, summary CallSummary) (sessionCall, error) {
+	if summary.Kind == upgradeKind {
+		return validateUpgradeCall(fromAddr, toRaw, valueWei, data, summary)
+	}
 	if decode.MorphoKind(summary.Kind) {
 		_, sess, err := validateMorphoRequest(SignTxRequest{From: fromAddr.Checksum(), To: toRaw, ChainID: core.Sepolia, ValueWei: valueWei, Data: data, Summary: summary}, fromAddr, true)
 		if err != nil {
@@ -1061,4 +1073,39 @@ var tradeRouters = map[core.ChainID]string{
 func pinnedTradeRouter(chain core.ChainID, spender string) bool {
 	want, ok := tradeRouters[chain]
 	return ok && spender == want
+}
+
+// upgradeKind is a call that only carries an EIP-5792 atomic batch: the wallet switches the
+// account to a smart account (EIP-7702) before it sends the batch (Proposal DA-141). Each
+// call goes to the signer's own account with no value and no data, so the batch moves
+// nothing, and a batch with one holds no other kind.
+const upgradeKind = "upgrade"
+
+// UpgradeCalls is the smallest batch the bridge accepts that asks the wallet to switch
+// from to a smart account: two calls that move nothing.
+func UpgradeCalls(from core.Address) []BatchCallSpec {
+	call := BatchCallSpec{To: from.Checksum(), Summary: CallSummary{Kind: upgradeKind, Asset: "ETH", Recipient: from.Checksum(), Amount: "0", Decimals: 18}}
+	calls := make([]BatchCallSpec, MinBatchCalls)
+	for i := range calls {
+		calls[i] = call
+	}
+	return calls
+}
+
+func validateUpgradeCall(fromAddr core.Address, toRaw string, valueWei core.Units, data []byte, summary CallSummary) (sessionCall, error) {
+	toAddr, err := parseStrictEIP55(toRaw)
+	if err != nil || toAddr != fromAddr {
+		return sessionCall{}, errors.New("an upgrade call goes to the signer's own account")
+	}
+	recipient, err := parseStrictEIP55(summary.Recipient)
+	if err != nil || recipient != fromAddr || summary.Amount != "0" || summary.Asset != "ETH" || summary.Token != "" || summary.Decimals != 18 {
+		return sessionCall{}, errors.New("upgrade summary mismatch")
+	}
+	if !valueWei.IsZero() || len(data) != 0 {
+		return sessionCall{}, errors.New("an upgrade call carries no value and no data")
+	}
+	return sessionCall{
+		To: fromAddr.Checksum(), ValueHex: unitsToHex(valueWei), DataHex: "0x",
+		Summary: CallSummary{Kind: upgradeKind, Asset: "ETH", Recipient: fromAddr.Checksum(), Amount: "0", Decimals: 18},
+	}, nil
 }

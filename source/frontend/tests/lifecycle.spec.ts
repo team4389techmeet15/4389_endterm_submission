@@ -116,3 +116,20 @@ test("a tracking notice that arrives twice adds one chat line", async ({ page })
   await expect(log.locator(".txmini .pill", { hasText: "Not sent" })).toBeVisible();
   await expect(log.locator(".txmini .pill", { hasText: "Not sent" })).toHaveCount(1);
 });
+
+// A review that went out of date at the check before the wallet opens as a pop-up, which
+// the user sees wherever the panel is scrolled; Refresh simulation there gives a new review.
+test("a review that changed before the wallet opens as a pop-up", async ({ page }) => {
+  await openPayment(page, "payment-nonce-changed");
+  await holdConfirm(page);
+  const popup = page.getByRole("dialog", { name: "Another transaction left this account after the review." });
+  await expect(popup).toBeVisible();
+  await popup.getByRole("button", { name: "Refresh simulation" }).click();
+  await expect(popup).toHaveCount(0);
+  // The refreshed review opens the wallet: a second ApprovePayment, with no pop-up.
+  const go = page.getByRole("button", { name: "Continue to wallet" });
+  await expect(go).toBeEnabled();
+  await go.press("Space", { delay: 1100 });
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __mockCalls: string[] }).__mockCalls.filter((m) => m === "ApprovePayment").length)).toBe(2);
+  await expect(popup).toHaveCount(0);
+});

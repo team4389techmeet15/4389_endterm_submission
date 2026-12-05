@@ -680,7 +680,7 @@ func TestTwoConnectionsToOneLocalServerShareTheSlot(t *testing.T) {
 	})
 	activateLoopbackModel(t, h, llama.srv)
 	streamOn := true
-	other := ModelDraftRequest{Preset: "custom", BaseURL: llama.srv.URL + "/v1", ModelID: "other-model", StreamEnabled: &streamOn}
+	other := ModelDraftRequest{Preset: "llama-server", BaseURL: llama.srv.URL + "/v1", ModelID: "other-model", StreamEnabled: &streamOn}
 	res, err := h.api.TestModelDraft(ctx, other)
 	if err != nil {
 		t.Fatal(err)
@@ -782,7 +782,7 @@ func TestConfiguredKeyInChatIsBlocked(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	draft := ModelDraftRequest{Preset: "custom", BaseURL: llama.srv.URL + "/v1", ModelID: "qwen-test", AuthKind: "api_key", APIKeySecretDraftID: capRes.SecretDraftID, SetDefault: true}
+	draft := ModelDraftRequest{Preset: "llama-server", BaseURL: llama.srv.URL + "/v1", ModelID: "qwen-test", AuthKind: "api_key", APIKeySecretDraftID: capRes.SecretDraftID, SetDefault: true}
 	res, err := h.api.TestModelDraft(ctx, draft)
 	if err != nil {
 		t.Fatal(err)
@@ -822,7 +822,7 @@ func TestUnknownToolCallsEndAtTheBudget(t *testing.T) {
 		_, _ = w.Write([]byte(`data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}` + "\n\ndata: [DONE]\n\n"))
 	})
 	streamOn := true
-	draft := ModelDraftRequest{Preset: "custom", BaseURL: llama.srv.URL + "/v1", ModelID: "qwen-test", StreamEnabled: &streamOn, SetDefault: true}
+	draft := ModelDraftRequest{Preset: "llama-server", BaseURL: llama.srv.URL + "/v1", ModelID: "qwen-test", StreamEnabled: &streamOn, SetDefault: true}
 	res, err := h.api.TestModelDraft(ctx, draft)
 	if err != nil {
 		t.Fatal(err)

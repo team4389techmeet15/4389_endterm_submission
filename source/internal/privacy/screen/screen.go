@@ -600,6 +600,9 @@ func validateAndShieldModelHandles(v *vault.Vault, text string, shields *shieldT
 				knownList = append(knownList, rawTok)
 			}
 			b.WriteString(shields.add(rawTok))
+		} else if !altered && placeholderHandleRe.MatchString(rawTok) {
+			// The model copied a tool description's [KIND_N] pattern: no value stands behind it.
+			b.WriteString(placeholderWords(inner))
 		} else {
 			reported := "[" + inner + "]"
 			if !seenUnknown[reported] {
@@ -1666,4 +1669,23 @@ func blockedForKind(kind secret.SecretKind) *SecretBlockedError {
 			UserMessage: "Blocked before sending: message triggered the privacy screen. Remove sensitive material and retry.",
 		}
 	}
+}
+
+// placeholderHandleRe matches the [KIND_N] pattern that tool descriptions use. A real
+// handle is numbered, so this text never names a value.
+var placeholderHandleRe = regexp.MustCompile(`^\[(?:[A-Z]+_)+N\]$`)
+
+// placeholderWords replaces a [KIND_N] placeholder with plain words for the user.
+func placeholderWords(inner string) string {
+	switch {
+	case strings.Contains(inner, "ADDR"), strings.Contains(inner, "WALLET"):
+		return "(address not looked up)"
+	case strings.Contains(inner, "URL"):
+		return "(link not looked up)"
+	case strings.Contains(inner, "AMT"):
+		return "(amount not looked up)"
+	case strings.Contains(inner, "TX"):
+		return "(transaction not looked up)"
+	}
+	return "(not looked up)"
 }

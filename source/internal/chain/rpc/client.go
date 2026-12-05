@@ -187,7 +187,28 @@ func (c *Client) Call(ctx context.Context, method string, args ...any) (json.Raw
 		}
 		raw, err = c.callOnce(ctx, method, args...)
 	}
+	// Metered providers limit requests per second, and a burst of reads such as an allowance
+	// scan's eth_getLogs calls crosses it. A read has no effect, so it waits and tries again.
+	for attempt := 1; attempt <= rateLimitRetries && isRateLimited(err); attempt++ {
+		select {
+		case <-ctx.Done():
+			return nil, err
+		case <-time.After(time.Duration(attempt) * rateLimitDelay):
+		}
+		raw, err = c.callOnce(ctx, method, args...)
+	}
 	return raw, err
+}
+
+// Retry bounds of a read the provider refused for its rate limit: waits of 1 s, then 2 s.
+const rateLimitRetries = 2
+
+var rateLimitDelay = time.Second // a var so tests can shorten it
+
+// isRateLimited is an HTTP 429 or JSON-RPC -32005 "limit exceeded".
+func isRateLimited(err error) bool {
+	var re *RemoteError
+	return errors.Is(err, ErrRateLimited) || (errors.As(err, &re) && re.Code == -32005)
 }
 
 // Retry bounds of a simulation that a lagging node refused.

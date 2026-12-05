@@ -12,12 +12,12 @@ import { matchesPaymentLink } from "../lib/paymentLink";
 import { endedPaymentText, navigate, openSettings, outcomeLabel, refreshWallet, store, toast } from "../state/app";
 import { Badge, Button } from "../ui/controls";
 import { Banner } from "../ui/feedback";
-import { ReviewCard } from "./ReviewCard";
+import { CallReviewCard, ReviewCard } from "./ReviewCard";
 import { TokBadge } from "../verity/overview/TokBadge";
 import { ReceiptDetails } from "../verity/ReceiptDetails";
 
 // The page's words for the actions of call drafts.
-const actionNames: Record<string, string> = {
+export const actionNames: Record<string, string> = {
   weth_wrap: "Wrap ETH into WETH",
   weth_unwrap: "Unwrap WETH into ETH",
   lido_stake: "Stake ETH with Lido",
@@ -56,6 +56,9 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
   const [review, setReview] = useState<PaymentReview | null>(null);
   // Set when the check before the wallet dialog found the review out of date.
   const [stale, setStale] = useState<ErrorCopy | null>(null);
+  // The stale review also opens as a pop-up, since the banner sits above the scrolled card.
+  const [staleClosed, setStaleClosed] = useState(false);
+  useEffect(() => setStaleClosed(false), [stale]);
   const [busy, setBusy] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const [error, setError] = useState<ErrorCopy | null>(null);
@@ -65,6 +68,8 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
   const preparing = useRef(false);
   const preparationEpoch = useRef(0);
   const walletBusy = useStore(store, (s) => !!s.wallet?.activeOperation);
+  // A call draft is simulated on the active network.
+  const activeChain = useStore(store, (s) => s.settings?.rpcs.find((r) => r.isActive)?.chainId);
   const draftsChanged = useRef(onDraftsChange);
   draftsChanged.current = onDraftsChange;
   const paymentsChanged = useRef(onPaymentsChange);
@@ -103,7 +108,12 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
     preparing.current = true;
     const epoch = ++preparationEpoch.current;
     setBusy(true);
-    void desktopAPI.preparePayment({ ids: reviewIDs }).then((result) => {
+    void desktopAPI.preparePayment({ ids: reviewIDs }).catch((err) => {
+      // Drafts that cannot share one batch, such as a transfer and a swap, are reviewed one
+      // at a time: the first now, the next once this one is approved or discarded.
+      if (reviewIDs.length > 1 && errorCode(err) === "invalid_batch") return desktopAPI.preparePayment({ ids: [reviewIDs[0]!] });
+      throw err;
+    }).then((result) => {
       if (epoch === preparationEpoch.current) setReview(result.review);
     }).catch((err) => {
       if (epoch === preparationEpoch.current) setError(describeThrown(err));
@@ -120,7 +130,8 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
   useEffect(() => {
     void refresh();
     const unsubscribe = subscribeAppNotices((n) => {
-      if (n.kind === "wallet.result" || n.kind === "grant.payment" || ((n.kind === "payment.receipt" || n.kind === "payment.status_updated") && (!conversationId || n.payload.conversationIds.includes(conversationId))) ||
+      // A sent call draft, such as a bridge, is listed from its call action (Go appendCallPayments).
+      if (n.kind === "wallet.result" || n.kind === "grant.payment" || n.kind === "call.status_updated" || ((n.kind === "payment.receipt" || n.kind === "payment.status_updated") && (!conversationId || n.payload.conversationIds.includes(conversationId))) ||
         ((n.kind === "chat.done" || n.kind === "chat.event") && (!conversationId || conversationId === n.payload.conversationId))) void refresh();
     });
     return () => { generation.current++; preparationEpoch.current++; unsubscribe(); };
@@ -174,16 +185,22 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
   // network fee can be. Approve prepares it again and opens the native dialog, then the wallet.
   function callDraftCard(p: PaymentProposal, call: CallDraftView) {
     const verb = actionNames[call.action] ?? call.action.replaceAll("_", " ");
+    const approve = () => void act(async () => {
+      const { operation } = await desktopAPI.approveDraft({ id: p.id });
+      toast(`Check that your wallet shows matching code ${operation.matchingCode}.`);
+    });
+    // In the chat's panel a call draft takes the transfer card's form (CallReviewCard).
+    if (conversationId) {
+      return <CallReviewCard key={p.id} title={[p.ref, verb].filter(Boolean).join(" · ")} call={call} chainId={activeChain}
+        busy={busy || walletBusy} onApprove={approve} onDiscard={() => void act(async () => { await desktopAPI.discardPayment({ id: p.id }); })} />;
+    }
     return (
       <div key={p.id} class="payment-row">
         <p>{[p.ref, verb].filter(Boolean).join(" · ")}</p>
         <p class="field-help">Sends {call.sends.join(", ")}. Receives {call.receives.join(", ")}.</p>
         {call.condition && <p class="field-help">{call.condition}</p>}
         <p class="field-help">{call.calls > 1 ? `${call.calls} wallet calls in one batch with contract ${call.target}.` : `Contract ${call.target}.`} Maximum network fee {formatWeiETH(call.maxFeeWei)}. Simulated at block {call.block}.</p>
-        <Button size="sm" variant="primary" disabled={busy || !!review} onClick={() => void act(async () => {
-          const { operation } = await desktopAPI.approveDraft({ id: p.id });
-          toast(`Check that your wallet shows matching code ${operation.matchingCode}.`);
-        })}>Approve</Button>{" "}
+        <Button size="sm" variant="primary" disabled={busy || !!review} onClick={approve}>Approve</Button>{" "}
         {conversationId && <Button size="sm" variant="quiet" disabled={busy || !!review} onClick={() => void act(async () => {
           await desktopAPI.discardPayment({ id: p.id });
         })}>Discard draft</Button>}
@@ -244,13 +261,16 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
           <h3 class="card-title">Payment drafts</h3>
           <p class="field-help">Review or discard a draft in the chat that made it.</p>
         </>}
-        {!review && proposals.filter((p) => !conversationId || !canPrepare(p)).map(draftCard)}
+        {/* Oldest draft first, so D1 sits above D2. */}
+        {!review && proposals.filter((p) => !conversationId || !canPrepare(p)).sort((a, b) => (a.ref ?? "").localeCompare(b.ref ?? "", undefined, { numeric: true })).map(draftCard)}
         {conversationId && !review && nextDraft && !error && <p class="field-help" role="status">{walletBusy ? "Finish the current wallet approval to review the next draft." : "Preparing payment review…"}</p>}
         {review && stale && <Banner tone="warning" title={stale.title} actions={
           <Button size="sm" disabled={busy} onClick={() => refreshSimulation(review)}>Refresh simulation</Button>
         }>
           {stale.detail ?? "Your wallet did not open. Refresh the simulation for a new review."}
         </Banner>}
+        {review && stale && !staleClosed && <StaleReviewDialog copy={stale} busy={busy} onClose={() => setStaleClosed(true)}
+          onRefresh={() => { setStaleClosed(true); refreshSimulation(review); }} />}
         {review ? <ReviewCard review={review} busy={busy || walletBusy} stale={!!stale} onRefresh={() => refreshSimulation(review)} onBack={() => void act(async () => {
           for (const id of new Set(review.legs.map((leg) => leg.draft))) await desktopAPI.discardPayment({ id });
           setReview(null);
@@ -360,5 +380,33 @@ export function PaymentView({ conversationId, onDraftsChange, onPaymentsChange }
         </div>)}
       </>}
     </section>
+  );
+}
+
+// The pop-up for a review that went out of date at the check before the wallet: the reason,
+// Refresh simulation and Not now. The panel's banner stays after Not now.
+function StaleReviewDialog({ copy, busy, onRefresh, onClose }: { copy: ErrorCopy; busy: boolean; onRefresh: () => void; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    const modal = dialog.current;
+    modal?.showModal();
+    return () => {
+      modal?.close();
+      previous?.focus({ preventScroll: true });
+    };
+  }, []);
+  return (
+    <dialog class="rmodal open receipt-modal" ref={dialog} aria-labelledby="stale-review-title" onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div class="rm-in rp-box receipt-dialog">
+        <h2 id="stale-review-title">{copy.title}</h2>
+        <p class="field-help">{copy.detail ?? "Your wallet did not open. Refresh the simulation for a new review."}</p>
+        <div class="receipt-actions">
+          <Button variant="primary" disabled={busy} onClick={onRefresh}>Refresh simulation</Button>
+          <Button disabled={busy} onClick={onClose}>Not now</Button>
+        </div>
+      </div>
+    </dialog>
   );
 }

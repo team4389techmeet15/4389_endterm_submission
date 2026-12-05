@@ -55,3 +55,15 @@ test("your messages allow native text selection without a Copy button", async ({
   await expect.poll(() => page.evaluate(() => window.getSelection()?.toString().trim())).not.toBe("");
   await expect(bubble.getByRole("button", { name: "Retry", exact: true })).toHaveCount(0);
 });
+
+// The recipient chip takes only the recipient after "to": a saved contact's name, or one token,
+// never the rest of the sentence.
+test("the recipient chip names only the recipient, not the rest of the sentence", async ({ page }) => {
+  await gotoApp(page, "contacts");
+  await page.locator('[data-chat="conv_gas"]').click();
+  const input = page.getByRole("textbox", { name: "Message", exact: true });
+  await input.fill("Pay 10 USDC to Alice everyday upto 7 days");
+  const chip = page.getByRole("button", { name: "Select recipient" });
+  await expect(chip).toContainText("Alice");
+  await expect(chip).not.toContainText("days");
+});

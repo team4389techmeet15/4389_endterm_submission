@@ -1,8 +1,8 @@
 turn turn_25bf8e1a2393f1108d37029b3df55932  conversation conv_3e23e8160039594a33894f6564e1b134  #3  answered
 content structural
-model local-model  profile local_json  wire json_fallback  mode local_standard  config cd4e51498506 (verified, 4 tools)
+model local-model  profile local_json  wire json_fallback  mode local_standard  config 31025a5a445b (verified, 4 tools)
 trigger user  budgets 6 steps, 10 calls, 0 per step  explain only off  stream off  ingress 4 ms  screen 9 ms  probes 0  build fixture
-wall 91 ms  steps 3 model, 2 tool  tokens 330 in, 18 out  cached -  prefix reuse 96.9%  retries 0
+wall 91 ms  steps 3 model, 2 tool  tokens 330 in, 18 out  cached -  prefix reuse 97.0%  retries 0
 time model 15 ms  rpc 0 ms  ens 0 ms  sim 0 ms  web 0 ms  detector 0 ms
 raw values sent to a remote party: 0
 

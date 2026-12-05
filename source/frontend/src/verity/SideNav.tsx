@@ -14,12 +14,16 @@ const FIRST_PLACE_MS = 30;
 
 // Moves #nind to the selected row, as the reference's moveInd does; rows outside #snav hide it.
 function moveIndicator(nav: HTMLElement, route: Route, instant: boolean): void {
-  const ind = nav.querySelector<HTMLElement>("#nind");
-  if (!ind) return;
+  // The fixed top part has its own indicator; the one in the scrolling part marks a chat.
+  const chatInd = nav.querySelector<HTMLElement>("#nind");
+  const topInd = nav.querySelector<HTMLElement>("#nind-top");
+  if (!chatInd || !topInd) return;
   const chat = route.view === "agent" ? route.conversationId : null;
   const t = chat
     ? nav.querySelector<HTMLElement>(`.chat-i[data-chat="${chat}"]`)
     : nav.querySelector<HTMLElement>(`.ni[data-view="${route.view}"]`);
+  const ind = t?.closest(".snav-top") ? topInd : chatInd;
+  (ind === topInd ? chatInd : topInd).classList.remove("on");
   if (!t) {
     ind.classList.remove("on");
     return;
@@ -114,18 +118,22 @@ export function SideNav({ open, onClose }: { open: boolean; onClose: () => void 
       <div class="sep" />
       <nav class="snav" id="snav" ref={nav} aria-label="Sections">
         <span class="nind" id="nind" />
-        <NavItem view="agent" route={route} icon={<IHome />} label="Chat" count="ctAgent" />
-        <div class="sep" style={{ margin: "20px 0" }} />
-        <div class="slab">Payments</div>
-        <NavItem view="overview" route={route} icon={<IOverview />} label="Overview" />
-        <NavItem view="approvals" route={route} icon={<IShield />} label="Grants" count="ctProp" />
-        <NavItem view="contacts" route={route} icon={<IUsers />} label="Contacts" />
-        <div class="sep" style={{ margin: "20px 0" }} />
-        <div class="slab">
-          Chats
-          <button type="button" id="newChat" title="New chat" aria-label="New chat" onClick={() => void newConversation()}>
-            <IPlus size={14} />
-          </button>
+        {/* The sections and the Chats header stay at the top while the chats scroll under them. */}
+        <div class="snav-top">
+          <span class="nind" id="nind-top" />
+          <NavItem view="agent" route={route} icon={<IHome />} label="Chat" count="ctAgent" />
+          <div class="sep" style={{ margin: "20px 0" }} />
+          <div class="slab">Payments</div>
+          <NavItem view="overview" route={route} icon={<IOverview />} label="Overview" />
+          <NavItem view="approvals" route={route} icon={<IShield />} label="Grants" count="ctProp" />
+          <NavItem view="contacts" route={route} icon={<IUsers />} label="Contacts" />
+          <div class="sep" style={{ margin: "20px 0" }} />
+          <div class="slab">
+            Chats
+            <button type="button" id="newChat" title="New chat" aria-label="New chat" onClick={() => void newConversation()}>
+              <IPlus size={14} />
+            </button>
+          </div>
         </div>
         <ChatList />
       </nav>

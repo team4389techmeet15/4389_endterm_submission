@@ -19,6 +19,7 @@ import (
 	"accesslayer/internal/egress"
 	"accesslayer/internal/secrets"
 	"accesslayer/internal/store"
+	"accesslayer/internal/turn"
 )
 
 // fakeHeliosRelay stands in for the loopback relay's Helios sessions, which
@@ -325,7 +326,11 @@ func TestHeliosNeedsChosenConsensus(t *testing.T) {
 	}
 	// The switch is on, so reads fail closed instead of going to the network unchecked.
 	_, err = f.h.api.ReadBalance(t.Context(), ReadBalanceRequest{})
-	requireCode(t, "ReadBalance with no consensus server", err, "helios_not_ready")
+	requireCode(t, "ReadBalance with no consensus server", err, "helios_needs_setup")
+	res, rerr := toolResult(t.Context(), f.h.api, "chain_get_balance", err)
+	if rerr != nil || res.Code != "helios_needs_setup" || res.Retry != turn.RetryNever {
+		t.Fatalf("tool result = %+v, %v; want helios_needs_setup that is not retried", res, rerr)
+	}
 }
 
 func TestHeliosReadsFailClosedWhileNotReady(t *testing.T) {
@@ -362,9 +367,13 @@ func TestHeliosNeverFallsBackToProfile(t *testing.T) {
 	} {
 		f.heliosStatus(st)
 		_, err := f.h.api.ReadBalance(t.Context(), ReadBalanceRequest{})
-		requireCode(t, fmt.Sprintf("ReadBalance with Helios %s/%s", st.State, st.Reason), err, "helios_not_ready")
+		want := "helios_not_ready"
+		if st.State == "missing" {
+			want = "helios_needs_setup"
+		}
+		requireCode(t, fmt.Sprintf("ReadBalance with Helios %s/%s", st.State, st.Reason), err, want)
 		err = openChainErr(t, f.h)
-		requireCode(t, fmt.Sprintf("openChain with Helios %s/%s", st.State, st.Reason), err, "helios_not_ready")
+		requireCode(t, fmt.Sprintf("openChain with Helios %s/%s", st.State, st.Reason), err, want)
 	}
 	if journalHasOrigin(t, f.h, f.network.URL) || len(f.network.seen()) != 0 {
 		t.Fatalf("a read fell back to the network: %v", f.network.seen())

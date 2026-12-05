@@ -147,6 +147,10 @@ func toolResult(ctx context.Context, api *API, name string, err error) (turn.Res
 			return networkBusy(message).result(), nil
 		}
 	}
+	if providerRefused(err) {
+		logCause("tool "+name, err)
+		return failProviderRefused.result(), nil
+	}
 	logCause("tool "+name, err)
 	var apiErr *APIError
 	if errors.As(err, &apiErr) && apiErr != nil {
@@ -211,9 +215,6 @@ type toolScope struct {
 	memorySaved bool
 	// priorTainted says an earlier turn of the chat holds page text.
 	priorTainted bool
-	// priorGrants says an earlier user message in the chat mentioned grants, so
-	// follow-up turns (including ask_user replies) keep grant tools in the catalog.
-	priorGrants bool
 	// convPrivate and convUntrusted are the conversation's sticky policy flags at turn start.
 	convPrivate   bool
 	convUntrusted bool
@@ -225,6 +226,8 @@ type toolScope struct {
 	// input the screen read, so a memory note keeps the bytes the user typed (DA-126,
 	// Proposed). A click turn has neither.
 	typedText screen.UserResult
+	// askedNote, in an answer turn, is the typed message of the turn that asked (DA-150).
+	askedNote *noteSource
 	typedRaw  string
 	// typedAmounts are the amounts of this turn's text that a hosted model sees as references.
 	typedAmounts []typedAmount
@@ -383,9 +386,11 @@ func (s *toolScope) catalog(ctx context.Context) (turn.Catalog, error) {
 			if s.api.prompter != nil {
 				tools = append(tools, s.offerExternalPaymentTool())
 			}
-			if s.api.prompter != nil && (mentionsGrants(s.screened) || s.priorGrants) {
-				// Grants are asked for and revoked through a native dialog (IP3).
+			// Grants are asked for and revoked through a native dialog (IP3). They are offered
+			// whenever that dialog can show, never by the words of the message (DA-130 as amended).
+			if s.api.prompter != nil {
 				tools = append(tools, s.grantTools()...)
+				tools = append(tools, s.delegationTool(), s.upgradeTool())
 			}
 			// The call-draft actions that this chain's protocol list supports (Proposal DA-97).
 			if protocols, err := registry.LoadProtocols(profile.ChainID); err == nil {
@@ -397,6 +402,10 @@ func (s *toolScope) catalog(ctx context.Context) (turn.Catalog, error) {
 		// Lighter's testnet settles on Sepolia only (DA-96).
 		if profile.ChainID == core.Sepolia {
 			tools = append(tools, s.lighterTools(wallet != nil)...)
+		}
+		// Railgun runs on Sepolia only (DA-52); its shield and transfer review in a native dialog.
+		if profile.ChainID == core.Sepolia && wallet != nil && s.api.prompter != nil {
+			tools = append(tools, s.railgunTools()...)
 		}
 	}
 	// DeFi tools (DA-84 to DA-95): reads and the local card tools, which work without a
@@ -584,3 +593,7 @@ func (s *toolScope) setProtectedSpans(raw string) {
 		}
 	}
 }
+
+// noFields is the field extractor of a tool that takes no arguments: it gives the policy no
+// field to check, which the policy needs to know of every tool that changes something.
+func noFields(context.Context, json.RawMessage) ([]turn.Field, error) { return nil, nil }

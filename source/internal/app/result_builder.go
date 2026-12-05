@@ -136,6 +136,8 @@ var (
 		message: "This conversation reached its limit of calls with an amount that the user did not type as used, or with several transfers in one call. One transfer of an amount and asset that the user typed still works."}
 	failContactsUnavailable = toolFailure{code: "contacts_unavailable", retry: turn.RetryLater,
 		message: "The saved contacts could not be read to check the recipient for look-alike addresses, so nothing was saved. Try again later."}
+	failProviderRefused = toolFailure{code: "provider_refused", retry: turn.RetryNever,
+		message: "The user's network provider refused this request, so nothing was read. Tell the user that their provider does not allow this read and that another provider in Settings may; do not retry."}
 )
 
 // networkBusy is the failure of a chain request that the user can wait out, with the fixed
@@ -1693,7 +1695,7 @@ var (
 	failAddressUntrusted = toolFailure{code: "address_untrusted", retry: turn.RetryNever,
 		message: "Only an address the user typed can be saved as a contact. An address from a web page, a search or a chain read cannot. The user can add it in Settings."}
 	failContactLabel = toolFailure{code: "invalid_label", retry: turn.RetryFixArguments,
-		message: "A contact label is 1 to 128 characters with no control or format characters, or a [PERSON_N] reference to a name the user typed."}
+		message: "A contact label is 1 to 128 characters with no control or format characters, or the [PERSON_N] or [CONTACT_N] reference that stands for a name in the user's message. Never invent a label: ask the user for the name."}
 	failContactExists = toolFailure{code: "contact_exists", retry: turn.RetryNever,
 		message: "This address is already a saved contact."}
 	failContactLabelTaken = toolFailure{code: "contact_label_exists", retry: turn.RetryNever,
@@ -1959,6 +1961,8 @@ func (b *resultBuilder) event(ctx context.Context, f eventFacts) (string, error)
 		body = "Saved order " + f.ref + " (" + f.detail + ") expired before it triggered."
 	case store.EventOrderFilled, store.EventBridgeArrived, store.EventAttestationReady, store.EventGMXExecuted, store.EventGMXCancelled:
 		body = backgroundEventText(f, tx)
+	case store.EventPrivateDone, store.EventPrivateFailed:
+		body = privateEventText(f)
 	default:
 		return "", fmt.Errorf("app: no text for event %q", f.kind)
 	}
@@ -2021,6 +2025,16 @@ func draftNames(drafts []eventDraft) string {
 		return "draft " + refs[0]
 	}
 	return "drafts " + strings.Join(refs[:len(refs)-1], ", ") + " and " + refs[len(refs)-1]
+}
+
+// privateEventText is the outcome of a shield or private transfer that was sent: detail
+// names which, outcome is the operation's message. It holds no amount or address.
+func privateEventText(f eventFacts) string {
+	what := strings.ToLower(f.detail)
+	if f.kind == store.EventPrivateDone {
+		return "The " + what + " passed Railgun's Proof of Innocence check. " + f.outcome
+	}
+	return "The " + what + " did not complete. " + f.outcome
 }
 
 // backgroundEventText is the fact of a worker's lifecycle event about an approved record

@@ -22,6 +22,8 @@ test("many sessions scroll the sidebar without compressing navigation or moving 
     const last = page.locator('[data-chat="scroll-session-39"]');
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
+    // The sections stay at the top while the chats scroll.
+    await expect(overview).toBeInViewport();
     expect(await nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
     expect(await last.evaluate((el) => el.getBoundingClientRect().height)).toBe(originalRowHeight);
     await expect(page.locator('.sfoot .sacct-gear')).toBeInViewport();

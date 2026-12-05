@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -433,6 +434,34 @@ func (s *Store) ListTurnSteps(ctx context.Context, turnID string) ([]TurnStep, e
 			st.Calls = []StepCall{{ID: st.CallID, Name: st.Tool, Args: json.RawMessage(st.ArgsJSON)}}
 		}
 		out = append(out, st)
+	}
+	return out, rows.Err()
+}
+
+// TurnsWithTools returns the turns of a conversation that called any of tools.
+func (s *Store) TurnsWithTools(ctx context.Context, convID string, tools ...string) (map[string]bool, error) {
+	if len(tools) == 0 {
+		return map[string]bool{}, nil
+	}
+	args := []any{convID}
+	for _, tool := range tools {
+		args = append(args, tool)
+	}
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT DISTINCT st.turn_id FROM turn_steps st JOIN turns t ON t.id = st.turn_id
+		WHERE t.conversation_id = ? AND st.kind = 'tool' AND st.tool IN (?`+strings.Repeat(", ?", len(tools)-1)+`)
+	`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]bool{}
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out[id] = true
 	}
 	return out, rows.Err()
 }

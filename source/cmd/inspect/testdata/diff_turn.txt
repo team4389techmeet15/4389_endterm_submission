@@ -17,9 +17,9 @@ totals that differ (A -> B)
   tool_calls  1 -> 3
   prompt_tokens  200 -> 600
   output_tokens  16 -> 25
-  prefix_reused_bytes  5661 -> 29400
-  request_bytes  11499 -> 30198
-  prefix_reuse_ratio  0.9697 -> 0.9736
+  prefix_reused_bytes  5887 -> 30304
+  request_bytes  11951 -> 31102
+  prefix_reuse_ratio  0.9708 -> 0.9743
   rpc_ms  5 -> 10
   model_ms  10 -> 20
 

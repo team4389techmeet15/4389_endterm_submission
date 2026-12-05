@@ -122,6 +122,12 @@ func (s *Store) SetRailgunEnabled(ctx context.Context, on bool) error {
 }
 
 // MarkRailgunBackedUp records when the user saw the mnemonic backup.
+// SetRailgunSecretRef points a wallet at another Keychain item holding the same phrase.
+// Callers hold the data-directory lock (DA-08).
+func (s *Store) SetRailgunSecretRef(ctx context.Context, chainID uint64, owner, ref string) error {
+	return s.updateRailgun(ctx, `UPDATE railgun_wallets SET secret_ref = ? WHERE chain_id = ? AND owner = ?`, ref, chainID, owner)
+}
+
 func (s *Store) MarkRailgunBackedUp(ctx context.Context, chainID uint64, owner string, atMs int64) error {
 	return s.updateRailgun(ctx, `UPDATE railgun_wallets SET backed_up_at_ms = ? WHERE chain_id = ? AND owner = ?`, atMs, chainID, owner)
 }

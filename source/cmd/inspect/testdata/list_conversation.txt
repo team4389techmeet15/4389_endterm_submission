@@ -1,4 +1,4 @@
-database migration 72, diagnostics yes; 2 turns, newest first
+database migration 75, diagnostics yes; 2 turns, newest first
 turn                                   conversation                           #  state     class  first signal                 model        profile     mode
 turn_c071cf5f5ed6f884cc70155b6f05f755  conv_3e23e8160039594a33894f6564e1b134  5  running   none   -                            local-model  local_json  local_standard
 turn_25bf8e1a2393f1108d37029b3df55932  conv_3e23e8160039594a33894f6564e1b134  3  answered  model  lookup_unavailable@2:lookup  local-model  local_json  local_standard
