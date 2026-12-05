@@ -7,7 +7,7 @@ It sits between a user-chosen AI model and the user's own Ethereum wallet so nat
 
 | Artifact | Path | Purpose |
 | --- | --- | --- |
-| Architecture diagram | [../diagram/4389_architecture.svg](../diagram/4389_architecture.svg) | Components, signing control wall, and information flows (editable source in `../diagram/source/`) |
+| Architecture diagram | [../diagram/4389_architecture.svg](../diagram/4389_architecture.svg), [../diagram/4389_architecture.pdf](../diagram/4389_architecture.pdf) | Components, signing control wall, and information flows (editable source in `../diagram/source/`) |
 | Components and trust boundaries | [components.md](components.md) | Every component, its information access, signing authority, core workflow, policy rules, and credits |
 | Failure analysis | [failure_analysis.md](failure_analysis.md) | Controlled baseline comparisons (C0, C1, C2), guard ablations, reproduced failures, root causes, and remaining limits |
 | Runnable tests and results | [../tests/README.md](../tests/README.md), [../tests/results.json](../tests/results.json) | Frozen 332-case corpus (`../tests/cases.jsonl`), deterministic fixtures, one-command runner (`../tests/run.sh`), and JSON results |
@@ -142,7 +142,7 @@ npm --prefix frontend test
 npm --prefix internal/walletbridge run test:unit
 ./scripts/verify-seatbelt-egress.sh
 ./scripts/verify-packaged-signatures.sh build/AccessLayer.app
-./scripts/verify-bundle-anonymity.sh build/AccessLayer.app
+go run ./cmd/scan-bundle -target build/AccessLayer.app -check-home-paths -require-trimpath -model-manifest scripts/detector/model-manifest.json -exemptions scripts/detector/scan-exemptions.tsv
 ```
 
 Live model evaluation (`C0`, `C1`, `C2` over the 332-case corpus) runs from the repository root:
@@ -174,7 +174,7 @@ GMX V2 (BUSL-1.1) is called strictly through its deployed Arbitrum Sepolia ABI; 
 
 ## Resource Usage
 
-Measured on commit `85af70c4` (2026-12-05) on a standard laptop with no dedicated GPU: **Apple M2 (`arm64`), 16 GiB RAM, macOS 27.2.1, Go 1.26.5, Node.js 24.4.1**.
+Measured on commit `85af70c4` (2026-12-05) on a standard laptop with no dedicated GPU: **Apple M2 (`arm64`), 16 GiB RAM, macOS 27.2.1, Go 1.26.11, Node.js 24.4.1**.
 
 ### Packaged macOS Application Bundle (`scripts/measure-bundle.sh`)
 

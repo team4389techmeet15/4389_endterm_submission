@@ -53,7 +53,9 @@ if [ "${1:-}" = --check ]; then
   exit 0
 fi
 
-bash scripts/install-hooks.sh
+if [ -f scripts/install-hooks.sh ]; then
+  bash scripts/install-hooks.sh
+fi
 echo 'mac-setup: installing frontend dependencies...'
 npm --prefix frontend ci
 echo 'mac-setup: installing wallet bridge dependencies...'
