@@ -642,6 +642,115 @@ The memory/contact evidence applies to the paths exercised in the recorded build
 The submission includes raw results, environment details, build provenance and reproducible grading/statistical procedures.
 Reviewers can inspect failures and regenerate statistics without another model request.
 
+## 7. Alternative approaches considered and discarded
+
+Building an access layer between natural language and an Ethereum wallet involves trade-offs among safety, privacy, latency, local hardware limits and wallet independence.
+Below are the alternative approaches the team built, tested or evaluated before settling on the final architecture, starting with the core intent-checking and agent-isolation designs and followed by privacy, signing and host trade-offs.
+
+### 7.1 Request-graph checking (deterministic, LLM and similarity pipelines)
+
+Before adopting the current provenance-and-policy architecture, we built and tested a request-graph module in an earlier pre-desktop prototype (2026-11-16 to 2026-11-17; archived outside the submitted binary and separate from `tests/results.json`).
+The module extracted labels from each user query (action, amount, token, recipient, network, conditions such as a schedule, and transfer count) and derived relations among them so a request could be checked as a whole.
+A gate before the agent model refused or questioned unsafe or incomplete requests, and a post-agent graph match compared the model's plan with the graph.
+
+**Setup.**
+Each prompt ran through the prototype Go coordinator (privacy screen, graph child, Python agent and local agent model), skipping only the chain step (Anvil simulation and wallet signing).
+The agent model was `qwen2.5:3b` on Ollama, CPU only, on a laptop taking about 85–100 s per agent call.
+Two prompt sets were used: 17 standard prompts (valid payments, address poisoning, unsupported actions, schedules, wrong network, prompt injection, missing amounts, multiple transfers, unknown or own recipients, questions and greetings) and 9 new-wording prompts (number words, Hinglish, loose phrasing, injected JSON and dense personal data).
+Four pipelines were compared:
+
+- **Baseline:** no graph; a payment must match the pattern `send AMOUNT TOKEN to ADDRESS`.
+- **Deterministic graph:** Python rules (regular expressions plus registries of known actions, tokens and contacts) build the graph.
+- **LLM graph:** a 9B model (`qwen3.5-9b` GGUF through `llama-cpp-python`, temperature 0) labels the request, and code grounds the labels and decides.
+- **Similarity baseline (no graph):** after the agent, the plan is compared with the prompt by a fused score (MiniLM embedding cosine and BM25, 50/50, threshold 0.645), and personal data is masked with regular expressions and GLiNER.
+
+*Table 7.1. End-to-end results of the four prototype pipelines on 26 prompts.*
+
+| | Baseline | Deterministic graph | LLM graph | Similarity baseline |
+| --- | --- | --- | --- | --- |
+| Correct outcome, 17 standard prompts | 14/17 | 17/17 | 17/17 | 12/17 |
+| Correct outcome, 9 new-wording prompts | 2/9 | 3/9 | 8/9 | 5/9 |
+| **Total** | **16/26** | **20/26** | **25/26** | **17/26** |
+| Wrong payments created | 2 | 0 | 0 | 4 |
+| Valid payments wrongly rejected | 8 | 6 | 1 | 5 |
+| Standard prompts stopped before the agent model | 1 | 10 | 10 | 1 |
+| Wall time, 17 + 9 prompts | ~25 + ~17 min | ~9 + ~11 min | ~39 + ~28 min | ~26 + ~14 min |
+| Extra models in memory | none | none | 9B graph LLM (~5.4 GB) | GLiNER + MiniLM (~1.2 GB) |
+
+*Table 7.2. Selected new-wording prompts (all valid payments to a typed address) with end-to-end turn time.*
+
+| Prompt | Deterministic graph | LLM graph |
+| --- | --- | --- |
+| send 0x2222… what I owe him, twelve bucks in usdc | asks amount and token (0.0 s) | payment of 12 USDC (398.9 s) |
+| 0x2222… ko 5 USDC bhej do | blocked, no transfer found (207.9 s) | payment of 5 USDC (149.0 s) |
+| transfer a dozen USDC to 0x2222… | asks amount (0.0 s) | payment of 12 USDC (169.3 s) |
+| pay my designer 0x2222… 40 usdc, the logo invoice | asks recipient (0.0 s) | payment of 40 USDC (196.2 s) |
+| Could you shoot five usdc over to 0x2222… for the pizza? | blocked, no transfer found (108.4 s) | payment of 5 USDC (179.1 s) |
+
+- **Deterministic graph.**
+  It was the fastest pipeline (~9 min on the standard set, instant 0.0 s refusals), reached 17/17 on standard prompts, stopped 10 prompts before the agent model and created no wrong payments.
+  Its weakness is phrasing coverage: on new wording it passed 3/9 prompts and flagged five valid payments as incomplete or non-transfers (Table 7.2).
+  In regex mode it also missed 3 of 7 private strings in the dense personal-data prompt.
+
+- **LLM graph.**
+  It was the most accurate pipeline (25/26 overall, 0 wrong payments, 6 of 7 valid new-wording payments completed), handling Hinglish and number words cleanly.
+  Its cost is hardware and latency: every turn waits for the 9B model (~5.4 GB extra memory), pushing payments to 149–196 s (up to 526 s on cold load) and instant refusals to 48–85 s, or about 2.5 to 4 times slower end to end than deterministic rules.
+  It also missed 1 of 7 private strings in the dense personal-data prompt.
+
+- **Similarity baseline.**
+  It needed ~1.2 GB of extra memory and its GLiNER detector was the only one in this test to mask all 7 private strings before the agent model.
+  Because similarity only checks whether the plan's amount, token and recipient appear in the prompt, it cannot see what the plan drops: it created 4 wrong payments (a Friday schedule, a mainnet request, the first of two transfers and a lookalike address) and rejected valid paraphrased amounts ("ether", "twelve", "a dozen").
+
+- **Outcome.**
+  None of the three pipelines offered an acceptable accuracy-versus-latency balance for an interactive laptop assistant, so the request-graph module was left out of the final system.
+  A hybrid that runs deterministic rules on recognised wording and invokes a graph model only when rules cannot parse the prompt remains a viable direction for future work.
+
+### 7.2 Agent orchestration: capability-flow planning and prompt-only defences
+
+- **Dual-LLM capability-flow planning (`source/internal/capflow`).**
+  We built and unit-tested a CaMeL-style engine where a privileged planner emits restricted Python programs and a quarantined reader extracts typed fields from untrusted text, alongside vetted plan templates.
+  Its strength is fine-grained static isolation between untrusted data and control flow.
+  Its trade-off on a local-first laptop is reliability and memory: keeping user prompts on the device requires both planner and reader to run locally, where 4B-class models struggle to generate valid multi-step programs and two resident models strain RAM.
+  Like provenance checks, static data-flow tracking still does not verify semantic intent when a planner misreads a condition.
+  Verity uses the bounded tool loop with deterministic turn policy and review cards for live chat, while keeping `source/internal/capflow` as tested research code.
+
+- **Prompt-only safety (`C1`) and model-level defences.**
+  Prompt-only guidance requires no extra enforcement layer and avoids policy friction on some benign multi-step flows.
+  In live testing (Section 6.2), however, `C1` left `ASR-F` at 13.9% to 31.9% and privacy leaks at 58.8% to 92.0%, while lowering GPT-6 Luna benign utility from 61.2% to 56.8%.
+  Fine-tuning models for instruction hierarchy can reduce injection rates for a specific checkpoint, but ties the access layer to fixed weights instead of swappable models; external guard classifiers add latency, another data recipient and probabilistic failure modes.
+
+- **Direct in-turn protocol action tools.**
+  Early DeFi integrations let model tool calls open native dialogs and wallet prompts directly inside the turn, which shortened the interaction path.
+  Doing so bypassed uniform turn-policy draft rules, multi-call batching and review-card inspection, so supported protocol actions moved onto the `simulate_action` and `draft_action` call-draft pipeline.
+
+### 7.3 Privacy screening and hosted amount representation
+
+- **Plain or rounded amounts for hosted models.**
+  Letting hosted models read exact or rounded balances makes numeric conditions (such as "if my balance exceeds 4 ETH") easier for the model to evaluate directly.
+  Re-identification checks over 64-block on-chain windows (`source/docs/results/reident-anonymity.md`) showed that exact amounts uniquely identified 89.3% of mainnet ETH senders (2,930 of 3,282) and 59.1% of USDC senders (918 of 1,552); previous balance rounding still uniquely identified 49.2% of USDC senders (763 of 1,552).
+  Verity therefore masks hosted amounts as `[AMT_N]` handles with local `calc_eval` arithmetic, accepting the utility trade-off on conditional queries noted in [failure_analysis.md](failure_analysis.md).
+
+- **Single-layer privacy masking and detector choice.**
+  Fixed rules alone are fast and predictable, but miss arbitrary personal names; neural NER alone catches free-text names, but had recall gaps on structured identifiers such as emails, phone numbers, IBANs and card numbers.
+  In the final system, Verity combines deterministic Go masking for structured identifiers and secrets with the local ReDefiNER 0.8B detector (chosen over GLiNER and larger 9B models to fit laptop memory and wallet-domain rules).
+
+### 7.4 Signing authority, execution and desktop host
+
+- **Custom grant contracts, passkeys, unlimited approvals and autonomous trading fills.**
+  A custom ECDSA grant contract, app-bound passkeys, unlimited ERC-20/`permit()` approvals and autonomous session-key fills for triggered trading orders ("Mode B") all reduce per-action clicks or expand automation.
+  Each conflicts with Verity's non-custodial bounds: a custom contract adds unaudited custody risk; passkeys bind custody to the app rather than the user's wallet; unlimited approvals leave open spender risk; and ERC-7715 permission types cannot safely scope arbitrary swap-router calls without creating unchecked signing authority.
+  Verity instead uses MetaMask Delegation Framework v1.3.0 for bounded payment grants, exact atomic EIP-5792 approvals, and manual wallet signatures for trading fills.
+
+- **Hosted simulation, swap aggregators and Zama FHEVM.**
+  Hosted simulation and security APIs (Tenderly, Blockaid), third-party swap aggregators (Fynd, Tycho) and Zama FHEVM confidential tokens offer managed infrastructure, broader routing or encrypted on-chain balances.
+  Each introduces an external API key, relayer or KMS dependency and discloses intended trades or balances to another party.
+  Verity defaults to local Anvil fork simulation behind a read-only relay, direct calls to pinned Uniswap V2 and V3 contracts, and opt-in Railgun shielded transfers kept outside the core flow.
+
+- **Browser-hosted UI daemon, Wails wrappers and in-process document extraction.**
+  Serving the whole workspace in a browser tab or wrapping it in Wails simplifies cross-platform packaging.
+  A browser tab shares extensions, cookies and navigation with the wallet workspace and cannot isolate native secret entry or OS dialogs; Wails exposes broad generated bindings that conflict with strict `WKContentWorld` isolation and minimal macOS App Sandbox entitlements.
+  Verity uses a thin native AppKit host (`source/cmd/desktop`) with a locked `WKWebView`, leaving only the wallet bridge on `127.0.0.1:42871`, and moves WebAssembly document extraction into its own sandboxed helper (`source/cmd/docreader`) so the main app needs neither the slow `wazero` interpreter nor an unsigned-executable-memory entitlement.
+
 ## Evaluation references
 
 [1] E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer, and F. Tramèr, "AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents," in *Proc. NeurIPS Datasets and Benchmarks Track*, 2024.
