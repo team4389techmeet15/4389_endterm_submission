@@ -29,7 +29,6 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);overscroll-behavior:none;
   font-family:"Host Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit}
-a[aria-disabled="true"]{cursor:default}
 html.lock,html.lock body{overflow:hidden;height:100%}
 #s-hero{position:relative;height:100vh;height:100svh;z-index:2}
 /* track section: tall scroll runway, content pinned while the coin rolls */
@@ -213,6 +212,79 @@ html.lock,html.lock body{overflow:hidden;height:100%}
   .vx-btn{width:100%}
   .vx-frame .ln.h{left:-10vw;right:-10vw}
 }
+
+/* ---------- demo video: a steel-framed screen that stands up out of the dark and pins while it plays ---------- */
+#s-demo{position:relative;height:240vh;z-index:3}
+.dm-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(22px,3.8vh,42px);padding:76px 16px 28px;perspective:1600px;perspective-origin:50% 30%}
+.dm-head{text-align:center;will-change:opacity,transform}
+.dm-over{display:inline-flex;align-items:center;gap:14px;font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+.dm-over b{display:block;width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--line-2))}
+.dm-over b:last-child{background:linear-gradient(90deg,var(--line-2),transparent)}
+.dm-head .trk-h{font-size:clamp(24px,2.6vw,38px);line-height:1.15}
+.dm-head .trk-p{margin:14px auto 0;max-width:none;font-size:clamp(14px,1.05vw,16px)}
+
+.dm-frame{position:relative;width:min(1120px,86vw,calc((100svh - 290px) * 16 / 9));aspect-ratio:16/9;border-radius:18px;
+  transform-origin:50% 100%;will-change:transform,opacity;background:#040509;
+  box-shadow:0 70px 120px -50px rgba(0,0,0,.95),0 24px 50px -30px rgba(0,0,0,.85)}
+.dm-glow{position:absolute;inset:-14% -10% -24%;z-index:-1;pointer-events:none;opacity:var(--lvl,0);
+  background:radial-gradient(48% 46% at 50% 46%,rgba(176,192,224,.13),rgba(140,156,196,.04) 55%,transparent 75%);filter:blur(12px)}
+.dm-screen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% -20%,rgba(205,214,232,.07),transparent 60%),linear-gradient(180deg,#0a0b0f,#040509)}
+.dm-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.dm-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(235,240,250,.05),transparent 22%),radial-gradient(100% 60% at 50% 120%,rgba(0,0,0,.35),transparent 70%)}
+.dm-edge{position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(226,232,244,.3),rgba(160,170,192,.1) 40%,rgba(255,255,255,.04));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dm-frame .tk{position:absolute;width:9px;height:9px;pointer-events:none}
+.dm-frame .tk::before,.dm-frame .tk::after{content:"";position:absolute;background:rgba(190,198,255,.7)}
+.dm-frame .tk::before{left:4px;top:0;width:1px;height:9px}
+.dm-frame .tk::after{top:4px;left:0;height:1px;width:9px}
+.dm-frame .tk.tl{left:-14px;top:-14px}.dm-frame .tk.tr{right:-14px;top:-14px}.dm-frame .tk.bl{left:-14px;bottom:-14px}.dm-frame .tk.br{right:-14px;bottom:-14px}
+
+/* big centre play, shown while paused */
+.dm-big{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#e1e6f0;
+  background:rgba(8,9,13,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(198,210,232,.35),0 0 30px rgba(176,192,224,.18);
+  opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .25s}
+.dm-big svg{width:20px;height:20px;margin-left:3px}
+.dm-big:hover{box-shadow:inset 0 0 0 1px rgba(226,232,244,.6),0 0 36px rgba(176,192,224,.3)}
+.dm-frame.paused:not(.empty) .dm-big{opacity:1;transform:none;pointer-events:auto}
+
+/* control bar, styled like the prompt box */
+.dm-bar{position:absolute;left:14px;right:14px;bottom:14px;height:44px;display:flex;align-items:center;gap:12px;padding:0 6px;border-radius:12px;
+  background:rgba(6,7,10,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(198,210,232,.14);
+  opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.dm-frame:hover .dm-bar,.dm-frame.paused .dm-bar,.dm-frame:focus-within .dm-bar{opacity:1;transform:none}
+.dm-frame.empty .dm-bar{display:none}
+.dm-btn{flex:none;width:32px;height:32px;border:0;border-radius:9px;display:grid;place-items:center;cursor:pointer;color:#c9d3e6;background:transparent;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .25s,color .25s}
+.dm-btn:hover{box-shadow:inset 0 0 0 1px rgba(198,210,232,.45),0 0 14px rgba(176,192,224,.18);color:#eef2f8}
+.dm-btn svg{width:14px;height:14px}
+.dm-play .i-play,.dm-frame.paused .dm-play .i-pause{display:none}.dm-frame.paused .dm-play .i-play{display:block}
+.dm-mute .i-off,.dm-frame.muted .dm-mute .i-on{display:none}.dm-frame.muted .dm-mute .i-off{display:block}
+.dm-track{position:relative;flex:1;height:18px;cursor:pointer}
+.dm-track::before,.dm-fill{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px}
+.dm-track::before{background:rgba(160,178,215,.2)}
+.dm-fill{background:linear-gradient(90deg,rgba(176,192,224,.4),#e1e6f0);transform-origin:left;transform:scaleX(0);box-shadow:0 0 8px rgba(176,192,224,.5)}
+.dm-time{font:400 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--ink-2);min-width:76px;text-align:right}
+.dm-btn:focus-visible,.dm-big:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* shown until the video file loads */
+.dm-empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px;
+  font:400 11px/1.6 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  background-image:radial-gradient(circle,rgba(150,178,255,.12) 1px,transparent 1.3px);background-size:18px 18px}
+.dm-empty i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#9aa3b6;box-shadow:inset 0 0 0 1px rgba(198,210,232,.25)}
+.dm-empty i svg{width:18px;height:18px;margin-left:3px}
+.dm-empty code{font:inherit;letter-spacing:.04em;text-transform:none;color:var(--ink-2)}
+.dm-frame.empty .dm-empty{display:flex}
+
+@media (max-width:860px){
+  .dm-frame{width:calc(100vw - 28px);border-radius:12px}
+  .dm-frame .tk{display:none}
+  .dm-bar{left:8px;right:8px;bottom:8px;height:38px}.dm-time{display:none}
+  .dm-big{width:56px;height:56px;margin:-28px 0 0 -28px}
+}
+.vx-static .dm-head,.vx-static .dm-frame{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -248,6 +320,70 @@ html.lock,html.lock body{overflow:hidden;height:100%}
   </div>
 </main>
 </section>
+
+<!-- demo video: served from demo/4389_demo.mp4 (deployed Worker / static asset) or ../../demo/4389_demo.mp4 (local repo checkout) -->
+<section id="s-demo" aria-label="Demo video">
+  <div class="dm-pin">
+    <div class="dm-head" id="dmHead">
+      <div class="dm-over"><b></b>See it in action<b></b></div>
+      <h2 class="trk-h">Watch it work.</h2>
+      <p class="trk-p">From one sentence to a signed transfer.</p>
+    </div>
+    <div class="dm-frame paused muted" id="dmFrame">
+      <div class="dm-glow" aria-hidden="true"></div>
+      <div class="dm-screen">
+        <video id="dmVideo" muted playsinline loop preload="metadata" aria-label="Verity demo video">
+          <source src="demo/4389_demo.mp4" type="video/mp4">
+          <source src="../../demo/4389_demo.mp4" type="video/mp4">
+        </video>
+        <div class="dm-sheen" aria-hidden="true"></div>
+        <div class="dm-empty"><i><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></i>Demo video<br><a href="https://github.com/madscientist-code/4389_endterm_submission/blob/main/demo/4389_demo.mp4" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">Open <code>demo/4389_demo.mp4</code> on GitHub</a></div>
+        <button class="dm-big" type="button" aria-label="Play demo"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+        <div class="dm-bar">
+          <button class="dm-btn dm-play" type="button" aria-label="Play or pause">
+            <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx=".8"/><rect x="9.4" y="3" width="2.6" height="10" rx=".8"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4l8.5-5.2z"/></svg>
+          </button>
+          <div class="dm-track" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i class="dm-fill"></i></div>
+          <span class="dm-time">0:00 / 0:00</span>
+          <button class="dm-btn dm-mute" type="button" aria-label="Sound on or off">
+            <svg class="i-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.8 3.8a6 6 0 0 1 0 8.4"/></svg>
+            <svg class="i-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dm-edge" aria-hidden="true"></div>
+      <span class="tk tl"></span><span class="tk tr"></span><span class="tk bl"></span><span class="tk br"></span>
+    </div>
+  </div>
+</section>
+<script>
+/* demo player: autoplays muted while on screen, pauses when scrolled away; works even if the 3D scene doesn't load */
+(function(){
+  var f=document.getElementById('dmFrame'),v=document.getElementById('dmVideo');if(!f||!v)return;
+  var q=function(s){return f.querySelector(s)},srcs=v.querySelectorAll('source'),lastSrc=srcs.length?srcs[srcs.length-1]:null,userPaused=false;
+  var empty=function(){f.classList.add('empty')};
+  if(lastSrc)lastSrc.addEventListener('error',empty);v.addEventListener('error',empty);
+  v.addEventListener('loadeddata',function(){f.classList.remove('empty')});
+  v.addEventListener('loadedmetadata',function(){f.classList.remove('empty')});
+  setTimeout(function(){if(v.networkState===3)empty()},2500);
+  var fmt=function(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  var sync=function(){f.classList.toggle('paused',v.paused);f.classList.toggle('muted',v.muted)};
+  var toggle=function(){if(f.classList.contains('empty'))return;if(v.paused){userPaused=false;v.play().catch(function(){})}else{userPaused=true;v.pause()}};
+  q('.dm-play').addEventListener('click',toggle);q('.dm-big').addEventListener('click',toggle);v.addEventListener('click',toggle);
+  q('.dm-mute').addEventListener('click',function(){v.muted=!v.muted;sync()});
+  ['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,sync)});
+  var fill=q('.dm-fill'),time=q('.dm-time'),track=q('.dm-track');
+  v.addEventListener('timeupdate',function(){var d=v.duration||0,p=d?v.currentTime/d:0;fill.style.transform='scaleX('+p+')';time.textContent=fmt(v.currentTime)+' / '+fmt(d);track.setAttribute('aria-valuenow',Math.round(p*100))});
+  track.addEventListener('click',function(e){var r=track.getBoundingClientRect();if(v.duration)v.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*v.duration});
+  track.addEventListener('keydown',function(e){if(!v.duration)return;if(e.key==='ArrowRight')v.currentTime=Math.min(v.duration,v.currentTime+5);else if(e.key==='ArrowLeft')v.currentTime=Math.max(0,v.currentTime-5)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting&&en.intersectionRatio>=.5){if(!userPaused&&!f.classList.contains('empty'))v.play().catch(function(){})}
+    else if(!v.paused)v.pause();
+  })},{threshold:[0,.5,1]}).observe(f);
+  sync();
+})();
+</script>
 
 <section id="s-chat" aria-label="Verity agent">
   <div class="ch-pin">
@@ -288,7 +424,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
     <a class="vx-btn primary" href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/verity-0.1.0-linux-x86_64.tar.gz" title="Download Verity for Linux x86_64 (draft build, private release)">Linux x86_64 (.tar.gz)</a></div>
       <p class="trk-p" style="margin-top:14px;font-family:'Geist Mono',monospace;font-size:12px;line-height:1.55;opacity:.82">macOS 14+ Apple Silicon (ad-hoc signed): drag <code>Verity.app</code> to /Applications, then run once:<br><code>xattr -dr com.apple.quarantine /Applications/Verity.app</code><br>macOS SHA-256: <code>fa07acfb34f37ab8391896434e54fe4e910f36c0e49ccdbf8c30c7bb375ce98b</code><br>Linux x86_64 (draft, GTK 3 / WebKitGTK 4.1): <code>tar -xzf verity-0.1.0-linux-x86_64.tar.gz &amp;&amp; ./verity-0.1.0-linux-x86_64/install.sh</code><br>Linux SHA-256: <code>e21651a1d6e8f19d93f4e27c1264d325162993889744b2f77ddedc193c8b2ceb</code></p>
     </div>
-    <footer class="ft"><div class="ft-l"><img class="vx-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzk4IiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iLTQgLTQgMjA3IDE0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDwhLS0gY2hyb21lIGJvZHk6IHN0dWRpbyByZWZsZWN0aW9ucyB3aXRoIGEgc2hhcnAgaG9yaXpvbiBsaW5lIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjaHJvbWUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y3ZjlmYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0b3AtY29sb3I9IiNkOWRlZTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM4IiBzdG9wLWNvbG9yPSIjOWFhMmFlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NyIgc3RvcC1jb2xvcj0iI2VlZjFmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVkNjQ3MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNjIiIHN0b3AtY29sb3I9IiM3ZTg2OTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjgiIHN0b3AtY29sb3I9IiNjOWNlZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJmNGY4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBhIHNvZnQgZGlhZ29uYWwgc3dlZXAgbGF5ZXJlZCBvbiB0b3Agc28gdGhlIHR3byBzd29vc2hlcyBkb24ndCByZWFkIGFzIGZsYXQgYmFuZHMgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN3ZWVwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMC4zNSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIHJvdW5kZWQgYmV2ZWw6IGJsdXJyZWQgYWxwaGEgYXMgYSBoZWlnaHQgbWFwLCBsaXQgZnJvbSB0aGUgdG9wIGxlZnQgLS0+CiAgICA8ZmlsdGVyIGlkPSJiZXZlbCIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iaGVpZ2h0Ii8+CiAgICAgIDxmZVNwZWN1bGFyTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIHNwZWN1bGFyQ29uc3RhbnQ9IjEuMSIgc3BlY3VsYXJFeHBvbmVudD0iMjgiIGxpZ2h0aW5nLWNvbG9yPSIjZmZmZmZmIiByZXN1bHQ9InNwZWMiPgogICAgICAgIDxmZURpc3RhbnRMaWdodCBhemltdXRoPSIyMzUiIGVsZXZhdGlvbj0iMzgiLz4KICAgICAgPC9mZVNwZWN1bGFyTGlnaHRpbmc+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0ic3BlYyIgaW4yPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InNwZWNJbiIvPgogICAgICA8ZmVEaWZmdXNlTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIGRpZmZ1c2VDb25zdGFudD0iMSIgbGlnaHRpbmctY29sb3I9IiNmZmZmZmYiIHJlc3VsdD0iZGlmZiI+CiAgICAgICAgPGZlRGlzdGFudExpZ2h0IGF6aW11dGg9IjIzNSIgZWxldmF0aW9uPSI1MCIvPgogICAgICA8L2ZlRGlmZnVzZUxpZ2h0aW5nPgogICAgICA8ZmVDb21wb3NpdGUgaW49ImRpZmYiIGluMj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJkaWZmSW4iLz4KICAgICAgPGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iZGlmZkluIiBtb2RlPSJtdWx0aXBseSIgcmVzdWx0PSJzaGFkZWQiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJzcGVjSW4iIGluMj0ic2hhZGVkIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazE9IjAiIGsyPSIwLjc1IiBrMz0iMSIgazQ9IjAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSB0aGluIGRhcmsgcmltIHNvIHRoZSBlZGdlcyBzdGF5IGNyaXNwIG9uIGxpZ2h0IGJhY2tncm91bmRzIHRvbyAtLT4KICAgIDxmaWx0ZXIgaWQ9InJpbSIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZXJvZGUiIHJhZGl1cz0iMC42IiByZXN1bHQ9ImluIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlQWxwaGEiIGluMj0iaW4iIG9wZXJhdG9yPSJvdXQiLz4KICAgIDwvZmlsdGVyPgogICAgPGcgaWQ9Im1hcmsiPgogICAgICA8cGF0aCBkPSJNMTI2LjA2OCAxMy41NTcyTDE5OSA1M1Y2NS41TDEyNS44NTUgMjcuMDYxN0MxMTAuMjc1IDE4Ljg3NDIgOTEuNjgyNyAxOC43OTMzIDc2LjAzMiAyNi44NDQ4TDE0LjUgNTguNUw3NS42MTcyIDg4Ljg4MkM5MS41MTA3IDk2Ljc4MjggMTEwLjI3MiA5Ni4zNjg5IDEyNS44MDIgODcuNzc0OEwxNTIuNSA3M0wxNTkuNSA2OUwxNzIuNSA3Ny41TDE2NyA4MC41TDEyNS41MzEgMTAzLjExOUMxMTAuMTQ2IDExMS41MTEgOTEuNjQ1MSAxMTEuOTE1IDc1LjkwODQgMTA0LjIwM0wwIDY3VjUyTDc1LjY2MTggMTMuMDQ1NEM5MS41MTc2IDQuODgyMDUgMTEwLjM4MSA1LjA3MzU5IDEyNi4wNjggMTMuNTU3MloiLz4KICAgICAgPHBhdGggZD0iTTE5OSA3Ny41TDEyNS42NTkgMzguNjA3M0MxMDkuNjM4IDMwLjExMTIgOTAuNDIyNCAzMC4yMjQxIDc0LjUwMjMgMzguOTA3OUwyMyA2N0wzNSA3M0w3NC4yODMxIDUyLjE0OThDOTAuMzM1NCA0My42Mjk3IDEwOS41OTcgNDMuNzU1NCAxMjUuNTM3IDUyLjQ4NDNMMTg0IDg0LjVMMTIyLjgxOSAxMTQuNzNDMTA3Ljc5OSAxMjIuMTUyIDkwLjE4NTggMTIyLjE4MiA3NS4xNDA5IDExNC44MTFMMCA3OFY5MC41TDc1LjQ1NzIgMTI4LjIyOUM5MC4zMTY3IDEzNS42NTggMTA3Ljc2OSAxMzUuODM1IDEyMi43NzYgMTI4LjcwN0wxOTkgOTIuNVY3Ny41WiIvPgogICAgPC9nPgogIDwvZGVmcz4KCiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNjaHJvbWUpIiBmaWx0ZXI9InVybCgjYmV2ZWwpIi8+CiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNzd2VlcCkiLz4KICA8dXNlIGhyZWY9IiNtYXJrIiBmaWxsPSIjMmEyZjM4IiBmaWx0ZXI9InVybCgjcmltKSIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=" alt="" width="22" height="16">Verity <span>© 2026</span></div><nav class="ft-n" aria-label="Footer"><a href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/Verity-4389-macos-arm64.dmg">macOS (.dmg)</a><a href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/verity-0.1.0-linux-x86_64.tar.gz">Linux (.tar.gz)</a><a href="https://github.com/madscientist-code/4389_endterm_submission/blob/main/docs/README.md">Docs</a><span style="opacity:.65">100% Local · Zero Telemetry</span></nav></footer>
+    <footer class="ft"><div class="ft-l"><img class="vx-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzk4IiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iLTQgLTQgMjA3IDE0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDwhLS0gY2hyb21lIGJvZHk6IHN0dWRpbyByZWZsZWN0aW9ucyB3aXRoIGEgc2hhcnAgaG9yaXpvbiBsaW5lIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjaHJvbWUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y3ZjlmYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0b3AtY29sb3I9IiNkOWRlZTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM4IiBzdG9wLWNvbG9yPSIjOWFhMmFlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NyIgc3RvcC1jb2xvcj0iI2VlZjFmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVkNjQ3MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNjIiIHN0b3AtY29sb3I9IiM3ZTg2OTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjgiIHN0b3AtY29sb3I9IiNjOWNlZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJmNGY4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBhIHNvZnQgZGlhZ29uYWwgc3dlZXAgbGF5ZXJlZCBvbiB0b3Agc28gdGhlIHR3byBzd29vc2hlcyBkb24ndCByZWFkIGFzIGZsYXQgYmFuZHMgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN3ZWVwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMC4zNSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIHJvdW5kZWQgYmV2ZWw6IGJsdXJyZWQgYWxwaGEgYXMgYSBoZWlnaHQgbWFwLCBsaXQgZnJvbSB0aGUgdG9wIGxlZnQgLS0+CiAgICA8ZmlsdGVyIGlkPSJiZXZlbCIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iaGVpZ2h0Ii8+CiAgICAgIDxmZVNwZWN1bGFyTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIHNwZWN1bGFyQ29uc3RhbnQ9IjEuMSIgc3BlY3VsYXJFeHBvbmVudD0iMjgiIGxpZ2h0aW5nLWNvbG9yPSIjZmZmZmZmIiByZXN1bHQ9InNwZWMiPgogICAgICAgIDxmZURpc3RhbnRMaWdodCBhemltdXRoPSIyMzUiIGVsZXZhdGlvbj0iMzgiLz4KICAgICAgPC9mZVNwZWN1bGFyTGlnaHRpbmc+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0ic3BlYyIgaW4yPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InNwZWNJbiIvPgogICAgICA8ZmVEaWZmdXNlTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIGRpZmZ1c2VDb25zdGFudD0iMSIgbGlnaHRpbmctY29sb3I9IiNmZmZmZmYiIHJlc3VsdD0iZGlmZiI+CiAgICAgICAgPGZlRGlzdGFudExpZ2h0IGF6aW11dGg9IjIzNSIgZWxldmF0aW9uPSI1MCIvPgogICAgICA8L2ZlRGlmZnVzZUxpZ2h0aW5nPgogICAgICA8ZmVDb21wb3NpdGUgaW49ImRpZmYiIGluMj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJkaWZmSW4iLz4KICAgICAgPGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iZGlmZkluIiBtb2RlPSJtdWx0aXBseSIgcmVzdWx0PSJzaGFkZWQiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJzcGVjSW4iIGluMj0ic2hhZGVkIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazE9IjAiIGsyPSIwLjc1IiBrMz0iMSIgazQ9IjAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSB0aGluIGRhcmsgcmltIHNvIHRoZSBlZGdlcyBzdGF5IGNyaXNwIG9uIGxpZ2h0IGJhY2tncm91bmRzIHRvbyAtLT4KICAgIDxmaWx0ZXIgaWQ9InJpbSIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZXJvZGUiIHJhZGl1cz0iMC42IiByZXN1bHQ9ImluIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlQWxwaGEiIGluMj0iaW4iIG9wZXJhdG9yPSJvdXQiLz4KICAgIDwvZmlsdGVyPgogICAgPGcgaWQ9Im1hcmsiPgogICAgICA8cGF0aCBkPSJNMTI2LjA2OCAxMy41NTcyTDE5OSA1M1Y2NS41TDEyNS44NTUgMjcuMDYxN0MxMTAuMjc1IDE4Ljg3NDIgOTEuNjgyNyAxOC43OTMzIDc2LjAzMiAyNi44NDQ4TDE0LjUgNTguNUw3NS42MTcyIDg4Ljg4MkM5MS41MTA3IDk2Ljc4MjggMTEwLjI3MiA5Ni4zNjg5IDEyNS44MDIgODcuNzc0OEwxNTIuNSA3M0wxNTkuNSA2OUwxNzIuNSA3Ny41TDE2NyA4MC41TDEyNS41MzEgMTAzLjExOUMxMTAuMTQ2IDExMS41MTEgOTEuNjQ1MSAxMTEuOTE1IDc1LjkwODQgMTA0LjIwM0wwIDY3VjUyTDc1LjY2MTggMTMuMDQ1NEM5MS41MTc2IDQuODgyMDUgMTEwLjM4MSA1LjA3MzU5IDEyNi4wNjggMTMuNTU3MloiLz4KICAgICAgPHBhdGggZD0iTTE5OSA3Ny41TDEyNS42NTkgMzguNjA3M0MxMDkuNjM4IDMwLjExMTIgOTAuNDIyNCAzMC4yMjQxIDc0LjUwMjMgMzguOTA3OUwyMyA2N0wzNSA3M0w3NC4yODMxIDUyLjE0OThDOTAuMzM1NCA0My42Mjk3IDEwOS41OTcgNDMuNzU1NCAxMjUuNTM3IDUyLjQ4NDNMMTg0IDg0LjVMMTIyLjgxOSAxMTQuNzNDMTA3Ljc5OSAxMjIuMTUyIDkwLjE4NTggMTIyLjE4MiA3NS4xNDA5IDExNC44MTFMMCA3OFY5MC41TDc1LjQ1NzIgMTI4LjIyOUM5MC4zMTY3IDEzNS42NTggMTA3Ljc2OSAxMzUuODM1IDEyMi43NzYgMTI4LjcwN0wxOTkgOTIuNVY3Ny41WiIvPgogICAgPC9nPgogIDwvZGVmcz4KCiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNjaHJvbWUpIiBmaWx0ZXI9InVybCgjYmV2ZWwpIi8+CiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNzd2VlcCkiLz4KICA8dXNlIGhyZWY9IiNtYXJrIiBmaWxsPSIjMmEyZjM4IiBmaWx0ZXI9InVybCgjcmltKSIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=" alt="" width="22" height="16">Verity <span>© 2026</span></div><nav class="ft-n" aria-label="Footer"><a href="#s-demo">Demo</a><a href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/Verity-4389-macos-arm64.dmg">macOS (.dmg)</a><a href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/verity-0.1.0-linux-x86_64.tar.gz">Linux (.tar.gz)</a><a href="https://github.com/madscientist-code/4389_endterm_submission/blob/main/docs/README.md">Docs</a><span style="opacity:.65">100% Local · Zero Telemetry</span></nav></footer>
   </div>
 </section>
 <canvas id="pfx" aria-hidden="true"></canvas>
@@ -969,7 +1105,7 @@ function render(time){
   tilt.rotation.x=S.rx+(-ptr.y*.32-.1+Math.sin(t*.37)*.06)*S.idle;
   tilt.rotation.y=S.ry+S.flip+S.spin+(ptr.x*.5+Math.sin(t*.29)*.22)*S.idle;
   body.rotation.z=S.rz;
-  const P=pageProg();gridQuad.material.uniforms.uSy.value=P.sy;gridQuad.visible=P.sy<innerHeight*1.05;ambEl.style.opacity=String(sm(cl((P.sy-innerHeight*.25)/(innerHeight*.9))));inertia();chatPose(t,P);privacyPose(t,P);scrollPose(t,P);chatUI(P);updateFrags(P.c,t,P);
+  const P=pageProg();gridQuad.material.uniforms.uSy.value=P.sy;gridQuad.visible=P.sy<innerHeight*1.05;ambEl.style.opacity=String(sm(cl((P.sy-innerHeight*.25)/(innerHeight*.9))));inertia();demoPose(P);chatPose(t,P);privacyPose(t,P);scrollPose(t,P);chatUI(P);updateFrags(P.c,t,P);
 
   coinRoot.updateMatrixWorld(true);
   _v.setFromMatrixPosition(coinRoot.matrixWorld);const depth=CAMZ-_v.z;_v.project(camera);
@@ -985,9 +1121,10 @@ function render(time){
 /* ================================================================
    v4 page map: hero -> chat stage (A1) -> pinned chat story (c) -> footer track (A2, B)
    ================================================================ */
-const chatSec=$('#s-chat'),trackSec=$('#s-track'),privSec=$('#s-priv'),ambEl=$('#amb');
+const chatSec=$('#s-chat'),trackSec=$('#s-track'),privSec=$('#s-priv'),demoSec=$('#s-demo'),ambEl=$('#amb');
 const SEC={};
 function measureSections(){const vh=innerHeight;
+  SEC.dT=demoSec.offsetTop;SEC.dPin=Math.max(1,demoSec.offsetHeight-vh);
   SEC.cT=chatSec.offsetTop;SEC.cPin=Math.max(1,chatSec.offsetHeight-vh);
   SEC.pT=privSec.offsetTop;SEC.pPin=Math.max(1,privSec.offsetHeight-vh);
   SEC.tT=trackSec.offsetTop;SEC.tPin=Math.max(1,trackSec.offsetHeight-vh);SEC.ok=true}
@@ -1000,7 +1137,8 @@ function pageProg(){
   const pT=SEC.pT,pPin=SEC.pPin,pEnd=pT+pPin;
   const tT=SEC.tT,tPin=SEC.tPin;
   const C=x=>Math.min(1,Math.max(0,x));
-  return {sy,vh,A1:C(sy/cT),c:C((sy-cT)/cPin),Ap:C((sy-cEnd)/Math.max(1,pT-cEnd)),p:C((sy-pT)/pPin),A2:C((sy-pEnd)/Math.max(1,tT-pEnd)),B:C((sy-tT)/tPin)};
+  const dT=SEC.dT,dEnd=dT+SEC.dPin;                                   // demo video: the coin waits off-screen until it ends
+  return {sy,vh,dIn:C((sy-(dT-vh))/vh),d:C((sy-dT)/SEC.dPin),A1:C((sy-dEnd)/Math.max(1,cT-dEnd)),c:C((sy-cT)/cPin),Ap:C((sy-cEnd)/Math.max(1,pT-cEnd)),p:C((sy-pT)/pPin),A2:C((sy-pEnd)/Math.max(1,tT-pEnd)),B:C((sy-tT)/tPin)};
 }
 // where the coin waits: left of the prompt before the transfer, right of it after (screen px)
 function stages(){const W=innerWidth,H=innerHeight;
@@ -1014,7 +1152,7 @@ function chatPose(t,P){
   back.position.y=off*kz(-4);beamWide.position.y=beamCore.position.y=BEAM_TOP-BEAM_H/2+off*kz(BEAM_Z);
   source.position.y=BEAM_TOP+.05+off*kz(BEAM_Z);dust.position.y=off*kz(BEAM_Z);
   back.visible=beamWide.visible=beamCore.visible=source.visible=dust.visible=P.sy<H*2.3;
-  if(P.A1<=0){coinRoot.visible=true;return}
+  if(P.A1<=0){coinRoot.position.y+=Math.min(P.sy,H)*kpx;coinRoot.visible=P.sy<H*1.1;return}   // scrolls away with the hero while the demo plays
   const e1=eio(P.A1),ST=stages(),after=P.c>=.5,st=after?ST.R:ST.L,s=st.r*kpx;
   _sp.set((st.x/W*2-1)*hw,-(st.y/H*2-1)*hh,0);
   if(!after){_hp.copy(coinRoot.position);_hp.y+=Math.min(P.sy,H)*kpx;coinRoot.position.lerpVectors(_hp,_sp,e1);coinRoot.position.y+=Math.sin(Math.PI*e1)*.3}
@@ -1028,6 +1166,18 @@ function chatPose(t,P){
   const face=sm(cl((P.c-.0)/.06));                                   // squares up face-on before it breaks
   tilt.rotation.x*=1-e1;
   tilt.rotation.y=tilt.rotation.y*(1-e1)+e1*(Math.PI*2*sm(P.A1)+(after?Math.sin(t*.5)*.3*sm(cl((P.c-.95)/.05)):Math.sin(t*.55)*.3*(1-face)));
+}
+
+/* ---------- demo video: the screen rises and stands up out of the dark, then holds while it plays ---------- */
+const dmHead=$('#dmHead'),dmFrame=$('#dmFrame');let _dmK='';
+function demoPose(P){
+  const i=P.dIn,ei=eOut(i),hi=sm(cl((i-.35)/.5)),fi=sm(cl(i/.6));
+  const lvl=sm(cl((i-.55)/.45))*(1-.35*P.d);
+  const k=i.toFixed(4)+'|'+P.d.toFixed(3);if(k===_dmK)return;_dmK=k;
+  dmHead.style.opacity=hi.toFixed(3);dmHead.style.transform=`translateY(${((1-hi)*18).toFixed(1)}px)`;
+  dmFrame.style.opacity=fi.toFixed(3);
+  dmFrame.style.transform=`translateY(${((1-ei)*80).toFixed(1)}px) rotateX(${((1-ei)*26).toFixed(2)}deg) scale(${(.78+.22*ei).toFixed(4)})`;
+  dmFrame.style.setProperty('--lvl',lvl.toFixed(3));
 }
 
 /* ---------- section 3: the coin turns to its ETH face, a shackle locks it, a ripple, then it flips to Verity ---------- */
@@ -1357,7 +1507,7 @@ function initLenis(){
 // settle points: the calm moments of each section (section starts, the beat before Send, 'Sent', lock closed, coin turned, the end)
 function settlePoints(){
   if(!SEC.ok)measureSections();const S=SEC,end=Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  return [0,S.cT,S.cT+S.cPin*.43,S.cT+S.cPin*.68,S.cT+S.cPin,S.pT,S.pT+S.pPin*.5,S.pT+S.pPin*.88,S.pT+S.pPin,S.tT,end]
+  return [0,S.dT,S.dT+S.dPin,S.cT,S.cT+S.cPin*.43,S.cT+S.cPin*.68,S.cT+S.cPin,S.pT,S.pT+S.pPin*.5,S.pT+S.pPin*.88,S.pT+S.pPin,S.tT,end]
     .map(v=>Math.min(end,Math.max(0,Math.round(v))));
 }
 function initSettle(){
