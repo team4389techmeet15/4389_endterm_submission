@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MODEL="${OLLAMA_MODEL:-qwen3.5:4b}"
-APP="$PWD/build/AccessLayer.app"
+APP="$PWD/build/Verity.app"
 
 case "${1:-}" in
   -h|--help)
@@ -14,7 +14,7 @@ case "${1:-}" in
 Usage: scripts/setup-core.sh
 
 Installs Xcode Command Line Tools, Homebrew, go, node, python, exiftool and ollama,
-prepares the repository (scripts/mac-setup.sh), builds build/AccessLayer.app,
+prepares the repository (scripts/mac-setup.sh), builds build/Verity.app,
 starts Ollama as a login service, pulls the model, and opens the app.
 
   OLLAMA_MODEL  Ollama model to pull (default: qwen3.5:4b)

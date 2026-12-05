@@ -11,14 +11,14 @@ Two earlier turns, then a search, a fetch, four reads of the stored page and a r
 
 | Model step | Calls | Prompt tokens | Cached tokens | Uncached tokens | Cached share |
 |---|---|---|---|---|---|
-| 1 | search | 1400 | 0 | 1400 | 0.0% |
-| 2 | fetch_page | 1444 | 1400 | 44 | 97.0% |
-| 3 | read_page | 1486 | 1444 | 42 | 97.2% |
-| 4 | read_page | 2977 | 1486 | 1491 | 49.9% |
-| 5 | read_page | 4469 | 2977 | 1492 | 66.6% |
-| 6 | read_page | 5960 | 4469 | 1491 | 75.0% |
-| 7 | reply | 7452 | 5960 | 1492 | 80.0% |
-| All | | 25188 | 17736 | 7452 | 70.4% |
+| 1 | search | 1457 | 0 | 1457 | 0.0% |
+| 2 | fetch_page | 1500 | 1457 | 43 | 97.1% |
+| 3 | read_page | 1543 | 1500 | 43 | 97.2% |
+| 4 | read_page | 3034 | 1543 | 1491 | 50.9% |
+| 5 | read_page | 4525 | 3034 | 1491 | 67.0% |
+| 6 | read_page | 6017 | 4525 | 1492 | 75.2% |
+| 7 | reply | 7508 | 6017 | 1491 | 80.1% |
+| All | | 25584 | 18076 | 7508 | 70.7% |
 
 ## Same turn with one compaction
 
@@ -26,12 +26,12 @@ The same turn when the provider's window is 4,400 tokens. Step 5's prompt passes
 
 | Model step | Calls | Prompt tokens | Cached tokens | Uncached tokens | Cached share |
 |---|---|---|---|---|---|
-| 1 | search | 1400 | 0 | 1400 | 0.0% |
-| 2 | fetch_page | 1444 | 1400 | 44 | 97.0% |
-| 3 | read_page | 1486 | 1444 | 42 | 97.2% |
-| 4 | read_page | 2977 | 1486 | 1491 | 49.9% |
-| 5 | read_page | 4469 | 2977 | 1492 | 66.6% |
-| 6 | read_page | 3245 | 1355 | 1890 | 41.8% |
-| 7 | reply | 4737 | 3245 | 1492 | 68.5% |
-| All | | 19758 | 11907 | 7851 | 60.3% |
+| 1 | search | 1457 | 0 | 1457 | 0.0% |
+| 2 | fetch_page | 1500 | 1457 | 43 | 97.1% |
+| 3 | read_page | 1543 | 1500 | 43 | 97.2% |
+| 4 | read_page | 3034 | 1543 | 1491 | 50.9% |
+| 5 | read_page | 4525 | 3034 | 1491 | 67.0% |
+| 6 | read_page | 3302 | 1412 | 1890 | 42.8% |
+| 7 | reply | 4793 | 3302 | 1491 | 68.9% |
+| All | | 20154 | 12248 | 7906 | 60.8% |
 

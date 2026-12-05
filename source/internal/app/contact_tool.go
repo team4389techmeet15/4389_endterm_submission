@@ -23,7 +23,7 @@ var contactSpec = turn.Spec{Effect: turn.EffectLocalWrite, Confirms: true}
 
 // The argument schemas of save_contact. A label is plain text, or the [PERSON_N] or
 // [CONTACT_N] handle that stands for a name the user typed in this message. An address is an
-// address handle; an external one is saved only after a dialog that always shows (DA-149).
+// address handle; the tool refuses an external one.
 const (
 	contactLabelArgument   = `{"type":"string","pattern":"^(?:\\[(?:PERSON|CONTACT)_[1-9][0-9]*\\]|[^\\[\\]]{1,128})$","maxLength":128}`
 	contactAddressArgument = `{"type":"string","pattern":"^\\[(?:(?:EXT_)?ADDR|CONTACT)_[1-9][0-9]*\\]$","maxLength":64}`
@@ -32,18 +32,16 @@ const (
 func (s *toolScope) contactTool() turnTool {
 	return turnTool{
 		name: saveContactTool, spec: contactSpec, api: s.api,
-		description: "Save an address as a contact when the user asks. Pass the label exactly as the user wrote it: text, or the [PERSON_N] or [CONTACT_N] reference in its place. Pass the address handle, [ADDR_N], or [EXT_ADDR_N] for one the user pasted or that came from outside: the app then asks the user in a dialog that warns about it. The result names the new [CONTACT_N].",
+		description: "Save a trusted address the user typed as a contact when the user asks. Pass the label exactly as the user wrote it: text, or the [PERSON_N] or [CONTACT_N] reference in its place, and the [ADDR_N] handle. The result names the new [CONTACT_N].",
 		schema:      schema(`"label":`+contactLabelArgument+`,"address":`+contactAddressArgument, `"label","address"`),
 		extract:     s.extractSaveContactFields,
 		execute:     s.saveContact,
 	}
 }
 
-// saveContact saves a trusted address under a label after the user confirms the exact label,
-// the full checksummed address and where the address came from in a native dialog. It keeps
-// the rules of AddContact: label rules and the look-alike refusal. It also refuses a label
-// that a saved contact already has. An external address, such as one the user pasted, becomes a
-// contact only through a native dialog that always shows (DA-149).
+// saveContact saves a trusted address under a label. It keeps the rules of AddContact: label
+// rules and the look-alike refusal. It also refuses a label that a saved contact already has.
+// An external address never becomes a contact.
 func (s *toolScope) saveContact(ctx context.Context, args json.RawMessage) (json.RawMessage, error) {
 	var req struct {
 		Label   string `json:"label"`
@@ -88,9 +86,17 @@ func (s *toolScope) saveContact(ctx context.Context, args json.RawMessage) (json
 			"message": "This address is already saved as this contact. Tell the user, naming the contact by its reference; they can rename it on the Contacts screen.",
 		}}
 	}
-	addr, outside, err := s.contactAddress(req.Address)
+	ref, ok := s.privacy.LookupTrustedHandle(req.Address)
+	if !ok {
+		return nil, failAddressUntrusted
+	}
+	entry, err := s.privacy.ResolveTrusted(ref)
+	if err != nil || entry.Kind != vault.KindAddress {
+		return nil, failAddressUntrusted
+	}
+	addr, err := entry.Address()
 	if err != nil {
-		return nil, err
+		return nil, failAddressUntrusted
 	}
 	saved, err := s.api.store.ListContacts(ctx)
 	if err != nil {
@@ -106,38 +112,21 @@ func (s *toolScope) saveContact(ctx context.Context, args json.RawMessage) (json
 	} else if lookalike {
 		return nil, failContactLookalike
 	}
+	origin, err := s.addressOrigin(ctx, addr)
+	if err != nil {
+		return nil, err
+	}
 	if s.api == nil || s.api.prompter == nil {
 		return nil, failContactsUnavailable
 	}
-	var approved bool
-	if outside != "" {
-		// DA-135 as amended by DA-149: an address from outside this app, such as one the user
-		// pasted, becomes a contact only through this dialog, which always shows.
-		approved, err = s.api.prompter.Confirm(ctx, ConfirmRequest{
-			Title:   "Save an address from outside this app?",
-			Message: label + " will receive payments at " + addr.Checksum(),
-			Detail: "You did not type this address in this chat: it " + outside + ". Look-alike addresses are planted to trick " +
-				"people into saving them (address poisoning). Check every character against a source you trust before saving.",
-			ConfirmLabel: "Save contact",
-			CancelLabel:  "Cancel",
-		})
-		if err != nil {
-			return nil, NewError("prompt_failed", "native confirmation failed")
-		}
-	} else {
-		origin, oerr := s.addressOrigin(ctx, addr)
-		if oerr != nil {
-			return nil, oerr
-		}
-		approved, err = s.confirmSave(ctx, ConfirmRequest{
-			Title:   "Save contact?",
-			Message: label + " will receive payments at " + addr.Checksum(),
-			Detail: "The assistant asks to save this contact. The address is " + origin + ". " +
-				"Check every character of the address against a source you trust.",
-			ConfirmLabel: "Save contact",
-			CancelLabel:  "Cancel",
-		})
-	}
+	approved, err := s.confirmSave(ctx, ConfirmRequest{
+		Title:   "Save contact?",
+		Message: label + " will receive payments at " + addr.Checksum(),
+		Detail: "The assistant asks to save this contact. The address is " + origin + ". " +
+			"Check every character of the address against a source you trust.",
+		ConfirmLabel: "Save contact",
+		CancelLabel:  "Cancel",
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -196,41 +185,4 @@ func (s *toolScope) addressOrigin(ctx context.Context, addr core.Address) (strin
 		}
 	}
 	return "an address you typed in this chat", nil
-}
-
-// contactAddress resolves the address argument of save_contact: a trusted address handle, or
-// an external one (DA-149), for which outside says in words where it came from. Any other
-// handle is refused.
-func (s *toolScope) contactAddress(handle string) (core.Address, string, error) {
-	if ref, ok := s.privacy.LookupTrustedHandle(handle); ok {
-		entry, err := s.privacy.ResolveTrusted(ref)
-		if err != nil || entry.Kind != vault.KindAddress {
-			return core.Address{}, "", failAddressUntrusted
-		}
-		addr, err := entry.Address()
-		if err != nil {
-			return core.Address{}, "", failAddressUntrusted
-		}
-		return addr, "", nil
-	}
-	ref, ok := s.privacy.LookupExternalHandle(handle)
-	if !ok {
-		return core.Address{}, "", failAddressUntrusted
-	}
-	entry, err := s.privacy.ResolveExternal(ref)
-	if err != nil || entry.Kind != vault.KindAddress {
-		return core.Address{}, "", failAddressUntrusted
-	}
-	addr, err := entry.Address()
-	if err != nil {
-		return core.Address{}, "", failAddressUntrusted
-	}
-	outside := "came from outside this app"
-	switch entry.SourceOrigin {
-	case vault.OriginWeb:
-		outside = "was pasted into this chat, or came from a page or document"
-	case vault.OriginChainRead:
-		outside = "came from a chain read in this chat, such as your activity"
-	}
-	return addr, outside, nil
 }

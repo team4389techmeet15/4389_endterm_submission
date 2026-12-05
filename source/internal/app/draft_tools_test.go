@@ -373,10 +373,9 @@ func TestSaveContactSavesWithoutADialog(t *testing.T) {
 	}
 }
 
-// An address from outside the user's typing, such as one they pasted or one a chain read
-// gave, is saved only through a dialog that always shows and says so (DA-149): Cancel saves
-// nothing, Save stores it.
-func TestSaveContactAsksBeforeSavingAnExternalAddress(t *testing.T) {
+// save_contact refuses an address from outside the user's typing, even the address the
+// user typed when the model passes its external handle, with no dialog and no write.
+func TestSaveContactRefusesAnExternalAddress(t *testing.T) {
 	h, conv := newPaymentHarness(t)
 	ctx := t.Context()
 	coord, _, err := h.api.screenUserTurn(ctx, conv, 1, "Save "+payee(1)+" as Bob", nil, nil, false)
@@ -384,28 +383,18 @@ func TestSaveContactAsksBeforeSavingAnExternalAddress(t *testing.T) {
 		t.Fatal(err)
 	}
 	scope := toolScope{api: h.api, privacy: coord, out: newResultBuilder(thread.ModeLocalStandard, coord, 1), seq: 1}
-	addr := core.Address{0x99, 0x01}
-	handle, err := coord.ScreenChainAddress(ctx, 1, addr)
-	if err != nil || !strings.HasPrefix(handle, "[EXT_ADDR_") {
-		t.Fatalf("external handle %q, %v", handle, err)
+	for _, addr := range []core.Address{{0x99, 0x01}, mustAddress(t, payee(1))} {
+		handle, err := coord.ScreenChainAddress(ctx, 1, addr)
+		if err != nil || !strings.HasPrefix(handle, "[EXT_ADDR_") {
+			t.Fatalf("external handle %q, %v", handle, err)
+		}
+		_, err = scope.saveContact(ctx, json.RawMessage(`{"label":"Bob","address":"`+handle+`"}`))
+		if !errors.Is(err, failAddressUntrusted) {
+			t.Fatalf("save_contact of %s = %v", handle, err)
+		}
 	}
-	h.prompter.confirmAllow = false
-	if _, err := scope.saveContact(ctx, json.RawMessage(`{"label":"Bob","address":"`+handle+`"}`)); err == nil {
-		t.Fatal("a declined dialog saved the contact")
-	}
-	if n := tableRows(t, h.store, "contacts"); n != 0 || len(h.prompter.confirmReqs) != 1 {
-		t.Fatalf("after Cancel: %d contacts, %d dialogs", n, len(h.prompter.confirmReqs))
-	}
-	if c := h.prompter.confirmReqs[0]; c.Title != "Save an address from outside this app?" || !strings.Contains(c.Message, addr.Checksum()) ||
-		!strings.Contains(c.Detail, "came from a chain read") {
-		t.Fatalf("dialog = %+v", c)
-	}
-	h.prompter.confirmAllow = true
-	if _, err := scope.saveContact(ctx, json.RawMessage(`{"label":"Bob","address":"`+handle+`"}`)); err != nil {
-		t.Fatal(err)
-	}
-	if n := tableRows(t, h.store, "contacts"); n != 1 {
-		t.Fatalf("after Save: %d contacts", n)
+	if n := tableRows(t, h.store, "contacts"); n != 0 || len(h.prompter.confirmReqs) != 0 {
+		t.Fatalf("%d contacts, %d dialogs", n, len(h.prompter.confirmReqs))
 	}
 	// A handle that is not an address is still refused.
 	if _, err := scope.saveContact(ctx, json.RawMessage(`{"label":"Carol","address":"[EXT_URL_9]"}`)); !errors.Is(err, failAddressUntrusted) {
