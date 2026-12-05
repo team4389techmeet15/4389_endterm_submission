@@ -2,6 +2,7 @@
 # .github/workflows/mobile-detector.yml rewrites this file after each release it creates: the
 # release tag, and each file's SHA-256 from its SHA256SUMS. Lines starting with # are kept.
 # repo <owner>/<repo>  # set before running scripts/build-ios-detector.sh fetch
+repo team4389techmeet15/4389_endterm_submission
 tag mobile-detector-a30ddfa7a6b8
 407387fd60a78b7fd0de6cb3488109e7228b10de067565a181a1aa6965cd35f3  detector-backbone.gguf
 86d168541f913bb5179be7daae54ceedbf6105c11416c08b16b525d47f3ea528  detector-head.safetensors

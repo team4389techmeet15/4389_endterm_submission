@@ -136,16 +136,20 @@ Run these preparation commands inside `source/`:
 ```bash
 npm ci --prefix frontend
 rustup target add aarch64-apple-ios
+gh auth login
+scripts/build-ios-detector.sh fetch
 open mobile/ios/AccessLayer.xcodeproj
 ```
 
-In Xcode, select the `Verity Shortcuts` scheme, choose your signing team and connected iPhone, then run the app.
-Xcode builds the mobile frontend and native core automatically.
-To connect a wallet, set the target's `WALLETCONNECT_PROJECT_ID` build setting to your WalletConnect project ID; it is empty in this checkout.
+`scripts/build-ios-detector.sh fetch` downloads the privacy detector model (about 350 MB) from the release named in `scripts/detector/mobile-model.lock` and checks each file against its SHA-256.
+It needs a `gh` login with access to this repository.
+Xcode does not download the model.
+Without it, the build prints a warning and the app has no local detector.
 
-The mobile privacy detector also needs the three model files pinned in `scripts/detector/mobile-model.lock`.
-Xcode does not download them, and the fetch script currently needs the model-release repository configured in that lock.
-Without those files, the app builds without the local detector.
+In Xcode, select the `Verity Shortcuts` scheme, choose your signing team and connected iPhone, then run the app.
+Change the target's Bundle Identifier to one of your own: a bundle identifier can belong to only one signing team.
+Xcode builds the mobile frontend, the native core and the detector's Metal shaders automatically.
+To connect a wallet, set the target's `WALLETCONNECT_PROJECT_ID` build setting to your WalletConnect project ID; it is empty in this checkout.
 
 ## Run the Tests
 

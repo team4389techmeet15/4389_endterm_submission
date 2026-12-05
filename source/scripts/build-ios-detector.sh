@@ -44,7 +44,7 @@ case "${1:-}" in
   copy)
     app="${2:?app dir}"
     if ! check "$dir" 2>/dev/null; then
-      echo "note: no checked detector model in $dir; the app is built without the detector"
+      echo "warning: no checked detector model in $dir; the app is built without the detector"
       exit 0
     fi
     mkdir -p "$app/detector"
