@@ -1,0 +1,20 @@
+turn turn_cba06b5736faf67e54b07b561eae9439  conversation conv_3e23e8160039594a33894f6564e1b134  #1  answered
+content structural
+model local-model  profile -  wire json_fallback  mode -  config cd4e51498506 (verified, 4 tools)
+No diagnostics were recorded for this turn.
+wall 63 ms  steps 2 model, 1 tool  tokens 200 in, 14 out  cached -  prefix reuse -  retries -
+time model 10 ms  rpc 0 ms  ens 0 ms  sim 0 ms  web 0 ms  detector 0 ms
+raw values sent to a remote party: 0
+
+steps (bar scale 0 to 63 ms)
+  n  kind   start  wall  |bar                           | outcome / detail
+  1  model     14     7  |      #####                   | call    finish -  ttft -  tokens 100/5  calls lookup{q:string(1)}
+  2  tool      28     7  |             ####             | error   lookup{q:string(1)}  lookup_unavailable (0 bytes)  [tool]
+  3  model     42     7  |                    ####      | reply   finish -  ttft -  tokens 100/9
+
+diagnosis  class tool  first failure step 2  recovery moved_on
+  step 2  lookup  lookup_unavailable  tool
+
+egress
+  model  local  attempts 2  400 bytes  ok 2  raw values 0
+mandates  asked 0  approved 0  signed 0

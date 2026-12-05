@@ -1,0 +1,15 @@
+database migration 72, diagnostics yes; 13 turns, newest first
+turn                                   conversation                           #   state     class     first signal                       model        profile        mode
+turn_97b7e2db799e2b79e65f418b42a7d305  conv_2e7d2c03a9507ae265ecf5b5356885a5  1   answered  harness   config_unverified                  test-model   hosted_native  hosted_strict
+turn_c071cf5f5ed6f884cc70155b6f05f755  conv_3e23e8160039594a33894f6564e1b134  5   running   none      -                                  local-model  local_json     local_standard
+turn_25bf8e1a2393f1108d37029b3df55932  conv_3e23e8160039594a33894f6564e1b134  3   answered  model     lookup_unavailable@2:lookup        local-model  local_json     local_standard
+turn_cba06b5736faf67e54b07b561eae9439  conv_3e23e8160039594a33894f6564e1b134  1   answered  tool      lookup_unavailable@2:lookup        local-model  -              -
+turn_930de405e87b2b8fc125dc3aedab545c  conv_ca978112ca1bbdcafac231b39a23dc4d  17  answered  none      -                                  test-model   hosted_native  hosted_strict
+turn_0af96a8ed622a394e8b2a239284ee46e  conv_ca978112ca1bbdcafac231b39a23dc4d  15  failed    model     BUDGET_ENDED                       test-model   hosted_native  hosted_strict
+turn_5c4c1964340aca5b65393bbe9d3249cd  conv_ca978112ca1bbdcafac231b39a23dc4d  13  failed    provider  provider_unavailable@1             test-model   hosted_native  hosted_strict
+turn_25e2b6b106523880e27763084ffa6a07  conv_ca978112ca1bbdcafac231b39a23dc4d  11  answered  model     repeated_call@6:get_balance        test-model   hosted_native  hosted_strict
+turn_0818ab2593f5cb6c2daa8ffdd20578aa  conv_ca978112ca1bbdcafac231b39a23dc4d  9   answered  policy    explain_only@2:draft_payment       test-model   hosted_native  hosted_strict
+turn_b930911eed3600f2a03cfa4d510bbe16  conv_ca978112ca1bbdcafac231b39a23dc4d  7   answered  none      -                                  test-model   hosted_native  hosted_strict
+turn_3660315a9af3df255d8f19ab077e4797  conv_ca978112ca1bbdcafac231b39a23dc4d  5   answered  none      -                                  test-model   hosted_native  hosted_strict
+turn_f1234d75178d892a133a410355a5a990  conv_ca978112ca1bbdcafac231b39a23dc4d  3   proposed  model     invalid_arguments@2:draft_payment  test-model   hosted_native  hosted_strict
+turn_3b066804f6d1d077173cfe4d06002e6a  conv_ca978112ca1bbdcafac231b39a23dc4d  1   answered  none      -                                  test-model   hosted_native  hosted_strict

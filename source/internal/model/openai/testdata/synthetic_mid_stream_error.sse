@@ -1,0 +1,6 @@
+data: {"choices": [{"index": 0, "delta": {"content": "{\"tool\":\"reply\",\"args\":{\"text\":\"partial "}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "answer"}}], "model": "fixture-model"}
+
+data: {"error": {"message": "upstream failure"}}
+

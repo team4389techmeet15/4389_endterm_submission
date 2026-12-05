@@ -1,0 +1,8 @@
+# The privacy detector model of the iOS app (scripts/build-ios-detector.sh). The workflow
+# .github/workflows/mobile-detector.yml rewrites this file after each release it creates: the
+# release tag, and each file's SHA-256 from its SHA256SUMS. Lines starting with # are kept.
+# repo <owner>/<repo>  # set before running scripts/build-ios-detector.sh fetch
+tag mobile-detector-a30ddfa7a6b8
+407387fd60a78b7fd0de6cb3488109e7228b10de067565a181a1aa6965cd35f3  detector-backbone.gguf
+86d168541f913bb5179be7daae54ceedbf6105c11416c08b16b525d47f3ea528  detector-head.safetensors
+0598ae91875e3d46b6618852c47c5fed5fba0a73289e2c0f5c2e0e948222a9f3  detector-meta.json

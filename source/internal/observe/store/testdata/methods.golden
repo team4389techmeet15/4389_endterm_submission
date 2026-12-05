@@ -1,0 +1,16 @@
+Close func(*store.Reader) error
+Diagnostics func(*store.Reader) bool
+GetConfigSnapshot func(*store.Reader, context.Context, string) (store.ConfigSnapshot, error)
+GetTurnDiagnostics func(*store.Reader, context.Context, string) (store.TurnDiagnostics, error)
+ListEgressByScope func(*store.Reader, context.Context, string) ([]store.EgressAttempt, error)
+ListEvents func(*store.Reader, context.Context, string) ([]store.Event, error)
+ListMandateEntriesForTurn func(*store.Reader, context.Context, string) ([]store.MandateEntry, error)
+ListStepDiagnostics func(*store.Reader, context.Context, string) (map[int]store.StepDiagnostics, error)
+ListTurnRefs func(*store.Reader, context.Context, string) ([]store.TurnRef, error)
+ListTurnSteps func(*store.Reader, context.Context, string) ([]store.TurnStep, error)
+ListTurns func(*store.Reader, context.Context, string) ([]store.TurnRecord, error)
+Migration func(*store.Reader) int
+Newer func(*store.Reader) bool
+TurnCompactionStart func(*store.Reader, context.Context, string) (string, int, error)
+TurnContext func(*store.Reader, context.Context, string, string) (string, int, error)
+TurnRecordByID func(*store.Reader, context.Context, string) (store.TurnRecord, error)

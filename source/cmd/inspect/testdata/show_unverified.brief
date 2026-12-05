@@ -1,0 +1,4 @@
+turn=turn_97b7e2db799e2b79e65f418b42a7d305 seq=1 state=answered mode=hosted_strict model=test-model diagnostics=true
+diag=harness first=- recovery=- signals=1
+totals model_steps=1 tool_calls=0 tokens=100/6 cached=- reuse=- retries=0 wall=35ms raw=0
+sig config_unverified harness

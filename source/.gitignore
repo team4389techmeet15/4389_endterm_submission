@@ -1,0 +1,73 @@
+# Originals of the problem statement and the rulebook, and organizer messages. Never commit them.
+private/
+
+# Personal agent files
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build, packaging, frontend and tool outputs.
+/bin/
+/build/
+/*.app/
+**/*.app/
+/frontend/node_modules/
+/frontend/dist/
+/internal/walletbridge/node_modules/
+/internal/walletbridge/dist/
+/internal/walletbridge/test-results/
+/internal/walletbridge/playwright-report/
+/contracts/out/
+/contracts/cache/
+/contracts/broadcast/
+*.db
+*.db-wal
+*.db-shm
+state.lock
+coverage.out
+*.coverprofile
+
+# Foundry build artifacts
+/cache/
+/out/
+/contracts/cache/
+/contracts/out/
+/contracts/lib/
+
+internal/walletbridge/.unit-out/
+
+# Local handoff, chat commands, and test notes
+/AGENT-HANDOFF-GMX-CHAT-CLOSE.md
+/CHAT-COMMANDS.md
+/docs/reference/CARD-ACCEPTANCE-TESTS.md
+/docs/reference/CONDITIONAL-CHAT-COMMANDS.md
+/docs/reference/GMX-FROZEN-TAKE-PROFIT.md
+/docs/reference/GMX-STRESS-TESTS.md
+/docs/reference/MANUAL-TEST-GUIDE.md
+/docs/reference/STRESS-RESULTS-*.md
+/docs/reference/STRESS-RUN-CHECKLIST.md
+/docs/reference/STRESS-TEST-PLAN-ANVIL.md
+
+# Foundry build artifacts
+/cache/
+/out/
+/contracts/cache/
+/contracts/out/
+/contracts/lib/
+
+# Injection benchmark downloads and local venv/outputs (scripts/injection-bench/fetch-data.sh)
+scripts/injection-bench/data/
+scripts/injection-bench/.venv/
+scripts/injection-bench/out/
+# iOS app build output (mobile/ios)
+/mobile/ios/build/
+/mobile/ios/AccessLayer.xcodeproj/project.xcworkspace/
+/mobile/ios/AccessLayer.xcodeproj/xcuserdata/
+/mobile/native/target/

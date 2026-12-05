@@ -1,0 +1,162 @@
+# Public network, asset, protocol, and EVM/DeFi concept names. A detector span whose
+# whole text equals one of these (ignoring case) stays visible, because it names a public fact.
+Ethereum
+Ethereum mainnet
+mainnet
+Sepolia
+Holesky
+Anvil
+Base
+Base Sepolia
+Optimism
+OP Mainnet
+Arbitrum
+Arbitrum One
+Arbitrum Nova
+Polygon
+zkSync
+Linea
+Scroll
+Gnosis
+Avalanche
+BNB Chain
+Solana
+ETH
+WETH
+USDC
+USDT
+DAI
+WBTC
+BTC
+AAVE
+UNI
+LINK
+LDO
+OP
+ARB
+MATIC
+POL
+stETH
+wstETH
+rETH
+cbETH
+GHO
+FRAX
+LUSD
+crvUSD
+SOL
+BNB
+MKR
+COMP
+CRV
+SNX
+ENS
+Ether
+USD Coin
+Tether
+Tether USD
+Wrapped Ether
+Wrapped Bitcoin
+Bitcoin
+Dai Stablecoin
+Lido Staked Ether
+Uniswap
+Aave
+Curve
+Lido
+Compound
+Maker
+MakerDAO
+1inch
+CoW Swap
+Balancer
+Across
+Stargate
+Chainlink
+Etherscan
+MetaMask
+Coinbase
+Binance
+Kraken
+# EVM & DeFi standards and protocol concepts
+EIP-1559
+EIP-712
+EIP-2612
+EIP-4361
+EIP-4844
+ERC-20
+ERC-721
+ERC-1155
+ERC-4337
+ERC-4626
+ERC-7715
+gwei
+wei
+gas
+gas fee
+gas limit
+gas price
+base fee
+priority fee
+max fee
+nonce
+calldata
+slippage
+faucet
+allowance
+approval
+collateral
+health factor
+liquidation
+liquidity
+staking
+restaking
+bridge
+bridging
+rollup
+L2
+Layer 2
+EVM
+smart contract
+ABI
+RPC
+mempool
+block
+epoch
+validator
+MEV
+flash loan
+yield
+APY
+APR
+TVL
+DEX
+AMM
+LP
+Permit2
+Sepolia ETH
+Anvil ETH
+testnet
+DeFi
+NFT
+DAO
+ENS name
+revocation
+revoke
+borrow
+supply
+repay
+withdraw
+deposit
+swap
+transfer
+transaction
+receipt
+invoice
+invoices
+billing
+statement
+subtotal
+gratuity
+wallet
+address

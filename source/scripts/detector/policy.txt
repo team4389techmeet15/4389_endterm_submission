@@ -1,0 +1,27 @@
+[RULES]
+G1 Label only the private literal text, with exact boundaries.
+G2 Preserve public blockchain and token names, asset ticker and protocol names, public organization and venue names, amounts, conditions, thresholds, percentages, dates for orders, fees, gas, precision and times. Preserve bracketed runtime references. Only mark literal private identifiers according to their role in context.
+
+[TYPE] PERSON
+[DESCRIPTION] private first, last or full name of a person, including initials and Unicode.
+
+[TYPE] EMAIL
+[DESCRIPTION] email address of an individual or private shared mailbox.
+
+[TYPE] PHONE
+[DESCRIPTION] personal or business contact telephone number with separators.
+
+[TYPE] STREET_ADDRESS
+[DESCRIPTION] private physical street or mailing address.
+
+[TYPE] ACCOUNT_ID
+[DESCRIPTION] private account, client, customer, invoice, memo or internal reference identifier.
+
+[TYPE] ORDER_ID
+[DESCRIPTION] private trade, RFQ, quote, ticket or order identifier.
+
+[TYPE] WALLET_ALIAS
+[DESCRIPTION] private nickname, label or name for an account, wallet or portfolio.
+
+[TYPE] CONTACT_ALIAS
+[DESCRIPTION] private handle, nickname or label for a saved recipient or counterparty.

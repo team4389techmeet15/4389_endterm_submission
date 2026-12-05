@@ -1,0 +1,28 @@
+fork of turn turn_3b066804f6d1d077173cfe4d06002e6a from step 1  endpoint loopback  content structural
+overrides --tool-desc
+ended stub_miss at step 2: get_balance{account:handle:MY_WALLET,asset:enum:USDC} (the source turn recorded no result for this call)
+first difference at step 1
+
+A turn turn_3b066804f6d1d077173cfe4d06002e6a  #1  answered  class none
+B turn turn_b24fe3786022b2de047a3efd9eca80b7  #1  stopped  class user
+
+steps by position (* marks a difference)
+     pos  A                      B
+     1    1 model call           1 model call
+  *  2    2 tool get_balance ok  2 tool get_balance stopped [user]
+  *  3    3 model reply          -
+
+totals that differ (A -> B)
+  model_steps  2 -> 1
+  prompt_tokens  200 -> 60
+  output_tokens  16 -> 7
+  prefix_reused_bytes  5661 -> -
+  request_bytes  11499 -> 5660
+  prefix_reuse_ratio  0.9697 -> -
+
+diagnosis (A -> B)
+  class none -> user
+  first failure step - -> 2
+  recovery - -> -
+  only in A: -
+  only in B: stopped@2:get_balance user

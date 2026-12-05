@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access Layer Wallet Bridge</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="wallet-background" aria-hidden="true">
+    <svg id="wallet-background-lines" preserveAspectRatio="xMidYMid slice"></svg>
+    <canvas id="wallet-background-glow"></canvas>
+  </div>
+  <main class="bridge-root">
+    <header class="bridge-header">
+      <h1>Access Layer Wallet Bridge</h1>
+      <p class="origin-tag">Localhost loopback bridge (127.0.0.1:42871) &middot; Typed wallet operations only</p>
+    </header>
+
+    <section class="card" id="code-card" hidden>
+      <div class="code-label">Confirm this code matches the Access Layer desktop window</div>
+      <div class="matching-code" id="matching-code">----</div>
+      <div class="op-meta" id="op-meta"></div>
+    </section>
+
+    <section class="card" id="call-card" hidden>
+      <div class="code-label">What this transaction does, decoded on this page from the bytes your wallet will sign</div>
+      <div class="call-summary" id="call-summary"></div>
+      <div class="call-detail" id="call-detail"></div>
+      <div class="call-target" id="call-tokens" hidden></div>
+      <div class="call-target" id="call-target"></div>
+    </section>
+
+    <section class="card">
+      <div class="status-line" id="status-text">Initializing session...</div>
+      <div class="detail-text" id="detail-text"></div>
+      <div class="picker" id="provider-picker" hidden>
+        <div class="picker-title">Select a browser wallet (self-asserted names, text only)</div>
+        <div class="picker-list" id="provider-list"></div>
+      </div>
+      <div class="guidance" id="guidance-box" hidden></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

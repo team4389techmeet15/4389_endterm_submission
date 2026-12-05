@@ -1,0 +1,5 @@
+turn=turn_25e2b6b106523880e27763084ffa6a07 seq=11 state=answered mode=hosted_strict model=test-model diagnostics=true
+diag=model first=6 recovery=moved_on signals=1
+fail step=6 kind=tool outcome=not_run code=repeated_call tool=get_balance gate=guard rule=repeated_call args={account:handle:MY_WALLET,asset:enum:ETH} result=not_run signal=model
+totals model_steps=4 tool_calls=3 tokens=600/25 cached=- reuse=0.9736 retries=0 wall=119ms raw=0
+sig repeated_call@6:get_balance model

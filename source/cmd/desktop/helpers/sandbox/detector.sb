@@ -1,0 +1,34 @@
+;; Seatbelt profile for the bundled privacy detector (design 8.1 and 8.2).
+;; Deny by default. The detector may run the bundled Python, read the detector
+;; bundle (Python, its packages, server.py, the policy and the model) and the
+;; system libraries, write only its state folder, and listen on its one
+;; port. It connects to nothing and starts no other program. Its key
+;; arrives on an inherited pipe, so no rule names it. The profile has no
+;; Metal rules, so --device auto runs on the CPU unless torch finds an MPS
+;; device here.
+;; Parameters: BUNDLE (the app's Contents/Resources/detector), STATE (its
+;; data folder), PORT (its listening port).
+(version 1)
+(deny default)
+(import "system.sb")
+
+;; Seatbelt checks the real file, and python/bin/python3 links to it. The
+;; runtime is CPython 3.12 (python row of cmd/desktop/helpers/binaries.lock).
+(allow process-exec (literal (string-append (param "BUNDLE") "/python/bin/python3.12")))
+(allow sysctl-read)
+(allow file-read*
+  (subpath (param "BUNDLE"))
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/System")
+  (subpath "/private/var/db/timezone")
+  (literal "/private/etc/localtime"))
+(allow file-read* file-write* (subpath (param "STATE")))
+(allow file-read* file-write-data
+  (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
+
+;; The bind rules name IPv4 TCP on the service's own port. Seatbelt takes only
+;; "*" or "localhost" as a host, and a "localhost" rule also matches 0.0.0.0,
+;; so the helper host stops a service that listens beyond 127.0.0.1
+;; (openListeners in cmd/helperhost/ports_darwin.go).
+(allow network-bind network-inbound (local tcp4 (string-append "localhost:" (param "PORT"))))

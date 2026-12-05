@@ -1,0 +1,27 @@
+# Home folder findings of scripts/verify-bundle-anonymity.sh in the detector's bundled Python that
+# come from upstream text (proposed DA-49 in docs/decisions.md). Each row holds a path in the app
+# bundle, the SHA-256 of that file, and the finding kind that cmd/scan-bundle skips in its content.
+# A changed file, a new file or a new kind still fails the scan, and so does a row that skips nothing.
+# Written by scripts/update-scan-exemptions.sh. Every row is reviewed before it is committed.
+Contents/Resources/detector/python/lib/python3.12/site-packages/huggingface_hub-2.4.0.dist-info/METADATA	b575d5eabe0b381489db2c163bb382f4ef44588ffbf468a4052719bf161b4211	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/huggingface_hub/cli/__pycache__/spaces.cpython-312.pyc	595bead14c3782e97b100106c76c12f4c7be51d0bf248f2722ac627b1d29d7b5	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/huggingface_hub/cli/spaces.py	44ed024512320e10a07e4cb939c7aed02ef8c494a7be125a5113639589307b77	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/huggingface_hub/utils/__pycache__/_cache_assets.cpython-312.pyc	c86d0bb903d46f4e18901307b3cd2fe099d1e2558cb9d518c9485dee92f77b70	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/huggingface_hub/utils/_cache_assets.py	9e7cc746d400479d1d41e20aeaa29d76c9a38d35bdbfd1d9edbf5babb3c9aacb	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/networkx/algorithms/__pycache__/link_prediction.cpython-312.pyc	c1aa22717d51b8b4a596693bf06c7163b7fc16f397c32c2a271a7978fa5ddced	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/networkx/algorithms/link_analysis/__pycache__/hits_alg.cpython-312.pyc	c8729f20aba0eaf86ff8f26b1683998b132efae7e50a6eb94d0cf91b9c232537	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/networkx/algorithms/link_analysis/hits_alg.py	188bcad9dd12652da63759183ff47bbc58edf11be4c6f82cc0fd0299f8f1add3	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/networkx/algorithms/link_prediction.py	518a3f2c982855770cd622cc5ecc0cda0e23bd4266bf1967ddee5b55f5f1435d	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/numpy/lib/__pycache__/_datasource.cpython-312.pyc	582e7bedb84c5a10a32478910c29837762f0d4b83ff26e58bf54816a92b391e9	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/numpy/lib/_datasource.py	9ead7eb599f6ed893aae85ddf9a8316502b4efd0595cea2b9ddf7af1ab097460	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA	bbc5216d5f4c77bfbc57227264d52e66bccde71ccf79e75e1a6046d029d30223	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/METADATA	f5ac0a1f8fba908b4646cd655309e91aad969b6787616ac571ca462a3832ffce	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/sympy/crypto/__pycache__/crypto.cpython-312.pyc	9d0e4e8c2b8a12244a421a870ab5d2323ab85970c546d30fb932eb6a1f6fe90b	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/sympy/crypto/crypto.py	88011153941ff468b3114314cb14e04d4048d14f50a5291b462af69ef2882940	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/torch/fx/passes/graph_drawer.py	fbed76c0474f8607312e4302a41d508c4fd3008938204cff5985faea61e91e1b	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/torch/include/torch/csrc/distributed/c10d/FlightRecorderDetail.hpp	c20193405be404649f16d90047cc80b79a5774074d3189bf9dfd7b983953fc46	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/torch/include/torch/csrc/jit/ir/alias_analysis.h	b54b7946d444bbe20cb06dbbdb73752c1fd5aa3d80e716607fc9618018bf5295	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/torch/utils/benchmark/utils/valgrind_wrapper/timer_interface.py	11a564db18435b50506878e5188842168a9879392c5ef151c9aa941b2fbce027	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/transformers/utils/__pycache__/kernel_config.cpython-312.pyc	e35cf468eefcae2c3775717e0346bf21fd92a3372ce1aee5ee8073626b9d68dd	host_home_path
+Contents/Resources/detector/python/lib/python3.12/site-packages/transformers/utils/kernel_config.py	d8b852dc9939c1708bb3406cbdc783f2b96b5dae53a37377df317154ca85b4a4	host_home_path
+Contents/Resources/detector/python/lib/python3.12/venv/scripts/common/Activate.ps1	3795a060dea7d621320d6d841deb37591fadf7f5592c5cb2286f9867af0e91df	host_home_path

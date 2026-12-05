@@ -1,0 +1,27 @@
+# Third-party files that scripts/setup-linux.sh downloads on Linux (Proposal DA-78).
+# The versions match cmd/desktop/helpers/binaries.lock, the macOS lock.
+#
+# One row per line, five fields, one tab between fields:
+#   name  version  url  sha256  note
+# setup-linux.sh downloads url and refuses it unless its SHA-256 equals sha256.
+#
+# Where each SHA-256 comes from (checked 2026-11-29):
+# - tor: sha256sums-signed-build.txt of Tor 16.0.3. That file has SHA-256
+#   15ff097e89413f5a11f0dcb5ee975d67f46610e8ebd0b3d348da93b8d637a7df, the value that the macOS
+#   lock pins after a reviewer checked its signature with gpgv.
+# - foundry: the foundry_v1.10.0_linux_<arch>.sha256 file of the release.
+# - helios: the asset digest that GitHub publishes for the 0.12.1 release.
+# - python: SHA256SUMS of python-build-standalone 20261124. That file has SHA-256
+#   7e902de89fdcf79ad073be6d44445fd6ec9fa5592f008612852dae85874fee6a, the value that the macOS
+#   lock pins.
+# - searxng: the multi-architecture image digest on Docker Hub for tag 2026.11.14-a7128d5d1.
+#   docker pulls by digest and checks it, so the sha256 field holds that digest.
+foundry-x86_64	v1.10.0	https://github.com/foundry-rs/foundry/releases/download/v1.10.0/foundry_v1.10.0_linux_amd64.tar.gz	90729233bd9a683b872783ae2e3217fb56876fa2a3c37185f13e39dca8525041	MIT or Apache-2.0
+foundry-aarch64	v1.10.0	https://github.com/foundry-rs/foundry/releases/download/v1.10.0/foundry_v1.10.0_linux_arm64.tar.gz	1ab8802cd11919914ee36ac57c6ca19b27a4b9b0a749f6fe2b9771f78fc83ec0	MIT or Apache-2.0
+tor-x86_64	16.0.3	https://dist.torproject.org/torbrowser/16.0.3/tor-expert-bundle-linux-x86_64-16.0.3.tar.gz	a3fae0d3c263b81ba09e3446bd2af92bc9f8f6edf5bd8f16ab666c6140dc29f7	BSD-3-Clause
+tor-aarch64	16.0.3	https://dist.torproject.org/torbrowser/16.0.3/tor-expert-bundle-linux-aarch64-16.0.3.tar.gz	4252a9635fa7c9ab65bb26568364f76adaf0b7f23a1e60448c2d855afdd3f57b	BSD-3-Clause
+helios-x86_64	0.12.1	https://github.com/a16z/helios/releases/download/0.12.1/helios_linux_amd64.tar.gz	9913fd8595d94f7d2a13619e508fe5c30ad99830fceda046b869fdcdcf380cfe	MIT
+helios-aarch64	0.12.1	https://github.com/a16z/helios/releases/download/0.12.1/helios_linux_arm64.tar.gz	b3350756462356d71167b77b7c4c278ee82336125dc9583d606f9de0e45d69a4	MIT
+python-x86_64	3.12.16+20261124	https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz	7e1adaea26c959d13aa1120be1ae62a1ea1bb52adcb382679fffe9217e22adff	PSF-2.0
+python-aarch64	3.12.16+20261124	https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz	518e24b37e356775d82d5609cd9d48e27e211381a39ae416381ba696bf76c25c	PSF-2.0
+searxng	2026.11.14-a7128d5d1	docker.io/searxng/searxng:2026.11.14-a7128d5d1	eb8b09ffa83aebbe8b8d3ded23cfd224b2d3b01db4f3af9eb03876ef6def6dda	AGPL-3.0

@@ -1,0 +1,37 @@
+;; Seatbelt profile for the bundled Helios light client (from refs/pr/10
+;; helios.sb, network rules replaced).
+;; Deny by default. Helios may read its program in the helper host app and the
+;; system libraries, write only its state folder (its home folder with
+;; helios.toml, and its data with the checkpoint cache), listen on its one
+;; port, and connect only to Access Layer's relay on loopback. The
+;; relay forwards its execution and consensus reads through the app's egress.
+;; Helios looks up no host names, sends no UDP and reaches nothing else.
+;; Parameters: HELPERS (the helper host app's Contents folder), STATE (its
+;; data folder), PORT (its RPC port), RELAY_PORT (the relay's loopback port).
+(version 1)
+(deny default)
+(import "system.sb")
+
+(allow process-exec (literal (string-append (param "HELPERS") "/MacOS/helios")))
+(allow sysctl-read)
+(allow file-read*
+  (subpath (string-append (param "HELPERS") "/MacOS"))
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/System")
+  (subpath "/private/var/db/timezone")
+  (literal "/private/etc/localtime"))
+(allow file-read* file-write* (subpath (param "STATE")))
+(allow file-read* file-write-data
+  (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
+;; Its HTTP client reads the system proxy settings at start and panics when
+;; configd cannot be reached (seen with Helios 0.12.1 on 2026-11-27). The
+;; lookup reads settings only. It opens no network path.
+(allow mach-lookup (global-name "com.apple.SystemConfiguration.configd"))
+
+;; The bind rules name IPv4 TCP on the service's own port. Seatbelt takes only
+;; "*" or "localhost" as a host, and a "localhost" rule also matches 0.0.0.0,
+;; so the helper host stops a service that listens beyond 127.0.0.1
+;; (openListeners in cmd/helperhost/ports_darwin.go).
+(allow network-bind network-inbound (local tcp4 (string-append "localhost:" (param "PORT"))))
+(allow network-outbound (remote tcp (string-append "localhost:" (param "RELAY_PORT"))))

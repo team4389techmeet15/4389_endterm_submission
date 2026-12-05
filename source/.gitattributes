@@ -1,0 +1,13 @@
+# Bash fails on CRLF line endings, which Git for Windows creates on checkout by default.
+*.sh text eol=lf
+*.pl text eol=lf
+.githooks/* text eol=lf
+
+# Generated devnet state. TestStateIsReproducible compares it byte for byte, so Git never converts it.
+internal/devnet/devnet-state.json -text
+
+# Vendored wordlists. TestWordlists checks their SHA-256, so Git never converts them.
+internal/screen/wordlists/*.txt -text
+
+# SSE fixtures preserve the blank line that terminates the final event.
+internal/model/openai/testdata/*.sse text eol=lf whitespace=-blank-at-eof

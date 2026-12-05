@@ -1,0 +1,15 @@
+{
+  "model": "jungroo-ai/redefiner-0.8b",
+  "revision": "54c7b831c1020ba1a6712f31dec8ff5ded7ee607",
+  "files": {
+    "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "NOTICE": "4fb885347d56cc648778327137d2952ac7d7022aaa16a0b63eb8b8dce5a219d8",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "config.json": "5794841cb998309b10e827dccb5999f48f8df382fe0eeacc60294bf9f894ab7d",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "model.safetensors": "8650567b860d59f01b1b930097a176cd4c99764e34e9d89446425d08954cf111",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  }
+}

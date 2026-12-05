@@ -1,0 +1,29 @@
+turn turn_3660315a9af3df255d8f19ab077e4797  conversation conv_ca978112ca1bbdcafac231b39a23dc4d  #5  answered
+content model_view
+model test-model  profile hosted_native  wire native  mode hosted_strict  config b4e01d8bb7a9 (verified, 4 tools)
+trigger user  budgets 8 steps, 12 calls, 4 per step  explain only off  stream on  ingress 4 ms  screen 9 ms  probes 0  build fixture
+wall 63 ms  steps 2 model, 1 tool  tokens 240 in, 16 out  cached -  prefix reuse 97.9%  retries 0
+time model 10 ms  rpc 0 ms  ens 0 ms  sim 0 ms  web 5 ms  detector 0 ms
+raw values sent to a remote party: 0
+
+steps (bar scale 0 to 63 ms)
+  n  kind   start  wall  |bar                           | outcome / detail
+  1  model     14     7  |      --###                   | call    finish tool_calls  ttft 3  tokens 120/5  calls fetch_page{url:handle:URL}
+  2  tool      28     7  |             ####             | ok      fetch_page{url:handle:URL}  (21 bytes)  web 5 ms
+  3  model     42     7  |                    -###      | reply   finish stop  ttft 3  tokens 120/11
+
+diagnosis  class none  first failure step -  recovery -
+
+egress
+  model  remote  attempts 2  400 bytes  ok 2  raw values 0
+  fetch  remote  attempts 1  200 bytes  ok 1  raw values -
+mandates  asked 0  approved 0  signed 0
+
+model view (what the model received or wrote)
+  user text: Read [URL_1].
+  environment: [Environment]
+    chain: anvil
+  step 1 call fetch_page {"url":"[URL_1]"}
+  step 2 args {"url":"[URL_1]"}
+  step 2 result withheld: the tool may return web page text
+  assistant text: The page lists [ADDR_1].

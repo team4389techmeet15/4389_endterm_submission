@@ -1,0 +1,139 @@
+{
+  "requests": [
+    {
+      "id": 1,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "lease"
+    },
+    {
+      "id": 2,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "status"
+    },
+    {
+      "id": 3,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "apply",
+      "apply": {
+        "service": "tor",
+        "on": true
+      }
+    },
+    {
+      "id": 4,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "apply",
+      "apply": {
+        "service": "sim",
+        "on": true,
+        "chainId": 11155111
+      }
+    },
+    {
+      "id": 5,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "apply",
+      "apply": {
+        "service": "localnet",
+        "on": true,
+        "port": 49545,
+        "resetState": true,
+        "forkMode": true
+      }
+    },
+    {
+      "id": 6,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "apply",
+      "apply": {
+        "service": "helios",
+        "on": true,
+        "execToken": "0123456789abcdef0123456789abcdef",
+        "beaconToken": "fedcba9876543210fedcba9876543210",
+        "checkpoint": "0x@hex64@"
+      }
+    },
+    {
+      "id": 7,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "apply",
+      "apply": {
+        "service": "detector",
+        "on": true,
+        "detectorKey": "@hex64@"
+      }
+    },
+    {
+      "id": 8,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "restart",
+      "service": "helios"
+    },
+    {
+      "id": 9,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "open_browser",
+      "browser": {
+        "bundleId": "com.brave.Browser",
+        "fragment": "@hex64@",
+        "torPort": 19050
+      }
+    },
+    {
+      "id": 10,
+      "nonce": "00112233445566778899aabbccddeeff",
+      "op": "apply",
+      "apply": {
+        "service": "docreader",
+        "on": true,
+        "docreaderKey": "@hex64@"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "id": 0,
+      "ok": true,
+      "nonce": "00112233445566778899aabbccddeeff"
+    },
+    {
+      "id": 2,
+      "ok": true,
+      "services": [
+        {
+          "service": "tor",
+          "state": "ready",
+          "addr": "127.0.0.1:49201",
+          "progress": 100
+        },
+        {
+          "service": "sim",
+          "state": "starting"
+        },
+        {
+          "service": "localnet",
+          "state": "stopped",
+          "reason": "port_taken",
+          "generation": 2
+        },
+        {
+          "service": "helios",
+          "state": "starting",
+          "reason": "behind",
+          "checkpointCached": true,
+          "restarts": 1
+        },
+        {
+          "service": "detector",
+          "state": "missing",
+          "reason": "not_bundled"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "ok": false,
+      "code": "bad_settings"
+    }
+  ]
+}

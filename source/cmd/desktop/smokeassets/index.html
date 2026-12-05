@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access Layer</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <main class="shell">
+    <h1>Access Layer Desktop Shell</h1>
+    <p class="subtitle">Native macOS AppKit + Locked WKWebView</p>
+    <section class="card">
+      <div class="row">
+        <span class="label">IPC Ping</span>
+        <code id="ping-status">pending</code>
+      </div>
+      <div class="row">
+        <span class="label">Go Notice</span>
+        <code id="notice-status">waiting</code>
+      </div>
+      <div class="row">
+        <label class="label" for="edit-input">Clipboard Test</label>
+        <input id="edit-input" type="text" value="test-edit-shortcuts" autocomplete="off">
+      </div>
+      <button id="ping-btn" type="button">Send Ping</button>
+    </section>
+  </main>
+</body>
+</html>

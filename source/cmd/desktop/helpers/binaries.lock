@@ -1,0 +1,99 @@
+# Third-party files that the helper host app bundles (docs/design/configuration.md, section 11.1).
+# scripts/fetch-helper-binaries.sh downloads each file into the build cache and checks it.
+# cmd/desktop/helpers_lock_test.go checks the format.
+#
+# One row per line, five fields, one tab between fields:
+#   name  version  url  sha256  license
+# license is the path of the license file inside the archive, or "-" for a file with no license inside.
+# The Foundry and Helios archives hold no license file.
+# The foundry-license-mit, foundry-license-apache and helios-license rows pin the license files at the release tags.
+#
+# Tor: tor-sums (sha256sums-signed-build.txt) lists the SHA-256 of the archive, and the fetch script checks that line.
+# A reviewer checked the signature in tor-sums-asc over tor-sums with gpgv on 2026-11-26, with key EF6E286DDA85EA2A4BA7DE684E2C6E8793298290.
+# The tor-sums file that passed that check has SHA-256 15ff097e89413f5a11f0dcb5ee975d67f46610e8ebd0b3d348da93b8d637a7df, the value pinned below.
+# The fetch script does not check the signature, because gpgv is not an approved tool (docs/decisions.md).
+# Foundry: foundry-sha256 lists the SHA-256 of the archive, and the fetch script checks that line.
+# Helios publishes no checksum list or signature, so only the pinned SHA-256 checks it.
+# Python (python-build-standalone): python-sums (the release SHA256SUMS) lists the SHA-256 of the archive, and the fetch script checks that line.
+# The sha256 values of tor-sums-asc, foundry-sha256, python-sums and the three license rows come from the first fetch on 2026-11-27.
+# tor-license-gpl3: the pinned tor says that this build is covered by the GPL-3.0, and the archive holds no GPL-3.0 text.
+# tokenizers-license: the tokenizers 0.23.3 wheel holds no license file, so the build takes the file at the release tag.
+# The sha256 values of these two rows come from their first fetch on 2026-11-27.
+# python-lib-*: python-build-standalone links these libraries into libpython3.12.dylib, and the
+# archive holds none of their license files. Each row pins the license file at the release tag, or
+# the release's source archive, whose license field names the license file inside it. The libuuid
+# 1.0.3 archive holds its license only in the source headers, so its row names uuid.h.
+# The bzip2, expat, mpdecimal and libuuid archives have the SHA-256 that pythonbuild/downloads.json
+# of python-build-standalone 20261124 lists for its build, and all seven rows come from their first
+# fetch on 2026-11-27.
+# cpython-license-rst: CPython's Doc/license.rst at the release tag. It holds the notices of the
+# software that CPython incorporates (Mersenne Twister, SipHash24, strtod and dtoa, kqueue, cfuhash
+# and others), which the bundled LICENSE.txt leaves out.
+# cpython-hacl-license: the MIT license of the HACL* code that CPython vendors in Modules/_hacl, at
+# the hacl-star revision that Modules/_hacl/refresh.sh of v3.12.16 names. Both rows come from their
+# first fetch on 2026-11-27.
+
+# npm-license-*: npm packages that the wallet bridge page bundles and whose npm archives hold no
+# license file (cmd/desktop/helpers/npm-licenses.tsv names the package of each row). Each row pins
+# the license file of the package's repository at the package's release tag. The whatwg-node and
+# extract-files repositories held no license file at those tags, so their rows pin the file at a
+# later commit. All rows come from their first fetch on 2026-11-28.
+
+tor	16.0.3	https://dist.torproject.org/torbrowser/16.0.3/tor-expert-bundle-macos-aarch64-16.0.3.tar.gz	0afc78ae11288edd5e5cbb6f3ca45ede0505f275aabd95ccccd620630ee59e28	docs/tor.txt
+tor-sums	16.0.3	https://dist.torproject.org/torbrowser/16.0.3/sha256sums-signed-build.txt	15ff097e89413f5a11f0dcb5ee975d67f46610e8ebd0b3d348da93b8d637a7df	-
+tor-sums-asc	16.0.3	https://dist.torproject.org/torbrowser/16.0.3/sha256sums-signed-build.txt.asc	bd308c80bdc78335b0361c816e1a0707a1fe809fa982d898c253146797f02026	-
+foundry	v1.10.0	https://github.com/foundry-rs/foundry/releases/download/v1.10.0/foundry_v1.10.0_darwin_arm64.tar.gz	884b2c0c1e5d73f903897a496e7516814fe68b27d2b7df1088e60e4a5ba9ef1a	-
+foundry-sha256	v1.10.0	https://github.com/foundry-rs/foundry/releases/download/v1.10.0/foundry_v1.10.0_darwin_arm64.sha256	e8f5b9f2f05fc74cb5acd5f4ce01f7336ac51b392f5e9bae0cbf7d6eea8b10aa	-
+foundry-license-mit	v1.10.0	https://raw.githubusercontent.com/foundry-rs/foundry/v1.10.0/LICENSE-MIT	a0ccf03ff91b5d7e23800026051ddc61fefdbd6a832b4ad253d2aa9d647c78e3	-
+foundry-license-apache	v1.10.0	https://raw.githubusercontent.com/foundry-rs/foundry/v1.10.0/LICENSE-APACHE	5c7f173199fd7fb3cc83d86d24f3541e8ae0cb8c16e912ca519ed6a1435bd8f3	-
+helios	0.12.1	https://github.com/a16z/helios/releases/download/0.12.1/helios_darwin_arm64.tar.gz	3bd6d44e175eeacf2554909415ebeeaf954d6752c8d2c9954886d0c676038a79	-
+helios-license	0.12.1	https://raw.githubusercontent.com/a16z/helios/0.12.1/LICENSE	a6dcee4c8f9d8c83ddb9226e7ab201e7263404c2870f299db46ed7b8767aafb9	-
+python	3.12.16+20261124	https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-aarch64-apple-darwin-install_only_stripped.tar.gz	9d6d9d0d85feda3f9cb4eb3e048f0fed21ed280feda087927eaa4fbc7124826f	python/lib/python3.12/LICENSE.txt
+python-sums	20261124	https://github.com/astral-sh/python-build-standalone/releases/download/20261124/SHA256SUMS	7e902de89fdcf79ad073be6d44445fd6ec9fa5592f008612852dae85874fee6a	-
+tor-license-gpl3	3.0	https://www.gnu.org/licenses/gpl-3.0.txt	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986	-
+tokenizers-license	0.23.3	https://raw.githubusercontent.com/huggingface/tokenizers/v0.23.3/LICENSE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4	-
+python-lib-openssl	3.5.9	https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.9/LICENSE.txt	7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a	-
+python-lib-bzip2	1.0.8	https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz	ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269	bzip2-1.0.8/LICENSE
+python-lib-expat	2.11.0	https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa	expat-2.11.0/COPYING
+python-lib-mpdecimal	4.0.0	https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.0.tar.gz	942445c3245b22730fd41a67a7c5c231d11cb1b9936b9c0f76334fb7d0b4468c	mpdecimal-4.0.0/COPYRIGHT.txt
+python-lib-liblzma	5.8.4	https://raw.githubusercontent.com/tukaani-project/xz/v5.8.4/COPYING.0BSD	0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1	-
+python-lib-libffi	3.8.1	https://raw.githubusercontent.com/libffi/libffi/v3.8.1/LICENSE	17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c	-
+python-lib-libuuid	1.0.3	https://sourceforge.net/projects/libuuid/files/libuuid-1.0.3.tar.gz/download	46af3275291091009ad7f1b899de3d0cea0252737550e7919d17237997db5644	libuuid-1.0.3/uuid.h
+cpython-license-rst	v3.12.16	https://raw.githubusercontent.com/python/cpython/v3.12.16/Doc/license.rst	341832873fd316a37927e79385093fbbfd40a467428480835fe435a80cadf4e5	-
+cpython-hacl-license	bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0	https://raw.githubusercontent.com/hacl-star/hacl-star/bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0/dist/LICENSE.txt	998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c	-
+npm-license-envelop-core-3-0-6	3.0.6	https://raw.githubusercontent.com/n1ru4l/envelop/%40envelop/core%403.0.6/LICENSE	faabb999ab706abd6a760266b86b420a8ac02b27df822d5f7894d0d147bf89e4	-
+npm-license-envelop-extended-validation-2-0-6	2.0.6	https://raw.githubusercontent.com/n1ru4l/envelop/%40envelop/extended-validation%402.0.6/LICENSE	faabb999ab706abd6a760266b86b420a8ac02b27df822d5f7894d0d147bf89e4	-
+npm-license-graphql-tools-utils-8-13-1	8.13.1	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/utils%408.13.1/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-envelop-types-3-0-2	3.0.2	https://raw.githubusercontent.com/n1ru4l/envelop/%40envelop/types%403.0.2/LICENSE	faabb999ab706abd6a760266b86b420a8ac02b27df822d5f7894d0d147bf89e4	-
+npm-license-envelop-validation-cache-5-1-3	5.1.3	https://raw.githubusercontent.com/n1ru4l/envelop/%40envelop/validation-cache%405.1.3/LICENSE	faabb999ab706abd6a760266b86b420a8ac02b27df822d5f7894d0d147bf89e4	-
+npm-license-graphql-mesh-cache-localforage-0-93-1	0.93.1	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/cache-localforage%400.93.1/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-cross-helpers-0-3-4	0.3.4	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/cross-helpers%400.3.4/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-graphql-0-93-1	0.93.1	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/graphql%400.93.1/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-http-0-93-2	0.93.2	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/http%400.93.2/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-merger-bare-0-93-1	0.93.1	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/merger-bare%400.93.1/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-merger-stitching-0-93-1	0.93.1	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/merger-stitching%400.93.1/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-runtime-0-93-2	0.93.2	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/runtime%400.93.2/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-store-0-93-1	0.93.1	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/store%400.93.1/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-string-interpolation-0-4-4	0.4.4	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/string-interpolation%400.4.4/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-mesh-utils-0-93-2	0.93.2	https://raw.githubusercontent.com/Urigo/graphql-mesh/%40graphql-mesh/utils%400.93.2/LICENSE	c0c5f43383ea01ad807ff036234e940f79d30b2f7e75f6a784925a1a7736207d	-
+npm-license-graphql-tools-batch-delegate-8-4-27	8.4.27	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/batch-delegate%408.4.27/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-batch-execute-8-5-22	8.5.22	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/batch-execute%408.5.22/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-delegate-9-0-35	9.0.35	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/delegate%409.0.35/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-executor-0-0-20	0.0.20	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/executor%400.0.20/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-executor-graphql-ws-0-0-14	0.0.14	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/executor-graphql-ws%400.0.14/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-repeaterjs-repeater-3-0-4	3.0.4	https://raw.githubusercontent.com/repeaterjs/repeater/%40repeaterjs/repeater%403.0.4/LICENSE	123e3ba9ae3aa1e0c2b28eec6b5cfa8941ddf6147a2d6914f906d063e34b5119	-
+npm-license-graphql-tools-executor-http-0-1-10	0.1.10	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/executor-http%400.1.10/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-executor-legacy-ws-0-0-11	0.0.11	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/executor-legacy-ws%400.0.11/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-merge-8-4-2	8.4.2	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/merge%408.4.2/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-schema-9-0-19	9.0.19	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/schema%409.0.19/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-stitch-8-7-50	8.7.50	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/stitch%408.7.50/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-stitching-directives-2-3-34	2.3.34	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/stitching-directives%402.3.34/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-url-loader-7-17-18	7.17.18	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/url-loader%407.17.18/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-utils-9-2-1	9.2.1	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/utils%409.2.1/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-graphql-tools-wrap-9-4-2	9.4.2	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/wrap%409.4.2/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-
+npm-license-whatwg-node-events-0-0-2	4641bc0a13694a8208e85f6219dee88e2a6f457e	https://raw.githubusercontent.com/ardatan/whatwg-node/4641bc0a13694a8208e85f6219dee88e2a6f457e/LICENSE	0647df63578bdb5f7e7694fade053b4f1bd4532776a3a7779ba77bccef84e3d0	-
+npm-license-whatwg-node-fetch-0-8-8	4641bc0a13694a8208e85f6219dee88e2a6f457e	https://raw.githubusercontent.com/ardatan/whatwg-node/4641bc0a13694a8208e85f6219dee88e2a6f457e/LICENSE	0647df63578bdb5f7e7694fade053b4f1bd4532776a3a7779ba77bccef84e3d0	-
+npm-license-whatwg-node-server-0-7-7	4641bc0a13694a8208e85f6219dee88e2a6f457e	https://raw.githubusercontent.com/ardatan/whatwg-node/4641bc0a13694a8208e85f6219dee88e2a6f457e/LICENSE	0647df63578bdb5f7e7694fade053b4f1bd4532776a3a7779ba77bccef84e3d0	-
+npm-license-extract-files-11-0-0	3bacc2d78b7729e7dba40ac026ffcb0a2d33cc1f	https://raw.githubusercontent.com/jaydenseric/extract-files/3bacc2d78b7729e7dba40ac026ffcb0a2d33cc1f/license.md	18094cf923de2e394a780505f5de99371c1f9d68160cac867fe869a315b2913f	-
+npm-license-fets-0-1-5	0.1.5	https://raw.githubusercontent.com/ardatan/fets/fets%400.1.5/LICENSE	756da34baae3e1bc10355a17aab55f8ae0a6f7af94fcd7e256daccc184c173c5	-
+npm-license-graphql-tools-executor-0-0-18	0.0.18	https://raw.githubusercontent.com/ardatan/graphql-tools/%40graphql-tools/executor%400.0.18/LICENSE	1bb892b6b51c3cb3cd8fed2cf896c7f721328f3d4c697360d9e37faf3ebf0d1c	-

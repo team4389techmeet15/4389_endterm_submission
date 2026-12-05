@@ -1,0 +1,39 @@
+A cohort privacy_mode=hosted_strict  10 turns
+B cohort privacy_mode=local_standard  2 turns
+
+counts (A -> B)
+  class:harness  1 -> 0
+  class:model  3 -> 1
+  class:none  4 -> 1
+  class:policy  1 -> 0
+  class:provider  1 -> 0
+  signal_turns  6 -> 1
+  turns  10 -> 2
+
+clusters
+  appeared     invalid_arguments get_balance -  model model  turns 1  calls 1
+  appeared     lookup_unavailable lookup -  tool tool  turns 1  calls 1
+  disappeared  BUDGET_ENDED - -  model model  turns 1  calls 1
+  disappeared  budget_ended get_balance -  model loop  turns 1  calls 1
+  disappeared  config_unverified - -  harness harness  turns 1  calls 1
+  disappeared  explain_only draft_payment -  policy policy  turns 1  calls 1
+  disappeared  invalid_arguments draft_payment amount  model model  turns 1  calls 1
+  disappeared  provider_unavailable - -  provider provider  turns 1  calls 1
+  disappeared  repeated_call get_balance -  model loop  turns 1  calls 1
+  disappeared  retried - -  provider provider  turns 1  calls 1
+
+cache (A -> B)
+  breaks:budget_notice  1 -> 0
+  breaks:tainted_prior  1 -> 0
+  cached_token_requests  0 -> 0
+  measured_requests  20 -> 3
+  reuse_ratio  0.973 -> 0.969
+
+latency p50/p95 (A -> B)
+  ttft_ms  3/3 (n 20) -> -/- (n 0)
+  model_ms  10/20 (n 10) -> 0/15 (n 2)
+  rpc_ms  0/10 (n 10) -> 0/0 (n 2)
+  sim_ms  0/0 (n 10) -> 0/0 (n 2)
+  detector_ms  0/0 (n 10) -> 0/0 (n 2)
+  ingress_ms  4/4 (n 10) -> 4/4 (n 2)
+  tokens  216/625 (n 10) -> 0/348 (n 2)

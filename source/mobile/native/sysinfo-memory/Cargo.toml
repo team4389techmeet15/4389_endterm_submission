@@ -1,0 +1,14 @@
+# Stands in for the sysinfo crate in mobile/native (see src/lib.rs).
+[package]
+name = "sysinfo"
+version = "0.38.4"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[features]
+default = []
+system = []
+
+[dependencies]
+libc = "0.2"

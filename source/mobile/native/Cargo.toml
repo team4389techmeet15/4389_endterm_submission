@@ -1,0 +1,56 @@
+# The Rust services of the mobile app (Proposal, docs/design/mobile.md), in one static
+# library, because two Rust static libraries cannot be linked into one app:
+#   - tor.rs: the included Tor, Arti with a SOCKS5 port on loopback (DA-119);
+#   - helios.rs: the included Helios light client, with its RPC on loopback (DA-122);
+#   - detector.rs: the included privacy detector, the desktop helper's model and protocol (DA-123).
+# The Go core (cmd/mobile) starts them as the desktop helper host starts tor and helios.
+[package]
+name = "al-native"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+arti-client = { version = "=0.49.0", default-features = false, features = ["tokio", "native-tls", "compression", "static-sqlite"] }
+tor-rtcompat = { version = "=0.49.0", default-features = false, features = ["tokio", "native-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+futures = "0.3"
+# Helios 0.12.1, the version the desktop bundles (cmd/desktop/helpers/binaries.lock).
+helios-ethereum = { git = "https://github.com/a16z/helios", tag = "0.12.1" }
+helios-core = { git = "https://github.com/a16z/helios", tag = "0.12.1" }
+# The privacy detector (DA-123): the helper protocol's HMAC and JSON. llama.cpp is below, per platform.
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libm = "0.2"
+getrandom = "0.2"
+# For the checkpoint's type, B256; the same alloy major as Helios.
+alloy = { version = "2.1", default-features = false, features = ["std"] }
+
+# Arti's memory quota reads the total RAM through sysinfo, which does not build for iOS.
+# sysinfo-memory answers the same calls (see its src/lib.rs).
+# llama.cpp with Metal on Apple platforms. The GitHub workflow builds it on Linux, on the CPU,
+# to compare the port with the Python model.
+[target.'cfg(target_vendor = "apple")'.dependencies]
+llama-cpp-sys-2 = { version = "=0.1.161", default-features = false, features = ["metal"] }
+
+[target.'cfg(not(target_vendor = "apple"))'.dependencies]
+llama-cpp-sys-2 = { version = "=0.1.161", default-features = false }
+
+[patch.crates-io]
+sysinfo = { path = "sysinfo-memory" }
+# Helios 0.12.1's own patch (its Cargo.toml).
+ethereum_hashing = { git = "https://github.com/ncitron/ethereum_hashing", rev = "7ee70944ed4fabe301551da8c447e4f4ae5e6c35" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

@@ -1,0 +1,14 @@
+replay: 13 turns, 10 passed, 0 differ, 3 skipped
+  pass    turn_3b066804f6d1d077173cfe4d06002e6a  #1  projection 2  policy 1  prefix 1
+  pass    turn_f1234d75178d892a133a410355a5a990  #3  projection 3  policy 1  prefix 3
+  pass    turn_3660315a9af3df255d8f19ab077e4797  #5  projection 2  policy 1  prefix 2
+  pass    turn_b930911eed3600f2a03cfa4d510bbe16  #7  projection 1  policy 0  prefix 1
+  pass    turn_0818ab2593f5cb6c2daa8ffdd20578aa  #9  projection 2  policy 1  prefix 2
+  pass    turn_25e2b6b106523880e27763084ffa6a07  #11  projection 4  policy 2  prefix 4
+  pass    turn_5c4c1964340aca5b65393bbe9d3249cd  #13  projection 1  policy 0  prefix 1
+  pass    turn_0af96a8ed622a394e8b2a239284ee46e  #15  projection 3  policy 2  prefix 3
+  pass    turn_930de405e87b2b8fc125dc3aedab545c  #17  projection 1  policy 0  prefix 1
+  skip    turn_cba06b5736faf67e54b07b561eae9439  #1  no_diagnostics
+  pass    turn_25bf8e1a2393f1108d37029b3df55932  #3  projection 3  policy 1  prefix 2
+  skip    turn_c071cf5f5ed6f884cc70155b6f05f755  #5  not_finished
+  skip    turn_97b7e2db799e2b79e65f418b42a7d305  #1  snapshot_unverified

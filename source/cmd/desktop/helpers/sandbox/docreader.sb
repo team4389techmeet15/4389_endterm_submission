@@ -1,0 +1,26 @@
+;; Seatbelt profile for the document reader helper (Proposal DA-140).
+;; Deny by default. The helper may run its own program, read it and the system libraries,
+;; and listen on its one port. It writes no file, connects to nothing and starts no other
+;; program. Its session key arrives on an inherited pipe, so no rule names it. It runs
+;; without the hardened runtime, so wazero may compile LiteParse to machine code here,
+;; outside the app.
+;; Parameters: PROGRAM (the helper's executable), PORT (its listening port).
+(version 1)
+(deny default)
+(import "system.sb")
+
+(allow process-exec (literal (param "PROGRAM")))
+(allow sysctl-read)
+(allow file-read*
+  (literal (param "PROGRAM"))
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/System"))
+(allow file-read* file-write-data
+  (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
+
+;; The bind rules name IPv4 TCP on the service's own port. Seatbelt takes only "*" or
+;; "localhost" as a host, and a "localhost" rule also matches 0.0.0.0, so the helper host
+;; stops a service that listens beyond 127.0.0.1 (openListeners in
+;; cmd/helperhost/ports_darwin.go).
+(allow network-bind network-inbound (local tcp4 (string-append "localhost:" (param "PORT"))))

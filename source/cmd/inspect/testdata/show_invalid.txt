@@ -1,0 +1,27 @@
+turn turn_f1234d75178d892a133a410355a5a990  conversation conv_ca978112ca1bbdcafac231b39a23dc4d  #3  proposed
+content structural
+model test-model  profile hosted_native  wire native  mode hosted_strict  config b4e01d8bb7a9 (verified, 4 tools)
+trigger user  budgets 8 steps, 12 calls, 4 per step  explain only off  stream on  ingress 4 ms  screen 9 ms  probes 0  build fixture
+wall 98 ms  steps 3 model, 2 tool  tokens 330 in, 27 out  cached -  prefix reuse 96.6%  retries 0
+time model 15 ms  rpc 0 ms  ens 0 ms  sim 0 ms  web 0 ms  detector 0 ms
+raw values sent to a remote party: 0
+
+steps (bar scale 0 to 98 ms)
+  n  kind   start  wall  |bar                           | outcome / detail
+  1  model     14     7  |    -##                       | call    finish tool_calls  ttft 3  tokens 110/10  calls draft_payment{amount:number,to:handle:CONTACT}
+  2  tool      35     7  |          ###                 | error   draft_payment{amount:number,to:handle:CONTACT}  invalid_arguments field amount: not a string (43 bytes)  gate schema invalid_arguments  [model]
+  3  model     49     7  |               ###            | call    finish tool_calls  ttft 3  tokens 110/5  calls draft_payment{amount:handle:AMT,to:handle:CONTACT}
+  4  tool      63     7  |                   ###        | ok      draft_payment{amount:handle:AMT,to:handle:CONTACT}  (19 bytes)
+  5  model     77     7  |                       -##    | reply   finish stop  ttft 3  tokens 110/12
+
+policy of stopped calls
+  step 2  draft_payment  gate schema  rule invalid_arguments
+    This tool reads your private data and saves a draft for your review.
+    The call did not run because its arguments did not match the tool's schema.
+
+diagnosis  class model  first failure step 2  recovery recovered
+  step 2  draft_payment  invalid_arguments  model
+
+egress
+  model  remote  attempts 3  600 bytes  ok 3  raw values 0
+mandates  asked 0  approved 0  signed 0

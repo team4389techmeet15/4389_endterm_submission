@@ -1,0 +1,3 @@
+turn=turn_f1234d75178d892a133a410355a5a990 step=2 kind=tool outcome=error code=invalid_arguments tool=draft_payment gate=schema rule=invalid_arguments args={amount:number,to:handle:CONTACT} result=error retry=fix_arguments field=amount problem="not a string" signal=model
+This tool reads your private data and saves a draft for your review.
+The call did not run because its arguments did not match the tool's schema.

@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Verity | Access Layer for AI and Ethereum Wallets</title>
+<meta name="description" content="Verity — the access layer for AI and Ethereum wallets.">
+<meta name="theme-color" content="#04050b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzk4IiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iLTQgLTQgMjA3IDE0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDwhLS0gY2hyb21lIGJvZHk6IHN0dWRpbyByZWZsZWN0aW9ucyB3aXRoIGEgc2hhcnAgaG9yaXpvbiBsaW5lIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjaHJvbWUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y3ZjlmYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0b3AtY29sb3I9IiNkOWRlZTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM4IiBzdG9wLWNvbG9yPSIjOWFhMmFlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NyIgc3RvcC1jb2xvcj0iI2VlZjFmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVkNjQ3MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNjIiIHN0b3AtY29sb3I9IiM3ZTg2OTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjgiIHN0b3AtY29sb3I9IiNjOWNlZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJmNGY4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBhIHNvZnQgZGlhZ29uYWwgc3dlZXAgbGF5ZXJlZCBvbiB0b3Agc28gdGhlIHR3byBzd29vc2hlcyBkb24ndCByZWFkIGFzIGZsYXQgYmFuZHMgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN3ZWVwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMC4zNSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIHJvdW5kZWQgYmV2ZWw6IGJsdXJyZWQgYWxwaGEgYXMgYSBoZWlnaHQgbWFwLCBsaXQgZnJvbSB0aGUgdG9wIGxlZnQgLS0+CiAgICA8ZmlsdGVyIGlkPSJiZXZlbCIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iaGVpZ2h0Ii8+CiAgICAgIDxmZVNwZWN1bGFyTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIHNwZWN1bGFyQ29uc3RhbnQ9IjEuMSIgc3BlY3VsYXJFeHBvbmVudD0iMjgiIGxpZ2h0aW5nLWNvbG9yPSIjZmZmZmZmIiByZXN1bHQ9InNwZWMiPgogICAgICAgIDxmZURpc3RhbnRMaWdodCBhemltdXRoPSIyMzUiIGVsZXZhdGlvbj0iMzgiLz4KICAgICAgPC9mZVNwZWN1bGFyTGlnaHRpbmc+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0ic3BlYyIgaW4yPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InNwZWNJbiIvPgogICAgICA8ZmVEaWZmdXNlTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIGRpZmZ1c2VDb25zdGFudD0iMSIgbGlnaHRpbmctY29sb3I9IiNmZmZmZmYiIHJlc3VsdD0iZGlmZiI+CiAgICAgICAgPGZlRGlzdGFudExpZ2h0IGF6aW11dGg9IjIzNSIgZWxldmF0aW9uPSI1MCIvPgogICAgICA8L2ZlRGlmZnVzZUxpZ2h0aW5nPgogICAgICA8ZmVDb21wb3NpdGUgaW49ImRpZmYiIGluMj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJkaWZmSW4iLz4KICAgICAgPGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iZGlmZkluIiBtb2RlPSJtdWx0aXBseSIgcmVzdWx0PSJzaGFkZWQiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJzcGVjSW4iIGluMj0ic2hhZGVkIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazE9IjAiIGsyPSIwLjc1IiBrMz0iMSIgazQ9IjAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSB0aGluIGRhcmsgcmltIHNvIHRoZSBlZGdlcyBzdGF5IGNyaXNwIG9uIGxpZ2h0IGJhY2tncm91bmRzIHRvbyAtLT4KICAgIDxmaWx0ZXIgaWQ9InJpbSIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZXJvZGUiIHJhZGl1cz0iMC42IiByZXN1bHQ9ImluIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlQWxwaGEiIGluMj0iaW4iIG9wZXJhdG9yPSJvdXQiLz4KICAgIDwvZmlsdGVyPgogICAgPGcgaWQ9Im1hcmsiPgogICAgICA8cGF0aCBkPSJNMTI2LjA2OCAxMy41NTcyTDE5OSA1M1Y2NS41TDEyNS44NTUgMjcuMDYxN0MxMTAuMjc1IDE4Ljg3NDIgOTEuNjgyNyAxOC43OTMzIDc2LjAzMiAyNi44NDQ4TDE0LjUgNTguNUw3NS42MTcyIDg4Ljg4MkM5MS41MTA3IDk2Ljc4MjggMTEwLjI3MiA5Ni4zNjg5IDEyNS44MDIgODcuNzc0OEwxNTIuNSA3M0wxNTkuNSA2OUwxNzIuNSA3Ny41TDE2NyA4MC41TDEyNS41MzEgMTAzLjExOUMxMTAuMTQ2IDExMS41MTEgOTEuNjQ1MSAxMTEuOTE1IDc1LjkwODQgMTA0LjIwM0wwIDY3VjUyTDc1LjY2MTggMTMuMDQ1NEM5MS41MTc2IDQuODgyMDUgMTEwLjM4MSA1LjA3MzU5IDEyNi4wNjggMTMuNTU3MloiLz4KICAgICAgPHBhdGggZD0iTTE5OSA3Ny41TDEyNS42NTkgMzguNjA3M0MxMDkuNjM4IDMwLjExMTIgOTAuNDIyNCAzMC4yMjQxIDc0LjUwMjMgMzguOTA3OUwyMyA2N0wzNSA3M0w3NC4yODMxIDUyLjE0OThDOTAuMzM1NCA0My42Mjk3IDEwOS41OTcgNDMuNzU1NCAxMjUuNTM3IDUyLjQ4NDNMMTg0IDg0LjVMMTIyLjgxOSAxMTQuNzNDMTA3Ljc5OSAxMjIuMTUyIDkwLjE4NTggMTIyLjE4MiA3NS4xNDA5IDExNC44MTFMMCA3OFY5MC41TDc1LjQ1NzIgMTI4LjIyOUM5MC4zMTY3IDEzNS42NTggMTA3Ljc2OSAxMzUuODM1IDEyMi43NzYgMTI4LjcwN0wxOTkgOTIuNVY3Ny41WiIvPgogICAgPC9nPgogIDwvZGVmcz4KCiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNjaHJvbWUpIiBmaWx0ZXI9InVybCgjYmV2ZWwpIi8+CiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNzd2VlcCkiLz4KICA8dXNlIGhyZWY9IiNtYXJrIiBmaWxsPSIjMmEyZjM4IiBmaWx0ZXI9InVybCgjcmltKSIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Host+Grotesk:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.20/dist/lenis.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<style>
+:root{
+  --bg:#020306;
+  --ink:#f3f4ff;
+  --ink-2:#9aa3b6;
+  --ink-3:#626b80;
+  --line:rgba(150,168,205,.15);
+  --line-2:rgba(160,178,215,.3);
+  --accent:#7f9dff;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);overscroll-behavior:none;
+  font-family:"Host Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+a[aria-disabled="true"]{cursor:default}
+html.lock,html.lock body{overflow:hidden;height:100%}
+#s-hero{position:relative;height:100vh;height:100svh;z-index:2}
+/* track section: tall scroll runway, content pinned while the coin rolls */
+#s-track{position:relative;height:320vh;z-index:3}
+#s-priv{position:relative;height:380vh;z-index:3}
+.pv-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;pointer-events:none}
+.pv-swap{display:grid}.pv-swap>div{grid-area:1/1;transition:none}.pv-b{opacity:0}
+.pv-copy{width:min(420px,36vw);margin-left:clamp(20px,7vw,120px);opacity:0;will-change:opacity,transform}
+@media (max-width:860px){.pv-pin{align-items:flex-start;padding-top:96px}.pv-copy{width:auto;margin:0 20px}}
+/* ---------- prompt section: one prompt box, centred ---------- */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+#s-chat{position:relative;height:520vh;z-index:3}
+.ch-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;pointer-events:none;padding:0 16px}
+.pb{position:relative;width:min(560px,50vw);border-radius:16px;opacity:0;will-change:opacity,transform;
+  background:radial-gradient(120% 160% at 50% -60%,rgba(205,214,232,.075),transparent 55%),linear-gradient(180deg,#0c0d11,#060709);
+  box-shadow:0 40px 80px -36px rgba(0,0,0,.95),0 12px 30px -18px rgba(0,0,0,.8)}
+.pb-base{position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(226,232,244,.24),rgba(160,170,192,.09) 42%,rgba(255,255,255,.035));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pb-ring{position:absolute;inset:-1px;padding:1px;border-radius:17px;pointer-events:none;opacity:0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  background:conic-gradient(from var(--ang,0deg),rgba(176,192,224,.15),rgba(176,192,224,.9) 18%,#f2f5fa 26%,rgba(176,192,224,.25) 40%,rgba(176,192,224,.12) 60%,rgba(176,192,224,.85) 78%,rgba(176,192,224,.15));
+  animation:ringSpin 3.5s linear infinite}
+@keyframes ringSpin{to{--ang:360deg}}
+.pb-glow{position:absolute;inset:-1px;border-radius:17px;pointer-events:none;
+  box-shadow:0 0 calc(6px + var(--lvl,0) * 26px) calc(var(--lvl,0) * 3px) rgba(176,192,224,calc(var(--lvl,0) * .52))}
+.pb-in{position:relative;display:flex;align-items:center;gap:12px;height:66px;padding:0 14px 0 22px}
+.pb-text{position:relative;flex:1;height:100%;min-width:0;font-size:16px;white-space:nowrap}
+.pb-ph,.pb-msg,.pb-tx{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;overflow:hidden}
+.pb-ph{color:#5b6377}
+.pb-msg{color:#eef2f8;opacity:0;
+  -webkit-mask:radial-gradient(circle at 0% 55%,#000 calc(var(--gr,0px) - 130px),transparent calc(var(--gr,0px) - 55px));
+  mask:radial-gradient(circle at 0% 55%,#000 calc(var(--gr,0px) - 130px),transparent calc(var(--gr,0px) - 55px))}
+.pb-mi{display:inline-flex;align-items:center;gap:7px}
+.pb-w{position:relative;text-shadow:0 0 calc(var(--lvl,0) * 10px) rgba(176,192,224,calc(var(--lvl,0) * .55))}
+.pb-w::after{content:attr(data-t);position:absolute;left:0;top:0;color:transparent;pointer-events:none;
+  background-image:radial-gradient(circle,#e3e9f3 .9px,transparent 1.2px),linear-gradient(rgba(198,210,232,.35),rgba(198,210,232,.35));background-size:2px 2px,100% 100%;
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 6px rgba(176,192,224,.6));
+  -webkit-mask:radial-gradient(circle at 0% 55%,transparent calc(var(--gr,0px) - 160px),#000 calc(var(--gr,0px) - 95px),#000 calc(var(--gr,0px) - 18px),transparent var(--gr,0px));
+  mask:radial-gradient(circle at 0% 55%,transparent calc(var(--gr,0px) - 160px),#000 calc(var(--gr,0px) - 95px),#000 calc(var(--gr,0px) - 18px),transparent var(--gr,0px));
+  animation:gtTw .14s steps(1) infinite}
+@keyframes gtTw{0%{background-position:0 0}50%{background-position:1px 1px}}
+.pb-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 4px;border-radius:999px;font-size:14px;color:#e1e6f0;background:rgba(170,184,214,.06);
+  box-shadow:inset 0 0 0 1px rgba(170,184,214,.18);transition:box-shadow .35s,background .35s,transform .35s var(--ease-out)}
+.pb-chip i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef2f8,#9aa6bf 60%,#56607a)}
+.pb-sel.on{background:rgba(170,184,214,.1);box-shadow:inset 0 0 0 1px rgba(198,210,232,.7),0 0 14px rgba(176,192,224,.35)}
+.pb-tx{gap:10px;color:var(--ink-2);opacity:0}
+.pb-eth{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#c9d3e6;background:transparent;box-shadow:inset 0 0 0 1px rgba(198,210,232,.35)}
+.pb-eth svg{width:8px}
+.pb-tx b{font-weight:500;color:var(--ink)}
+.pb-arrow{color:#5b6377}
+.pb-st{margin-left:auto;font:400 13px/1 "Host Grotesk",ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:#c9d3e6;padding-right:4px}
+.pb-send{flex:none;position:relative;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#5b6377;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:color .25s,box-shadow .25s}
+.pb-send.on,.pb.busy .pb-send,.pb.done .pb-send{color:#c9d3e6;box-shadow:inset 0 0 0 1px rgba(198,210,232,.45),0 0 14px rgba(176,192,224,.18)}
+.pb-send svg{width:15px;height:15px}
+.pb-send .s2,.pb-send .s3{display:none}
+.pb.busy .pb-send .s1{display:none}.pb.busy .pb-send .s2{display:block}
+.pb.done .pb-send .s1,.pb.done .pb-send .s2{display:none}.pb.done .pb-send .s3{display:block}
+.pb-spin{width:14px;height:14px;border-radius:50%;border:1.6px solid rgba(198,210,232,.22);border-top-color:#c9d3e6;animation:pbspin .8s linear infinite}
+@keyframes pbspin{to{transform:rotate(360deg)}}
+.pb-prog{position:absolute;left:16px;right:16px;bottom:0;height:1px;background:linear-gradient(90deg,rgba(176,192,224,.4),#c9d3e6);transform-origin:left;transform:scaleX(0)}
+#pfx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+/* footer under the track */
+.ft{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,6vw,104px);border-top:1px solid rgba(150,168,205,.1);
+  font-size:13px;color:var(--ink-3);pointer-events:auto;background:linear-gradient(180deg,transparent,rgba(1,2,3,.75))}
+.ft-l{display:flex;align-items:center;gap:10px;color:var(--ink-2)}.ft-l .vx-logo{width:22px;height:auto;display:block}
+.ft-n{display:flex;gap:22px}.ft-n a{text-decoration:none;color:var(--ink-3);transition:color .2s}.ft-n a:hover{color:var(--ink)}
+.trk-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trk-copy .trk-h{font-size:clamp(32px,3.4vw,52px);line-height:1.08;letter-spacing:.01em;text-wrap:balance}
+@media (min-width:861px){.trk-copy .trk-h{white-space:nowrap}}   /* Michroma is wide: keep each line whole */
+.trk-copy .trk-p{margin-top:clamp(18px,2.2vh,26px);max-width:32ch;text-wrap:balance}
+.trk-copy .trk-cta{margin-top:clamp(28px,4vh,40px)}
+@media (min-width:861px){.trk-cta{flex-wrap:nowrap;width:max-content}}
+
+@media (max-width:860px){
+  .pb{width:calc(100vw - 28px)}.pb-in{padding-left:16px}.pb-text{font-size:15px}
+  .ft{flex-direction:column;align-items:flex-start;gap:10px}
+}
+.trk-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;pointer-events:none}
+.trk-copy{width:min(440px,40vw);margin-left:clamp(20px,7vw,120px);pointer-events:auto;opacity:0;will-change:opacity,transform}
+.trk-over{font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.trk-over b{display:block;width:28px;height:1px;background:var(--line-2)}
+.trk-h{margin:0;font-family:"Michroma",sans-serif;font-weight:400;font-size:clamp(24px,2.7vw,40px);line-height:1.25;letter-spacing:.02em;
+  color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(170deg,#eef2f8 0%,#cdd7e8 45%,#97a3bb 100%)}
+.trk-p{margin:22px 0 0;font-size:clamp(15px,1.15vw,17px);line-height:1.6;color:var(--ink-2);max-width:38ch}
+.trk-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:2px;max-width:340px}
+.trk-steps li{position:relative;display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3);transition:color .5s var(--ease-out)}
+.trk-steps li:last-child{border-bottom:1px solid var(--line)}
+.trk-steps li span{font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;color:var(--ink-3);transition:color .5s var(--ease-out)}
+.trk-steps li em{font-style:normal;margin-left:auto;font:400 12px/1 "Geist Mono",ui-monospace,monospace;color:var(--ink-3);opacity:0;transition:opacity .5s var(--ease-out)}
+.trk-steps li::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:linear-gradient(90deg,#e9eef8,rgba(233,238,248,0));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease-out)}
+.trk-steps li.on{color:var(--ink)}.trk-steps li.on span{color:#e9eef8}.trk-steps li.on em{opacity:1}.trk-steps li.on::after{transform:scaleX(1)}
+@media (max-width:860px){.trk-pin{align-items:flex-start;padding-top:96px}.trk-copy{width:auto;margin:0 20px}.trk-p{max-width:none}.trk-steps{display:none}}
+::selection{background:rgba(140,155,255,.35)}
+
+/* ---------- WebGL stage ---------- */
+#vx-gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+
+/* ---------- loader: a single hairline that fills, then hands off to the light ---------- */
+#vx-loader{position:fixed;left:50%;top:50%;width:132px;height:1px;margin-left:-66px;z-index:10;background:rgba(140,155,255,.12);overflow:hidden;transition:opacity .45s var(--ease-out),transform .6s var(--ease-out)}
+#vx-loader i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(200,208,255,.2),#e9ecff);transform-origin:0 50%;transform:scaleX(0);animation:vxload 2.4s var(--ease-out) forwards}
+#vx-loader.done i{animation:none;transform:scaleX(1);transition:transform .25s ease-out}
+#vx-loader.gone{opacity:0;transform:scaleX(.2)}
+@keyframes vxload{to{transform:scaleX(.72)}}
+
+/* ---------- layout grid (AuthKit style): content columns + gutters, rows at content edges, dot field ---------- */
+#vx-grid{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:1;pointer-events:none;overflow:visible;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+/* the overhead light carries on down the page once the hero's beam has scrolled away */
+#amb{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 20% 95% at 50% -6%,rgba(222,230,244,.075),transparent 72%),radial-gradient(ellipse 46% 62% at 50% -12%,rgba(200,212,236,.11),rgba(140,156,196,.035) 48%,transparent 76%)}
+#vx-grid line{stroke:rgba(150,178,255,.12);stroke-width:1;vector-effect:non-scaling-stroke;shape-rendering:crispEdges}
+#vx-grid .x line{stroke:rgba(150,178,255,.2)}
+#vx-grid circle{fill:rgba(205,218,255,.75)}
+
+/* ---------- nav ---------- */
+.vx-nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,3.2vw,40px)}
+.vx-brand{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:"Michroma",sans-serif;font-size:18px;line-height:1;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.vx-brand .vx-logo{width:34px;height:auto;display:block}
+.vx-pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;text-decoration:none;font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
+  background:rgba(140,155,255,.05);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:color .2s,box-shadow .2s,background .2s}
+.vx-pill:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);background:rgba(140,155,255,.09)}
+.vx-pill .dot{width:6px;height:6px;border-radius:50%;background:#9fffc9;box-shadow:0 0 10px rgba(120,255,190,.8)}
+
+/* ---------- hero ---------- */
+#vx-hero{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 16px 40px;pointer-events:none}
+#vx-hero.live{pointer-events:auto}
+.vx-emblem{width:clamp(78px,12.5vh,136px);aspect-ratio:1;margin-bottom:clamp(26px,4.6vh,48px);flex:none}
+.vx-emblem svg{display:none;width:100%;height:100%}
+.vx-intro{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);margin-bottom:clamp(14px,2.4vh,24px)}
+.vx-intro b{display:block;height:1px;width:36px;transform-origin:right center}
+.vx-intro b:first-child{background:linear-gradient(90deg,transparent,var(--line-2))}
+.vx-intro b:last-child{background:linear-gradient(90deg,var(--line-2),transparent);transform-origin:left center}
+
+.vx-frame{position:relative;padding:clamp(6px,1.4vh,14px) clamp(10px,2.4vw,34px) clamp(14px,2.4vh,24px)}
+.vx-frame .ln{position:absolute;display:block;pointer-events:none}
+.vx-frame .ln.h{left:-28vw;right:-28vw;height:1px;background:linear-gradient(90deg,transparent,var(--line) 22%,var(--line) 78%,transparent)}
+.vx-frame .ln.v{top:-16vh;bottom:-16vh;width:1px;background:linear-gradient(180deg,transparent,var(--line) 25%,var(--line) 75%,transparent)}
+.vx-frame .ln.t{top:0}.vx-frame .ln.b{bottom:0}.vx-frame .ln.l{left:0}.vx-frame .ln.r{right:0}
+.vx-frame .tk{position:absolute;width:9px;height:9px;pointer-events:none}
+.vx-frame .tk::before,.vx-frame .tk::after{content:"";position:absolute;background:rgba(190,198,255,.7)}
+.vx-frame .tk::before{left:4px;top:0;width:1px;height:9px}
+.vx-frame .tk::after{top:4px;left:0;height:1px;width:9px}
+.vx-frame .tk.tl{left:-4px;top:-4px}.vx-frame .tk.tr{right:-4px;top:-4px}.vx-frame .tk.bl{left:-4px;bottom:-4px}.vx-frame .tk.br{right:-4px;bottom:-4px}
+
+.vx-word{position:relative;margin:0;display:flex;justify-content:center;font-family:"Michroma",sans-serif;font-weight:400;font-size:min(9vw,14.5vh,132px);line-height:1.05;letter-spacing:.06em;white-space:nowrap;user-select:none;
+  filter:drop-shadow(0 0 26px rgba(110,150,255,.28))}
+.vx-word span{display:inline-block;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(170deg,#eef2f8 0%,#cdd7e8 40%,#a9b6cd 75%,#8794ad 100%);padding:0 .005em .06em;will-change:transform,opacity,filter}
+#vx-dots{position:absolute;pointer-events:none;filter:drop-shadow(0 0 5px rgba(120,160,255,.65)) drop-shadow(0 0 18px rgba(90,130,255,.35))}
+.vx-tag{margin:clamp(10px,1.8vh,18px) 0 0;font-size:clamp(16px,1.9vw,22px);line-height:1.35;font-weight:400;color:var(--ink-2);letter-spacing:-.01em}
+
+.vx-cta{display:flex;gap:12px;margin-top:clamp(22px,4vh,40px);flex-wrap:wrap;justify-content:center}
+.vx-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:12px;overflow:hidden;isolation:isolate;
+  font-size:14.5px;font-weight:500;letter-spacing:-.005em;text-decoration:none;cursor:pointer;
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),background-color .25s}
+.vx-btn svg{flex:none}
+.vx-btn.primary{color:#080a18;background:linear-gradient(180deg,#ffffff 0%,#dde1fb 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(90,100,170,.25),0 1px 2px rgba(0,0,0,.4)}
+.vx-btn.primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);transform:translateX(-110%);transition:transform .8s var(--ease-out)}
+.vx-btn.primary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(90,100,170,.25),0 1px 2px rgba(0,0,0,.4)}
+.vx-btn.primary:hover::after{transform:translateX(110%)}
+.vx-btn.ghost{color:var(--ink);background:rgba(120,135,255,.06);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.vx-btn.ghost:hover{transform:translateY(-1px);background:rgba(120,135,255,.11);box-shadow:inset 0 0 0 1px var(--line-2),inset 0 1px 0 rgba(255,255,255,.08)}
+.vx-btn:active{transform:translateY(0) scale(.985)}
+.vx-btn:focus-visible,.vx-pill:focus-visible,.vx-brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vx-ver{margin-top:18px;font-size:12px;letter-spacing:.06em;color:var(--ink-3)}
+.vx-ver span{color:var(--ink-2)}
+
+/* initial state for everything the intro reveals */
+.vx-a{opacity:0}
+/* static fallback: no WebGL / reduced motion / scripts blocked */
+.vx-static .vx-a{opacity:1!important;transform:none!important;filter:none!important}
+.vx-static .vx-emblem svg{display:block}
+.vx-static #vx-loader{display:none}
+.vx-static #vx-hero{pointer-events:auto}
+.vx-static body{background:radial-gradient(60% 70% at 50% 0%,#11142c 0%,var(--bg) 70%)}
+
+@media (max-width:560px){
+  .vx-cta{flex-direction:column;width:100%;max-width:320px}
+  .vx-btn{width:100%}
+  .vx-frame .ln.h{left:-10vw;right:-10vw}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('lock');if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);</script>
+<script>document.documentElement.classList.add('vx-js');</script>
+<canvas id="vx-gl" aria-hidden="true"></canvas>
+<div id="amb" aria-hidden="true"></div>
+<div id="vx-loader" role="progressbar" aria-label="Loading"><i></i></div>
+
+<header class="vx-nav">
+  <a class="vx-brand vx-a" href="#" aria-label="Verity home">
+    <img class="vx-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzk4IiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iLTQgLTQgMjA3IDE0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDwhLS0gY2hyb21lIGJvZHk6IHN0dWRpbyByZWZsZWN0aW9ucyB3aXRoIGEgc2hhcnAgaG9yaXpvbiBsaW5lIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjaHJvbWUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y3ZjlmYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0b3AtY29sb3I9IiNkOWRlZTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM4IiBzdG9wLWNvbG9yPSIjOWFhMmFlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NyIgc3RvcC1jb2xvcj0iI2VlZjFmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVkNjQ3MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNjIiIHN0b3AtY29sb3I9IiM3ZTg2OTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjgiIHN0b3AtY29sb3I9IiNjOWNlZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJmNGY4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBhIHNvZnQgZGlhZ29uYWwgc3dlZXAgbGF5ZXJlZCBvbiB0b3Agc28gdGhlIHR3byBzd29vc2hlcyBkb24ndCByZWFkIGFzIGZsYXQgYmFuZHMgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN3ZWVwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMC4zNSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIHJvdW5kZWQgYmV2ZWw6IGJsdXJyZWQgYWxwaGEgYXMgYSBoZWlnaHQgbWFwLCBsaXQgZnJvbSB0aGUgdG9wIGxlZnQgLS0+CiAgICA8ZmlsdGVyIGlkPSJiZXZlbCIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iaGVpZ2h0Ii8+CiAgICAgIDxmZVNwZWN1bGFyTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIHNwZWN1bGFyQ29uc3RhbnQ9IjEuMSIgc3BlY3VsYXJFeHBvbmVudD0iMjgiIGxpZ2h0aW5nLWNvbG9yPSIjZmZmZmZmIiByZXN1bHQ9InNwZWMiPgogICAgICAgIDxmZURpc3RhbnRMaWdodCBhemltdXRoPSIyMzUiIGVsZXZhdGlvbj0iMzgiLz4KICAgICAgPC9mZVNwZWN1bGFyTGlnaHRpbmc+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0ic3BlYyIgaW4yPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InNwZWNJbiIvPgogICAgICA8ZmVEaWZmdXNlTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIGRpZmZ1c2VDb25zdGFudD0iMSIgbGlnaHRpbmctY29sb3I9IiNmZmZmZmYiIHJlc3VsdD0iZGlmZiI+CiAgICAgICAgPGZlRGlzdGFudExpZ2h0IGF6aW11dGg9IjIzNSIgZWxldmF0aW9uPSI1MCIvPgogICAgICA8L2ZlRGlmZnVzZUxpZ2h0aW5nPgogICAgICA8ZmVDb21wb3NpdGUgaW49ImRpZmYiIGluMj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJkaWZmSW4iLz4KICAgICAgPGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iZGlmZkluIiBtb2RlPSJtdWx0aXBseSIgcmVzdWx0PSJzaGFkZWQiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJzcGVjSW4iIGluMj0ic2hhZGVkIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazE9IjAiIGsyPSIwLjc1IiBrMz0iMSIgazQ9IjAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSB0aGluIGRhcmsgcmltIHNvIHRoZSBlZGdlcyBzdGF5IGNyaXNwIG9uIGxpZ2h0IGJhY2tncm91bmRzIHRvbyAtLT4KICAgIDxmaWx0ZXIgaWQ9InJpbSIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZXJvZGUiIHJhZGl1cz0iMC42IiByZXN1bHQ9ImluIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlQWxwaGEiIGluMj0iaW4iIG9wZXJhdG9yPSJvdXQiLz4KICAgIDwvZmlsdGVyPgogICAgPGcgaWQ9Im1hcmsiPgogICAgICA8cGF0aCBkPSJNMTI2LjA2OCAxMy41NTcyTDE5OSA1M1Y2NS41TDEyNS44NTUgMjcuMDYxN0MxMTAuMjc1IDE4Ljg3NDIgOTEuNjgyNyAxOC43OTMzIDc2LjAzMiAyNi44NDQ4TDE0LjUgNTguNUw3NS42MTcyIDg4Ljg4MkM5MS41MTA3IDk2Ljc4MjggMTEwLjI3MiA5Ni4zNjg5IDEyNS44MDIgODcuNzc0OEwxNTIuNSA3M0wxNTkuNSA2OUwxNzIuNSA3Ny41TDE2NyA4MC41TDEyNS41MzEgMTAzLjExOUMxMTAuMTQ2IDExMS41MTEgOTEuNjQ1MSAxMTEuOTE1IDc1LjkwODQgMTA0LjIwM0wwIDY3VjUyTDc1LjY2MTggMTMuMDQ1NEM5MS41MTc2IDQuODgyMDUgMTEwLjM4MSA1LjA3MzU5IDEyNi4wNjggMTMuNTU3MloiLz4KICAgICAgPHBhdGggZD0iTTE5OSA3Ny41TDEyNS42NTkgMzguNjA3M0MxMDkuNjM4IDMwLjExMTIgOTAuNDIyNCAzMC4yMjQxIDc0LjUwMjMgMzguOTA3OUwyMyA2N0wzNSA3M0w3NC4yODMxIDUyLjE0OThDOTAuMzM1NCA0My42Mjk3IDEwOS41OTcgNDMuNzU1NCAxMjUuNTM3IDUyLjQ4NDNMMTg0IDg0LjVMMTIyLjgxOSAxMTQuNzNDMTA3Ljc5OSAxMjIuMTUyIDkwLjE4NTggMTIyLjE4MiA3NS4xNDA5IDExNC44MTFMMCA3OFY5MC41TDc1LjQ1NzIgMTI4LjIyOUM5MC4zMTY3IDEzNS42NTggMTA3Ljc2OSAxMzUuODM1IDEyMi43NzYgMTI4LjcwN0wxOTkgOTIuNVY3Ny41WiIvPgogICAgPC9nPgogIDwvZGVmcz4KCiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNjaHJvbWUpIiBmaWx0ZXI9InVybCgjYmV2ZWwpIi8+CiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNzd2VlcCkiLz4KICA8dXNlIGhyZWY9IiNtYXJrIiBmaWxsPSIjMmEyZjM4IiBmaWx0ZXI9InVybCgjcmltKSIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=" alt="" width="28" height="20">
+    Verity
+  </a>
+</header>
+
+<section id="s-hero">
+<main id="vx-hero" aria-label="Verity">
+  <div class="vx-emblem" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><radialGradient id="eg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#eef0ff"/><stop offset=".55" stop-color="#8f97c0"/><stop offset="1" stop-color="#2a2f52"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="98" fill="url(#eg)"/><circle cx="100" cy="100" r="84" fill="#1a1e38" opacity=".55"/>
+      <g transform="translate(56 50) scale(.74)" fill="#f3f4ff"><path d="M18.5 67.2774L44.0556 82.3333V56.2222L18.5 67.2774Z"/><path d="M44.0556 25.6666L18.5 67.2774L44.0556 56.2222V25.6666Z"/><path d="M68.5 67.2774L44.0556 25.6666V56.2222L68.5 67.2774Z"/><path d="M44.0556 82.3333L68.5 67.2774L44.0556 56.2222V82.3333Z"/><path d="M62.5 0H49L92.4995 69.5L49 134.5L62.5 134.5L108 69.5L62.5 0Z"/><path d="M87 69.5H71L44 111.5L16 69.5H0L44 134.5L87 69.5Z"/></g></svg>
+  </div>
+
+  <div class="vx-frame">
+    <h1 class="vx-word" aria-label="Verity"><span class="vx-a" aria-hidden="true">V</span><span class="vx-a" aria-hidden="true">E</span><span class="vx-a" aria-hidden="true">R</span><span class="vx-a" aria-hidden="true">I</span><span class="vx-a" aria-hidden="true">T</span><span class="vx-a" aria-hidden="true">Y</span></h1>
+    <p class="vx-tag vx-a">Talk to your wallet. Sign only what you meant.</p>
+  </div>
+
+  <div class="vx-cta">
+    <a class="vx-btn primary vx-a" href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/AccessLayer-4389-macos-arm64.dmg" title="Download Verity for macOS 14+ Apple Silicon (private release for authorized reviewers)"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6 1.5 8.7 2.4 11.8 3.6 13.5c.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.9 2-1.7.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1ZM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9Z"/></svg>macOS Apple Silicon (.dmg)</a>
+    <a class="vx-btn primary vx-a" href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/verity-0.1.0-linux-x86_64.tar.gz" title="Download Verity for Linux x86_64 (draft build, private release)">Linux x86_64 (.tar.gz)</a>
+  </div>
+</main>
+</section>
+
+<section id="s-chat" aria-label="Verity agent">
+  <div class="ch-pin">
+    <div class="pb" id="pb" role="img" aria-label="Example: asking Verity to send 0.1 ETH to vitalik.eth">
+      <div class="pb-glow" id="pbGlow"></div><div class="pb-base"></div><div class="pb-ring" id="pbRing"></div>
+      <div class="pb-in">
+        <div class="pb-text" id="pbText">
+          <div class="pb-ph" id="pbPh">Ask Verity to send, check or explain anything on-chain…</div>
+          <div class="pb-msg" id="pbMsg"><span class="pb-mi" id="pbMi"><span class="pb-w" data-t="Send 0.1 ETH to">Send 0.1 ETH to</span><span class="pb-chip pb-sel" id="pbChip"><i></i>vitalik.eth</span></span></div>
+          <div class="pb-tx" id="pbTx"><span class="pb-eth"><svg viewBox="0 0 256 417" fill="currentColor" aria-hidden="true"><path opacity=".85" d="M127.9 0L125.1 9.5v275.7l2.8 2.8 127.9-75.6z"/><path d="M127.9 0L0 212.3l127.9 75.6V154.2z"/><path opacity=".85" d="M127.9 312.2l-1.6 1.9v98.2l1.6 4.6L256 236.6z"/><path d="M127.9 416.9V312.2L0 236.6z"/></svg></span><b>0.1 ETH</b><span class="pb-arrow">→</span><span class="pb-chip"><i></i>vitalik.eth</span><span class="pb-st" id="pbSt">Checking recipient</span></div>
+        </div>
+        <div class="pb-send" id="pbSend"><svg class="s1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.8 7.2 8 3l4.2 4.2"/></svg><span class="pb-spin s2"></span><svg class="s3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4l2.9 2.8 6.1-6.4"/></svg></div>
+      </div>
+      <i class="pb-prog" id="pbProg"></i>
+    </div>
+  </div>
+</section>
+<div class="s-gap" aria-hidden="true" style="height:70vh"></div>
+<section id="s-priv" aria-label="Privacy">
+  <div class="pv-pin">
+    <div class="pv-copy">
+      <div class="pv-swap">
+        <div class="pv-a"><h2 class="trk-h">It checks before you sign.</h2>
+          <p class="trk-p">Verity confirms who gets paid and simulates the payment first.</p></div>
+        <div class="pv-b" aria-hidden="true"><h2 class="trk-h">Your keys stay yours.</h2>
+          <p class="trk-p">Verity never holds them, and the AI never sees them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="s-gap" aria-hidden="true" style="height:70vh"></div>
+<section id="s-track" aria-label="Download Verity">
+  <div class="trk-pin">
+    <div class="trk-copy">
+      <h2 class="trk-h">Nothing<br>in between.</h2>
+      <p class="trk-p">No account and no Verity server. Just your Mac, your model and your wallet.</p>
+      <div class="trk-cta"><a class="vx-btn primary" href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/AccessLayer-4389-macos-arm64.dmg" title="Download Verity for macOS 14+ Apple Silicon (private release)"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6 1.5 8.7 2.4 11.8 3.6 13.5c.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.9 2-1.7.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1ZM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9Z"/></svg>macOS Apple Silicon (.dmg)</a>
+    <a class="vx-btn primary" href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/verity-0.1.0-linux-x86_64.tar.gz" title="Download Verity for Linux x86_64 (draft build, private release)">Linux x86_64 (.tar.gz)</a></div>
+      <p class="trk-p" style="margin-top:14px;font-family:'Geist Mono',monospace;font-size:12px;line-height:1.55;opacity:.82">macOS 14+ Apple Silicon (ad-hoc signed): drag to /Applications, then run once:<br><code>xattr -dr com.apple.quarantine /Applications/AccessLayer.app</code><br>Linux x86_64 (draft, GTK 3 / WebKitGTK 4.1): <code>tar -xzf verity-0.1.0-linux-x86_64.tar.gz &amp;&amp; ./verity-0.1.0-linux-x86_64/install.sh</code><br>Linux SHA-256: <code>e21651a1d6e8f19d93f4e27c1264d325162993889744b2f77ddedc193c8b2ceb</code> · Verify macOS checksum against release <code>SHA256SUMS.txt</code></p>
+    </div>
+    <footer class="ft"><div class="ft-l"><img class="vx-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzk4IiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iLTQgLTQgMjA3IDE0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDwhLS0gY2hyb21lIGJvZHk6IHN0dWRpbyByZWZsZWN0aW9ucyB3aXRoIGEgc2hhcnAgaG9yaXpvbiBsaW5lIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjaHJvbWUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y3ZjlmYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0b3AtY29sb3I9IiNkOWRlZTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM4IiBzdG9wLWNvbG9yPSIjOWFhMmFlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NyIgc3RvcC1jb2xvcj0iI2VlZjFmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVkNjQ3MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNjIiIHN0b3AtY29sb3I9IiM3ZTg2OTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjgiIHN0b3AtY29sb3I9IiNjOWNlZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJmNGY4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBhIHNvZnQgZGlhZ29uYWwgc3dlZXAgbGF5ZXJlZCBvbiB0b3Agc28gdGhlIHR3byBzd29vc2hlcyBkb24ndCByZWFkIGFzIGZsYXQgYmFuZHMgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN3ZWVwIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMC4zNSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIHJvdW5kZWQgYmV2ZWw6IGJsdXJyZWQgYWxwaGEgYXMgYSBoZWlnaHQgbWFwLCBsaXQgZnJvbSB0aGUgdG9wIGxlZnQgLS0+CiAgICA8ZmlsdGVyIGlkPSJiZXZlbCIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iaGVpZ2h0Ii8+CiAgICAgIDxmZVNwZWN1bGFyTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIHNwZWN1bGFyQ29uc3RhbnQ9IjEuMSIgc3BlY3VsYXJFeHBvbmVudD0iMjgiIGxpZ2h0aW5nLWNvbG9yPSIjZmZmZmZmIiByZXN1bHQ9InNwZWMiPgogICAgICAgIDxmZURpc3RhbnRMaWdodCBhemltdXRoPSIyMzUiIGVsZXZhdGlvbj0iMzgiLz4KICAgICAgPC9mZVNwZWN1bGFyTGlnaHRpbmc+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0ic3BlYyIgaW4yPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InNwZWNJbiIvPgogICAgICA8ZmVEaWZmdXNlTGlnaHRpbmcgaW49ImhlaWdodCIgc3VyZmFjZVNjYWxlPSIzLjIiIGRpZmZ1c2VDb25zdGFudD0iMSIgbGlnaHRpbmctY29sb3I9IiNmZmZmZmYiIHJlc3VsdD0iZGlmZiI+CiAgICAgICAgPGZlRGlzdGFudExpZ2h0IGF6aW11dGg9IjIzNSIgZWxldmF0aW9uPSI1MCIvPgogICAgICA8L2ZlRGlmZnVzZUxpZ2h0aW5nPgogICAgICA8ZmVDb21wb3NpdGUgaW49ImRpZmYiIGluMj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJkaWZmSW4iLz4KICAgICAgPGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iZGlmZkluIiBtb2RlPSJtdWx0aXBseSIgcmVzdWx0PSJzaGFkZWQiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJzcGVjSW4iIGluMj0ic2hhZGVkIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazE9IjAiIGsyPSIwLjc1IiBrMz0iMSIgazQ9IjAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSB0aGluIGRhcmsgcmltIHNvIHRoZSBlZGdlcyBzdGF5IGNyaXNwIG9uIGxpZ2h0IGJhY2tncm91bmRzIHRvbyAtLT4KICAgIDxmaWx0ZXIgaWQ9InJpbSIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZXJvZGUiIHJhZGl1cz0iMC42IiByZXN1bHQ9ImluIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlQWxwaGEiIGluMj0iaW4iIG9wZXJhdG9yPSJvdXQiLz4KICAgIDwvZmlsdGVyPgogICAgPGcgaWQ9Im1hcmsiPgogICAgICA8cGF0aCBkPSJNMTI2LjA2OCAxMy41NTcyTDE5OSA1M1Y2NS41TDEyNS44NTUgMjcuMDYxN0MxMTAuMjc1IDE4Ljg3NDIgOTEuNjgyNyAxOC43OTMzIDc2LjAzMiAyNi44NDQ4TDE0LjUgNTguNUw3NS42MTcyIDg4Ljg4MkM5MS41MTA3IDk2Ljc4MjggMTEwLjI3MiA5Ni4zNjg5IDEyNS44MDIgODcuNzc0OEwxNTIuNSA3M0wxNTkuNSA2OUwxNzIuNSA3Ny41TDE2NyA4MC41TDEyNS41MzEgMTAzLjExOUMxMTAuMTQ2IDExMS41MTEgOTEuNjQ1MSAxMTEuOTE1IDc1LjkwODQgMTA0LjIwM0wwIDY3VjUyTDc1LjY2MTggMTMuMDQ1NEM5MS41MTc2IDQuODgyMDUgMTEwLjM4MSA1LjA3MzU5IDEyNi4wNjggMTMuNTU3MloiLz4KICAgICAgPHBhdGggZD0iTTE5OSA3Ny41TDEyNS42NTkgMzguNjA3M0MxMDkuNjM4IDMwLjExMTIgOTAuNDIyNCAzMC4yMjQxIDc0LjUwMjMgMzguOTA3OUwyMyA2N0wzNSA3M0w3NC4yODMxIDUyLjE0OThDOTAuMzM1NCA0My42Mjk3IDEwOS41OTcgNDMuNzU1NCAxMjUuNTM3IDUyLjQ4NDNMMTg0IDg0LjVMMTIyLjgxOSAxMTQuNzNDMTA3Ljc5OSAxMjIuMTUyIDkwLjE4NTggMTIyLjE4MiA3NS4xNDA5IDExNC44MTFMMCA3OFY5MC41TDc1LjQ1NzIgMTI4LjIyOUM5MC4zMTY3IDEzNS42NTggMTA3Ljc2OSAxMzUuODM1IDEyMi43NzYgMTI4LjcwN0wxOTkgOTIuNVY3Ny41WiIvPgogICAgPC9nPgogIDwvZGVmcz4KCiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNjaHJvbWUpIiBmaWx0ZXI9InVybCgjYmV2ZWwpIi8+CiAgPHVzZSBocmVmPSIjbWFyayIgZmlsbD0idXJsKCNzd2VlcCkiLz4KICA8dXNlIGhyZWY9IiNtYXJrIiBmaWxsPSIjMmEyZjM4IiBmaWx0ZXI9InVybCgjcmltKSIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=" alt="" width="22" height="16">Verity <span>© 2026</span></div><nav class="ft-n" aria-label="Footer"><a href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/AccessLayer-4389-macos-arm64.dmg">macOS (.dmg)</a><a href="https://github.com/madscientist-code/4389_endterm_submission/releases/download/v1.0-submission/verity-0.1.0-linux-x86_64.tar.gz">Linux (.tar.gz)</a><a href="https://github.com/madscientist-code/4389_endterm_submission/blob/main/docs/README.md">Docs</a><span style="opacity:.65">100% Local · Zero Telemetry</span></nav></footer>
+  </div>
+</section>
+<canvas id="pfx" aria-hidden="true"></canvas>
+
+<!-- if anything below fails to load, the page still shows its content -->
+<script>
+  window.__vxFallback=setTimeout(function(){
+    if(!window.__vxStarted){document.documentElement.classList.add('vx-static');document.documentElement.classList.remove('lock');}
+  },7000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.20/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.20/dist/lenis.min.js"><\/script>')</script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, loader=$('#vx-loader'), hero=$('#vx-hero');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function goStatic(){
+  window.__vxStarted=true;root.classList.add('vx-static');
+  $('#vx-gl').style.display='none';hero.classList.add('live');root.classList.remove('lock');$('.trk-copy')&&($('.trk-copy').style.opacity=1);
+}
+function webglOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!window.gsap||!webglOK()){goStatic();throw new Error('static mode')}
+
+/* ================================================================
+   Renderer / camera
+   ================================================================ */
+const canvas=$('#vx-gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',stencil:false});
+let DPR=Math.min(devicePixelRatio||1,2);
+renderer.setPixelRatio(DPR);
+renderer.setSize(innerWidth,innerHeight,false);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=0;
+renderer.setClearColor(0x010203,1);
+
+const scene=new THREE.Scene();
+const FOV=35, CAMZ=7;
+const camera=new THREE.PerspectiveCamera(FOV,innerWidth/innerHeight,.1,60);
+camera.position.set(0,0,CAMZ);
+const tanH=Math.tan(THREE.MathUtils.degToRad(FOV/2));
+
+/* ================================================================
+   Studio environment (dark room, few soft boxes) -> reflections
+   ================================================================ */
+const pmrem=new THREE.PMREMGenerator(renderer);
+function makeEnv(){
+  const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
+  const panel=(w,h,col,k,pos)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(...pos);m.lookAt(0,0,0);s.add(m)};
+  panel(8,1.6,0xffffff,7.5,[0,7,-1.5]);     // hard light above and slightly behind: crisp top edges
+  panel(1,10,0xb4c4e2,2.2,[-7,.5,2]);       // steel strip, left
+  panel(1,10,0xe9edf4,1.6,[7,-.5,2.5]);     // neutral strip, right
+  panel(.35,12,0xffffff,2.8,[0,0,8]);       // thin front kicker for the glint
+  panel(14,6,0x0b1426,1.1,[0,-7,-1]);       // cold blue bounce from below
+  return pmrem.fromScene(s,.035).texture;
+}
+scene.environment=makeEnv();
+scene.environmentIntensity=.8;
+
+/* ================================================================
+   Backdrop: deep indigo, hairline grid lit by the beam, cursor glow, landing ripple
+   ================================================================ */
+const back=new THREE.Mesh(new THREE.PlaneGeometry(44,26),new THREE.ShaderMaterial({
+  depthWrite:false,
+  uniforms:{uTime:{value:0},uGrid:{value:0},uBeam:{value:0},uPulse:{value:-1},uMouse:{value:new THREE.Vector2(0,9)},uOrigin:{value:new THREE.Vector2(0,0)}},
+  vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`
+  uniform float uTime,uGrid,uBeam,uPulse;uniform vec2 uMouse,uOrigin;varying vec3 vP;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){
+    vec2 p=vP.xy;
+    vec3 col=vec3(.0016,.0021,.0038);
+    // broad, soft wash falling from the top centre (no hard edges)
+    float w=1.5+max(0.,4.2-p.y)*.62;
+    float spill=exp(-pow(p.x/w,2.))*smoothstep(-8.,4.,p.y);
+    col+=vec3(.0062,.0086,.0165)*spill*uBeam;
+    vec2 t=(p-vec2(0.,3.))*vec2(.2,.32);
+    col+=vec3(.0052,.007,.0135)*exp(-dot(t,t))*uBeam;
+    // grid: hairline, only faintly visible where the light reaches
+    float cell=.8; vec2 q=p/cell;
+    vec2 g=abs(fract(q-.5)-.5)/fwidth(q);
+    float line=1.-min(min(g.x,g.y),1.);
+    float mask=1.-smoothstep(1.2,6.5,length(p*vec2(.55,.9)));
+    float m=exp(-dot(p-uMouse,p-uMouse)*.3);
+    float d=length(p-uOrigin);
+    float ring=uPulse<0.?0.:exp(-pow((d-uPulse*10.)/.6,2.))*(1.-uPulse);
+    float lit=.004+.022*spill*uBeam+.016*m+.14*ring;
+    col+=(h(gl_FragCoord.xy+uTime)-.5)/255.;
+    gl_FragColor=vec4(col,1.);
+  }`
+}));
+back.position.z=-4;back.renderOrder=-2;scene.add(back);
+
+/* layout grid, drawn in the 3D background (behind the coin and its pieces) and fixed to the screen */
+const gridQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({
+  depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uX:{value:new THREE.Vector4()},uY:{value:[0,0,0,0,0,0]},uMy:{value:0},uRes:{value:new THREE.Vector2(1,1)},uDpr:{value:1},uProg:{value:0},uI:{value:1},uSy:{value:0}},
+  vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`uniform vec4 uX;uniform float uY[6];uniform float uMy,uDpr,uProg,uI,uSy;uniform vec2 uRes;
+    float k(float d){return 1.-pow(1.-clamp((uProg-d)/.44,0.,1.),3.);}
+    float ln(float dist){return clamp(1.-dist,0.,1.);}
+    void main(){
+      vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y+uSy*uDpr);float W=uRes.x*uDpr,H=uRes.y*uDpr;   // page coordinates: the grid scrolls with the hero
+      float a=0.;
+      for(int i=0;i<6;i++){float y=uY[i]*uDpr;float reach=k(.04*float(i))*W*.5;
+        a=max(a,ln(abs(p.y-y))*step(abs(p.x-W*.5),reach));}
+      for(int i=0;i<4;i++){float x=uX[i]*uDpr;float reach=k(.12+.05*float(i))*H;
+        a=max(a,ln(abs(p.x-x))*step(abs(p.y-uMy*uDpr),reach));}
+      float fx=p.x/W;a*=smoothstep(0.,.14,fx)*smoothstep(1.,.86,fx);
+      a*=1.-smoothstep(H*.9,H*1.02,p.y);                        // hero only: fades out at the hero's bottom edge
+      float dots=0.;float r=1.6*uDpr;
+      for(int i=2;i<6;i++){vec2 q1=vec2(uX.y*uDpr,uY[i]*uDpr),q2=vec2(uX.z*uDpr,uY[i]*uDpr);
+        dots=max(dots,max(smoothstep(r+.8,r-.4,length(p-q1)),smoothstep(r+.8,r-.4,length(p-q2))));}
+      dots*=clamp((uProg-.7)/.3,0.,1.);
+      vec3 c=vec3(.036,.044,.072)*a+vec3(.16,.18,.24)*dots;
+      gl_FragColor=vec4(c*uI,1.);}`
+}));
+gridQuad.frustumCulled=false;gridQuad.renderOrder=-1;scene.add(gridQuad);
+
+/* ================================================================
+   Volumetric beam (two additive cones) + light source + dust
+   ================================================================ */
+const BEAM_TOP=2.75, BEAM_H=8, BEAM_Z=-1.6;
+function beamMat(color,power,k,ap){return new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  uniforms:{uO:{value:0},uTime:{value:0},uC:{value:new THREE.Color(color)},uK:{value:k},uP:{value:power},uA:{value:ap}},
+  vertexShader:`varying vec3 vN,vV,vW;varying vec2 vUv;
+    void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float uO,uTime,uK,uP,uA;uniform vec3 uC;varying vec3 vN,vV,vW;varying vec2 vUv;
+    float n(vec2 p){return sin(p.x)*sin(p.y);}
+    void main(){
+      float f=pow(abs(dot(normalize(vN),normalize(vV))),uP);
+      float along=pow(vUv.y,uA)*smoothstep(0.,.35,vUv.y);
+      float haze=.62+.38*(n(vec2(vW.x*1.7+uTime*.22,vW.y*1.1-uTime*.35))*.5+.5)*(n(vec2(vW.x*.9-uTime*.1,vW.y*.7))*.25+.75);
+      float a=f*along*haze*uO*uK;
+      a*=smoothstep(.0,.12,vUv.y);                 // fade to nothing at the open base
+      if(!(a>=0.&&a<4.))a=0.;                    // never emit invalid values
+      gl_FragColor=vec4(uC,a);
+    }`
+})}
+const beamWide=new THREE.Mesh(new THREE.CylinderGeometry(.7,4.2,BEAM_H,128,1,true),beamMat(0xc6d3ea,1.25,.042,1.35));
+const beamCore=new THREE.Mesh(new THREE.CylinderGeometry(.35,1.9,BEAM_H,128,1,true),beamMat(0xedf1f8,1.8,.026,2.6));
+[beamWide,beamCore].forEach(b=>{b.position.set(0,BEAM_TOP-BEAM_H/2,BEAM_Z);b.renderOrder=2;scene.add(b)});
+
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const r=g.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,'rgba(226,233,245,.5)');r.addColorStop(.5,'rgba(140,160,200,.1)');r.addColorStop(1,'rgba(100,120,170,0)');
+  g.fillStyle=r;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const source=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:new THREE.Color(1,1,1).multiplyScalar(.6),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0}));
+source.position.set(0,BEAM_TOP+.05,BEAM_Z);source.scale.set(4.6,1.3,1);scene.add(source);
+
+const DUST=520;
+const dGeo=new THREE.BufferGeometry();
+{const P=new Float32Array(DUST*3),S=new Float32Array(DUST);
+ for(let i=0;i<DUST;i++){const y=-3.4+Math.random()*6.2,r=(.25+(BEAM_TOP-y)*.36)*Math.sqrt(Math.random()),a=Math.random()*6.283;
+  P[i*3]=Math.cos(a)*r;P[i*3+1]=y;P[i*3+2]=BEAM_Z+Math.sin(a)*r*.9+Math.random()*1.4;S[i]=Math.random()}
+ dGeo.setAttribute('position',new THREE.BufferAttribute(P,3));dGeo.setAttribute('aS',new THREE.BufferAttribute(S,1))}
+const dust=new THREE.Points(dGeo,new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0},uO:{value:0},uPix:{value:22*DPR},uTop:{value:BEAM_TOP},uZ:{value:BEAM_Z}},
+  vertexShader:`attribute float aS;uniform float uTime,uO,uPix,uTop,uZ;varying float vA;
+    void main(){vec3 p=position;float t=uTime*(.05+.07*aS);
+      p.y=mod(p.y-t+3.4,6.2)-3.4;
+      p.x+=sin(uTime*.21+aS*40.)*.14;p.z+=cos(uTime*.17+aS*23.)*.12;
+      float R=.25+(uTop-p.y)*.36;float inside=1.-smoothstep(.55,1.05,length(vec2(p.x,(p.z-uZ)*.9))/R);
+      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+      gl_PointSize=uPix*(.35+aS*.9)/-mv.z;
+      vA=inside*uO*(.25+.75*fract(aS*7.13))*smoothstep(uTop,uTop-.9,p.y)*(.55+.45*sin(uTime*(.6+aS)+aS*40.));}`,
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);a*=a*vA;gl_FragColor=vec4(vec3(.86,.9,.97)*.6,a);}`
+}));
+dust.renderOrder=3;scene.add(dust);
+
+/* ================================================================
+   The coin
+   ================================================================ */
+const coinRoot=new THREE.Group(), tilt=new THREE.Group(), body=new THREE.Group();
+coinRoot.add(tilt);tilt.add(body);scene.add(coinRoot);
+
+// film-style surface: satin, machined metal with fine grain and hairline scratches
+function scratchTex(){const N=1024,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');
+  g.fillStyle='#6c6c6c';g.fillRect(0,0,N,N);
+  const id=g.getImageData(0,0,N,N),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*30;d[i]+=n;d[i+1]+=n;d[i+2]+=n}g.putImageData(id,0,0);
+  for(let i=0;i<1600;i++){const x=Math.random()*N,y=Math.random()*N,a=Math.random()*6.28,l=6+Math.random()*70,v=Math.random()<.5?36:170;
+    g.strokeStyle=`rgba(${v},${v},${v},.2)`;g.lineWidth=.5+Math.random()*.9;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=8;return t}
+const scratch=scratchTex();
+const metal=new THREE.MeshPhysicalMaterial({color:0xdde2ea,metalness:1,roughness:.82,roughnessMap:scratch,clearcoat:.3,clearcoatRoughness:.38});
+// rim profile (radius, height), bottom -> top so the lathe normals face out
+const pr=[[0,-.05],[.79,-.05],[.795,-.054],[.815,-.07],[.84,-.079],[.93,-.081],[.962,-.074],[.988,-.056],[1,-.034],[1,.034],[.988,.056],[.962,.074],[.93,.081],[.84,.079],[.815,.07],[.795,.054],[.79,.05],[0,.05]];
+const lathe=new THREE.LatheGeometry(pr.map(p=>new THREE.Vector2(p[0],p[1])),192);lathe.rotateX(Math.PI/2);
+body.add(new THREE.Mesh(lathe,metal));
+
+// reeded edge
+function reedTex(){const c=document.createElement('canvas');c.width=32;c.height=4;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,32,0);gr.addColorStop(0,'#000');gr.addColorStop(.5,'#fff');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,32,4);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(220,1);return t}
+const edgeMat=metal.clone();edgeMat.bumpMap=reedTex();edgeMat.bumpScale=2.4;edgeMat.roughness=.9;
+const edge=new THREE.Mesh(new THREE.CylinderGeometry(1.002,1.002,.066,440,1,true),edgeMat);edge.rotation.x=Math.PI/2;body.add(edge);
+
+// engraved field: guilloché rings + inscription ring (bump + roughness maps)
+function fieldMaps(){
+  const N=2048,R=N/2;
+  const mk=()=>{const c=document.createElement('canvas');c.width=c.height=N;return c};
+  const bump=mk(),rough=mk(),b=bump.getContext('2d'),r=rough.getContext('2d');
+  b.fillStyle='#000';b.fillRect(0,0,N,N);r.fillStyle='#6e6e6e';r.fillRect(0,0,N,N);
+  [b,r].forEach(g=>{g.translate(R,R);g.scale(N/1024,N/1024)});
+  [402,486].forEach(k=>{[b,r].forEach((g,i)=>{g.beginPath();g.arc(0,0,k,0,7);g.strokeStyle=i?'#3c3c3c':'#fff';g.lineWidth=3;g.stroke()})});
+  const txt='VERITY  ·  ACCESS LAYER FOR AI AND ETHEREUM WALLETS  ·  ';
+  const s=(txt+txt).split('');const step=Math.PI*2/s.length;
+  [b,r].forEach((g,i)=>{g.save();g.font='500 30px "Geist Mono", ui-monospace, monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle=i?'#303030':'#fff';
+    s.forEach((ch,j)=>{g.save();g.rotate(j*step);g.fillText(ch,0,-444);g.restore()});g.restore()});
+  const T=c=>{const t=new THREE.CanvasTexture(c);t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t};
+  return {bump:T(bump),rough:T(rough)};
+}
+
+const logoMat=new THREE.MeshPhysicalMaterial({color:0xf1f3f7,metalness:1,roughness:.62,roughnessMap:scratch,clearcoat:.8,clearcoatRoughness:.12});
+const ETH_SVG=`<svg viewBox="0 0 256 417"><path d="M127.9 0L125.1 9.5v275.7l2.8 2.8 127.9-75.6z"/><path d="M127.9 0L0 212.3l127.9 75.6V154.2z"/><path d="M127.9 312.2l-1.6 1.9v98.2l1.6 4.6L256 236.6z"/><path d="M127.9 416.9V312.2L0 236.6z"/></svg>`;
+const LOGO_SVG=`<svg viewBox="0 0 199 140"><path d="M126.068 13.5572L199 53V65.5L125.855 27.0617C110.275 18.8742 91.6827 18.7933 76.032 26.8448L14.5 58.5L75.6172 88.882C91.5107 96.7828 110.272 96.3689 125.802 87.7748L152.5 73L159.5 69L172.5 77.5L167 80.5L125.531 103.119C110.146 111.511 91.6451 111.915 75.9084 104.203L0 67V52L75.6618 13.0454C91.5176 4.88205 110.381 5.07359 126.068 13.5572Z"/><path d="M199 77.5L125.659 38.6073C109.638 30.1112 90.4224 30.2241 74.5023 38.9079L23 67L35 73L74.2831 52.1498C90.3354 43.6297 109.597 43.7554 125.537 52.4843L184 84.5L122.819 114.73C107.799 122.152 90.1858 122.182 75.1409 114.811L0 78V90.5L75.4572 128.229C90.3167 135.658 107.769 135.835 122.776 128.707L199 92.5V77.5Z"/></svg>`;
+function ethGeo(){
+  const data=new SVGLoader().parse(ETH_SVG),shapes=[];data.paths.forEach(p=>shapes.push(...SVGLoader.createShapes(p)));
+  const k=.0021,g=new THREE.ExtrudeGeometry(shapes,{depth:.026/k,bevelEnabled:true,bevelThickness:1.6,bevelSize:1,bevelSegments:3,curveSegments:6});
+  g.translate(-128,-208.5,0);g.applyMatrix4(new THREE.Matrix4().makeScale(k,-k,-k));return g;
+}
+let backVerity=null,backEth=null,shackle=null;
+function logoGeo(){
+  const data=new SVGLoader().parse(LOGO_SVG);const shapes=[];data.paths.forEach(p=>shapes.push(...SVGLoader.createShapes(p)));
+  const K=.82/199,D=.028,g=new THREE.ExtrudeGeometry(shapes,{depth:D/K,bevelEnabled:true,bevelThickness:1.1,bevelSize:.7,bevelSegments:4,curveSegments:28});
+  g.translate(-99.5,-70.5,0);
+  // flip y (svg is y-down) and z together so winding stays correct; front cap ends up facing +z
+  g.applyMatrix4(new THREE.Matrix4().makeScale(K,-K,-K));
+  return g;
+}
+
+let fieldReady=false;
+async function buildFace(){
+  try{await document.fonts.load('500 30px "Geist Mono"')}catch(e){}
+  const maps=fieldMaps();
+  const fieldMat=new THREE.MeshPhysicalMaterial({color:0xa3aab8,metalness:1,roughness:1.05,roughnessMap:maps.rough,bumpMap:maps.bump,bumpScale:1.7,clearcoat:.18,clearcoatRoughness:.42});
+  const lg=logoGeo();
+  [1,-1].forEach(side=>{
+    const face=new THREE.Group();
+    const disc=new THREE.Mesh(new THREE.CircleGeometry(.792,160),fieldMat);disc.position.z=.0505;face.add(disc);
+    const logo=new THREE.Mesh(lg,logoMat);logo.position.z=.0505+.03;face.add(logo);
+    if(side<0){face.rotation.y=Math.PI;backVerity=logo;backEth=new THREE.Mesh(ethGeo(),logoMat);backEth.position.z=.0505+.028;face.add(backEth);logo.visible=false;
+      // padlock relief extruded out of the face: framed body with a brushed panel, keyhole escutcheon, rivets, polished shackle and collars
+      const rr=(w,h,r,cx,cy,sh=new THREE.Shape())=>{const x=cx-w/2,y=cy-h/2;sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);return sh};
+      const brushed=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,256,256);
+        for(let i=0;i<900;i++){const y=Math.random()*256,v=110+Math.random()*60|0;g.strokeStyle=`rgba(${v},${v},${v},.35)`;g.lineWidth=Math.random()*1.2+.3;g.beginPath();g.moveTo(0,y);g.lineTo(256,y+(Math.random()-.5)*2);g.stroke()}
+        const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t})();
+      const mBody=new THREE.MeshPhysicalMaterial({color:0xb4bac6,metalness:1,roughness:.4,roughnessMap:scratch,clearcoat:.35,clearcoatRoughness:.3});
+      const mPanel=new THREE.MeshPhysicalMaterial({color:0x8e95a3,metalness:1,roughness:.5,bumpMap:brushed,bumpScale:.6,clearcoat:.15,clearcoatRoughness:.5});
+      const mPol=new THREE.MeshPhysicalMaterial({color:0xeef1f6,metalness:1,roughness:.14,clearcoat:1,clearcoatRoughness:.06});
+      const mHole=new THREE.MeshBasicMaterial({color:0x040506});
+      const X=(shape,o)=>new THREE.ExtrudeGeometry(shape,{bevelEnabled:true,curveSegments:36,bevelSegments:4,...o});
+      shackle=new THREE.Group();const add=(g,m,z=0,x=0,y=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);shackle.add(o);return o};
+      // soft contact shadow so it sits on the face
+      const sc=document.createElement('canvas');sc.width=sc.height=128;{const g=sc.getContext('2d'),gr=g.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.75)');gr.addColorStop(.6,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
+      const shad=add(new THREE.PlaneGeometry(.86,.78),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}),.002,.025,-.1);
+      // body slab with a rounded edge
+      add(X(rr(.56,.43,.08,0,-.13),{depth:.026,bevelThickness:.014,bevelSize:.012}),mBody,.012);
+      // raised polished frame and recessed brushed panel
+      const fr=rr(.5,.37,.06,0,-.13);fr.holes.push(rr(.43,.3,.04,0,-.13,new THREE.Path()));
+      add(X(fr,{depth:.012,bevelThickness:.004,bevelSize:.004,bevelSegments:2}),mPol,.052);
+      add(X(rr(.43,.3,.04,0,-.13),{depth:.004,bevelThickness:.002,bevelSize:.002,bevelSegments:1}),mPanel,.052);
+      // keyhole escutcheon with a cut-through keyhole over a dark cavity
+      const esc=new THREE.Shape();esc.absarc(0,-.1,.068,0,Math.PI*2,false);
+      const kh=new THREE.Path();kh.absarc(0,-.088,.024,-1.2,Math.PI+1.2,false);kh.lineTo(-.016,-.165);kh.lineTo(.016,-.165);kh.closePath();esc.holes.push(kh);
+      add(X(esc,{depth:.01,bevelThickness:.005,bevelSize:.005,bevelSegments:3}),mPol,.058);
+      const cav=new THREE.Shape();cav.absarc(0,-.088,.03,-1.2,Math.PI+1.2,false);cav.lineTo(-.022,-.17);cav.lineTo(.022,-.17);cav.closePath();
+      add(new THREE.ShapeGeometry(cav,24),mHole,.0592);
+      // rivets
+      const rv=new THREE.SphereGeometry(.015,20,12,0,Math.PI*2,0,Math.PI/2);rv.rotateX(Math.PI/2);rv.scale(1,1,.55);
+      [[-.215,.02],[.215,.02],[-.215,-.28],[.215,-.28]].forEach(([x,y])=>add(rv,mPol,.064,x,y));
+      // shackle (thick rounded bevel so it reads as a round bar) and the collars it slides into
+      // a real padlock shackle: one round bar, hinged on its long left leg (which never leaves the body);
+      // only the short right leg lifts out. Built in the hinge's own frame, so swinging it turns the left leg in place.
+      const RC=.147,BR=.029,L=.1,LONG=.2,AZ=.021;            // centreline radius, bar radius, leg height, extra hidden length, bar depth
+      class Arc3 extends THREE.Curve{getPoint(t,o=new THREE.Vector3()){const a=Math.PI*(1-t);return o.set(RC+RC*Math.cos(a),L+RC*Math.sin(a),0)}}
+      const path=new THREE.CurvePath();
+      path.add(new THREE.LineCurve3(new THREE.Vector3(0,-.04-LONG,0),new THREE.Vector3(0,L,0)));
+      path.add(new Arc3());
+      path.add(new THREE.LineCurve3(new THREE.Vector3(2*RC,L,0),new THREE.Vector3(2*RC,-.04,0)));
+      const arm=new THREE.Group();arm.position.set(-RC,.085,AZ);
+      arm.add(new THREE.Mesh(new THREE.TubeGeometry(path,220,BR,28,false),mPol));
+      const tip=new THREE.Mesh(new THREE.SphereGeometry(BR,28,14),mPol);tip.position.set(2*RC,-.04,0);arm.add(tip);   // rounded end of the free leg
+      shackle.add(arm);
+      // round sleeves where the legs enter the body, centred on each leg
+      const sleeve=new THREE.CylinderGeometry(.041,.043,.034,40);
+      [-1,1].forEach(sd=>add(sleeve,mBody,AZ,sd*RC,.104));
+      shackle.userData.arm=arm;shackle.userData.shad=shad;shackle.position.z=.0505;shackle.visible=false;face.add(shackle)}
+    body.add(face);
+  });
+  buildRain(fieldMat,lg);
+  fieldReady=true;
+}
+
+/* ---------- coin rain: a shower of smaller coins tumbling through the light ahead of the hero ---------- */
+const RAIN_N=46, rain=[];let rainMeshes=[];
+function buildRain(fieldMat,lg){
+  const bodyG=new THREE.LatheGeometry(pr.map(p=>new THREE.Vector2(p[0],p[1])),96);bodyG.rotateX(Math.PI/2);
+  const discF=new THREE.CircleGeometry(.792,96);discF.translate(0,0,.0505);
+  const discB=discF.clone();discB.rotateY(Math.PI);
+  const logoF=lg.clone();logoF.translate(0,0,.0805);
+  const logoB=ethGeo();logoB.translate(0,0,.0785);logoB.rotateY(Math.PI);   // falling coins: Ethereum on the back too
+  const edgeG=new THREE.CylinderGeometry(1.002,1.002,.066,160,1,true);edgeG.rotateX(Math.PI/2);
+  const geos=[bodyG,edgeG,mergeGeometries([discF,discB]),mergeGeometries([logoF,logoB])];
+  const mats=[metal,edgeMat,fieldMat,logoMat];
+  rainMeshes=geos.map((g,i)=>{const m=new THREE.InstancedMesh(g,mats[i],RAIN_N);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.visible=false;scene.add(m);return m});
+  const col=new THREE.Color();
+  for(let i=0;i<RAIN_N;i++){
+    const z=-3.2+Math.random()*4.6;           // depth: far coins small and dim, a few close ones big and fast
+    const near=(z+3.2)/4.6;
+    let u=Math.random()*2-1; if(Math.abs(u)<.16)u=Math.sign(u||1)*(.16+Math.random()*.2); // keep the centre lane mostly for the hero
+    const ax=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
+    const ax2=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
+    rain.push({u,z,sc:.13+Math.random()*.12+near*.06,t0:Math.pow(Math.random(),1.4)*1.05,v0:.6+Math.random()*1.6,ax,ax2,
+      w:(1.6+Math.random()*3.2)*(Math.random()<.5?-1:1),spin:(1+Math.random()*2.6)*(Math.random()<.5?-1:1),ph:Math.random()*6.28,
+      vx:(u>0?1:-1)*(.08+Math.random()*.35)+(Math.random()-.5)*.2,vz:(Math.random()-.5)*.5,
+      fa:.06+Math.random()*.2,ff:1.6+Math.random()*2.6,g:3.2+Math.random()*1.8});
+    const v=(.22+.78*Math.pow(near,1.3))*(.9+Math.random()*.14);col.setRGB(v*(.97+Math.random()*.05),v,v*(1+Math.random()*.06));
+    rainMeshes.forEach(m=>m.setColorAt(i,col));
+  }
+  rainMeshes.forEach(m=>{m.instanceColor.needsUpdate=true});
+}
+const _d=new THREE.Object3D(),_q=new THREE.Quaternion(),_zAxis=new THREE.Vector3(0,0,1);
+function updateRain(T){
+  if(!rainMeshes.length)return;
+  const on=T>0&&T<3.4;rainMeshes.forEach(m=>m.visible=on);if(!on)return;
+  for(let i=0;i<RAIN_N;i++){
+    const d=rain[i],dt=T-d.t0,depth=CAMZ-d.z,hh=depth*tanH,hw=hh*camera.aspect,top=hh+d.sc*1.4;
+    // falls with drag (eases toward a terminal speed), drifts sideways and flutters like a real coin
+    const y=top-d.v0*dt-d.g*(dt*dt)/(1+dt*.9);
+    if(dt<0||y<-top){_d.scale.setScalar(0)}
+    else{
+      const fl=Math.sin(dt*d.ff+d.ph)*d.fa;
+      _d.position.set(d.u*hw*.96+d.vx*dt+fl,y,d.z+d.vz*dt+Math.cos(dt*d.ff*.7+d.ph)*d.fa*.5);
+      _d.quaternion.setFromAxisAngle(d.ax,d.ph+d.w*dt);                       // tumble
+      _q.setFromAxisAngle(d.ax2,Math.sin(dt*d.ff+d.ph)*.6);_d.quaternion.multiply(_q); // wobble
+      _q.setFromAxisAngle(_zAxis,d.spin*dt);_d.quaternion.multiply(_q);           // spin on its own axis
+      _d.scale.setScalar(d.sc);
+    }
+    _d.updateMatrix();rainMeshes.forEach(m=>m.setMatrixAt(i,_d.matrix));
+  }
+  rainMeshes.forEach(m=>{m.instanceMatrix.needsUpdate=true});
+}
+
+/* ---------- the track (next section): slats laid side by side, their tops form the rail ---------- */
+const TR={top:-7.2,R:1,x0:-3.2,x1:2.8,pitch:.34,rise:0,ped:.3,span:3};
+// every plate sits a little higher than the one before it: a fine staircase climbing along the rail
+const stepH=x=>TR.rise*Math.round(x/TR.pitch);
+// the coin rides the climb, sitting on the raised plate under it
+const coinH=x=>TR.rise*(x/TR.pitch);
+const trackG=new THREE.Group();scene.add(trackG);
+// the beam runs away from the camera to the right and climbs gently
+trackG.rotation.set(0,.5,.03,'YZX');trackG.updateMatrixWorld(true);
+{
+  // plates are ~3.75x taller than before, so their bottoms sit far below the frame; the box is built tall so the
+  // rounded top edge keeps exactly its old proportions under the same y-scale
+  const N=170,SK=3.75,geo=new RoundedBoxGeometry(1,SK,1,2,.06);trackG.userData.SK=SK;
+  const slatMat=new THREE.MeshPhysicalMaterial({color:0xa7aeba,metalness:1,roughness:.86,roughnessMap:scratch,clearcoat:.15,clearcoatRoughness:.5,envMapIntensity:.22});
+  const im=new THREE.InstancedMesh(geo,slatMat,N),d=new THREE.Object3D();im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;   // its bounds were computed once at load; the endless rail moves far past them
+  const SL=trackG.userData.slats=[];trackG.userData.im=im;
+  for(let i=0;i<N;i++){
+    const x=(i-N/2)*TR.pitch,h=2.4+Math.random()*.25,jit=(Math.random()-.5)*.012;
+    d.position.set(x,TR.top+stepH(x)+jit-h*SK/2,0);d.scale.set(TR.pitch-.04,h,.92+Math.random()*.04);d.rotation.set(0,0,0);d.updateMatrix();im.setMatrixAt(i,d.matrix);
+    const v=.88+Math.random()*.14;im.setColorAt(i,new THREE.Color(v,v,v*1.02));SL.push({x,h,jit,dz:d.scale.z,v,dip:0});
+  }
+  im.instanceColor.needsUpdate=true;trackG.add(im);
+  // a thin dark spine under the slats so gaps read as depth, not holes
+  const spine=new THREE.Mesh(new THREE.BoxGeometry(N*TR.pitch,1.6,.5),new THREE.MeshStandardMaterial({color:0x05070c,roughness:.9,metalness:.2}));
+  spine.position.set(0,TR.top-5.6,0);spine.scale.y=6.2;trackG.add(spine);trackG.userData.spine=spine;
+}
+
+const _sd=new THREE.Object3D(),_sc=new THREE.Color();
+const RIPPLE={t:0,idx:-1e9,h:[]};
+const STEP={base:0,ph:0,W:1.6};
+function rippleIdxAt(T){const H=RIPPLE.h;for(let i=H.length-1;i>=0;i--)if(H[i].t<=T)return H[i].i;return H.length?H[0].i:RIPPLE.idx}
+function pressSlats(cx,k,dt){
+  const im=trackG.userData.im,SL=trackG.userData.slats;let under=0,best=1e9;
+  const Lw=SL.length*TR.pitch;trackG.userData.spine.position.x=cx;
+  for(let i=0;i<SL.length;i++){
+    const s=SL[i];if(s.x0===undefined)s.x0=s.x;
+    s.x=cx-Lw/2+(((s.x0-cx+Lw/2)%Lw)+Lw)%Lw;                        // endless rail: plates recycle ahead of the coin
+    // one smooth sine hump (raised cosine) centred on the coin: each plate rises and falls along a sine curve as the coin passes
+    const d=(s.x-cx)/.5,u=(s.x-cx)/(TR.pitch*4),target=Math.abs(u)<1?k*TR.ped*.5*(1+Math.cos(Math.PI*u)):0;
+    s.dip+=(target-s.dip)*(1-Math.exp(-dt*30));                       // tracks the wave closely; only softens hitches
+    const ad=Math.abs(s.x-cx);if(ad<best){best=ad;under=s.dip}
+    _sd.position.set(s.x,TR.top+stepH(s.x)+s.jit+s.dip-s.h*trackG.userData.SK/2,0);_sd.scale.set(TR.pitch-.04,s.h,s.dz);_sd.updateMatrix();im.setMatrixAt(i,_sd.matrix);
+    const pool=Math.exp(-d*d*.18)*k*.45,g=1+s.dip*1.4+pool;_sc.setRGB(s.v*g,s.v*g,s.v*1.02*g);im.setColorAt(i,_sc);
+  }
+  im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;
+  return under;
+}
+const LAND={v:0};let _lastT=0,autoD=0,railD=0,lastB=-1;const _qr=new THREE.Quaternion(),_zR=new THREE.Vector3(0,0,1);
+
+
+/* ---------- ripple of LED dots (same flicker as the title) that spreads behind the coin in the privacy section ---------- */
+// shared glyph atlas: 0-F (cipher text) then "verity" (plain text), 8x4 cells of 64px
+const GLYPHS='0123456789ABCDEFverity';
+const glyphTex=(()=>{
+  const cv=document.createElement('canvas');cv.width=512;cv.height=256;const g=cv.getContext('2d');
+  const draw=()=>{g.clearRect(0,0,512,256);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='500 46px "Geist Mono", ui-monospace, monospace';
+    GLYPHS.split('').forEach((ch,i)=>g.fillText(ch,(i%8)*64+32,Math.floor(i/8)*64+35))};
+  draw();const tx=new THREE.CanvasTexture(cv);tx.anisotropy=4;
+  document.fonts&&document.fonts.load('500 46px "Geist Mono"').then(()=>{draw();tx.needsUpdate=true}).catch(()=>{});
+  return tx})();
+const GLSL_GLYPH=`float glyph(sampler2D t,float gi,vec2 uv){return texture2D(t,vec2((mod(gi,8.)+uv.x)/8.,1.-(floor(gi/8.)+uv.y)/4.)).a;}`;
+// encryption wave behind the coin, drawn as a crisp LED micro-dot panel in screen space:
+// dot-matrix characters (plain "verity" on the crest, scrambling cipher in its wake), cloud-lit, blocks stuttering on
+const FONT_ROWS=['.###...#...###.####....#.#####..##.#####.###..###..###.####..###.####.##########.................#...#........','#...#.##..#...#....#..##.#.....#.......##...##...##...##...##...##...##....#.........................#........','#..##..#......#....#.#.#.####.#.......#.#...##...##...##...##....#...##....#....#...#.###.#.##..##..###..#...#','#.#.#..#.....#..###.#..#.....#####...#...###..#############.#....#...#####.####.#...##...###..#..#...#...#...#','##..#..#....#......######....##...#.#...#...#....##...##...##....#...##....#....#...#######......#...#....####','#...#..#...#.......#...#.#...##...#.#...#...#...#.#...##...##...##...##....#.....#.#.#....#......#...#..#....#','.###..###.#########....#..###..###..#....###..##..#...#####..###.####.######......#...###.#.....###...##..###.'];
+const FONT57=(()=>{const R=FONT_ROWS,d=new Uint8Array(110*7*4);
+  for(let y=0;y<7;y++)for(let x=0;x<110;x++){const v=R[y][x]==='#'?255:0,i=(y*110+x)*4;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}
+  const t=new THREE.DataTexture(d,110,7,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
+const GLSL_NOISE=`float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){return .55*vn(p)+.3*vn(p*2.07+3.1)+.15*vn(p*4.13+7.7);}`;
+const ripple=(()=>{
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,
+    uniforms:{uT:{value:0},uR1:{value:0},uA1:{value:0},uR2:{value:0},uA2:{value:0},uS:{value:100},uC:{value:new THREE.Vector2()},uP:{value:3*DPR},uFont:{value:FONT57}},
+    vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
+    fragmentShader:`uniform float uT,uR1,uA1,uR2,uA2,uS,uP;uniform vec2 uC;uniform sampler2D uFont;
+      ${GLSL_NOISE}
+      void main(){
+        vec2 g=floor(gl_FragCoord.xy/uP),f=fract(gl_FragCoord.xy/uP)-.5;
+        float dotm=smoothstep(.4,.24,length(f));                                   // round micro dot
+        vec2 gc=(g+.5)*uP-uC;float d=length(gc)/uS;
+        float inner=smoothstep(.98,1.3,d),fade=smoothstep(3.3,1.9,d)*smoothstep(uC.x*.3,uC.x*.62,gl_FragCoord.x);   // keep clear of the copy
+        float x1=d-uR1,x2=d-uR2;
+        float F=max(exp(-x1*x1/.09)*uA1,exp(-x2*x2/.07)*uA2*.6)*inner;             // crest: plain text
+        float B=max((x1<0.?exp(x1/.45):0.)*uA1,(x2<0.?exp(x2/.45):0.)*uA2*.6)*inner*(1.-F)*.8;   // wake: cipher
+        float G=max(F,B)*fade;
+        vec2 cc=floor(g/vec2(6.,8.)),lc=g-cc*vec2(6.,8.);
+        float bh=h(cc),edge=G*1.35-bh*.75;                                          // blocks switch on in a noisy order
+        float on=step(0.,edge);if(edge<.14)on*=step(.3,h(cc+floor(uT*16.)));       // ...and stutter while they do
+        float cl=fbm(gc/uS*1.15+vec2(uT*.12,-uT*.08));                               // drifting cloud light
+        float gi;bool plain=F>=B;
+        if(plain){float k=mod(cc.x+cc.y*3.,7.);gi=k>5.5?-1.:16.+k;}
+        else gi=floor(h(cc+floor(uT*(5.+16.*B)+bh*9.))*16.);
+        float lit=0.;
+        if(gi>=0.&&lc.x<5.&&lc.y>=1.)lit=texture2D(uFont,vec2((gi*5.+lc.x+.5)/110.,(7.-lc.y+.5)/7.)).r;
+        float lvl=.62*on*clamp(G*1.5,0.,1.)*(lit*(.5+.75*cl)+(1.-lit)*.1*(.5+.8*cl));
+        float field=.04*fade*max(uA1,uA2)*(.4+.6*vn(g*.37));                        // faint panel dots around
+        float a=dotm*(lvl+field)+on*G*.018*(.4+cl);                                 // + soft halo for the glow
+        vec3 col=lit>.5?(plain?vec3(.58,.64,.76):vec3(.42,.48,.62)):vec3(.3,.35,.45);
+        gl_FragColor=vec4(col,min(a,1.));}`}));
+  m.renderOrder=-1;
+  m.frustumCulled=false;m.visible=false;scene.add(m);return m})();
+
+/* ---------- lights ---------- */
+const key=new THREE.SpotLight(0xf3f6ff,62,0,.38,1,1.6);key.position.set(0,6.5,1.8);key.target=coinRoot;scene.add(key);
+const rim=new THREE.DirectionalLight(0x8aa4d6,1.5);rim.position.set(-4,1.5,-3);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffffff,.35);fill.position.set(2,-1,5);scene.add(fill);
+
+/* ================================================================
+   Post: bloom -> tonemap -> grain / vignette / chromatic fringe
+   ================================================================ */
+// MSAA on every post target is expensive; at retina density the pixels already smooth the edges
+const rt=new THREE.WebGLRenderTarget(innerWidth*DPR,innerHeight*DPR,{type:THREE.HalfFloatType,samples:DPR>=1.75?0:4});
+const composer=new EffectComposer(renderer,rt);
+composer.setPixelRatio(DPR);composer.setSize(innerWidth,innerHeight);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.34,.95,.88);
+const sanitize=new ShaderPass({uniforms:{tDiffuse:{value:null}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;varying vec2 vUv;
+    void main(){vec4 c=texture2D(tDiffuse,vUv);vec3 v=c.rgb;
+      bool bad=!(v.r==v.r&&v.g==v.g&&v.b==v.b)||any(greaterThan(abs(v),vec3(6e4)));
+      if(bad){vec2 px=vec2(dFdx(vUv.x),dFdy(vUv.y));vec3 a=texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb,b=texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb;
+        a=(a==a&&all(lessThan(abs(a),vec3(6e4))))?a:vec3(0.);b=(b==b&&all(lessThan(abs(b),vec3(6e4))))?b:vec3(0.);v=(a+b)*.5;}
+      gl_FragColor=vec4(min(v,vec3(48.)),1.);}`});
+composer.addPass(sanitize);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const finish=new ShaderPass({
+  uniforms:{tDiffuse:{value:null},uTime:{value:0},uCA:{value:0},uGrain:{value:.05},uVig:{value:1},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},
+    uMode:{value:0},uGlitch:{value:0},uFx:{value:0},uCoin:{value:new THREE.Vector3(.5,.5,.2)},uAsp:{value:innerWidth/innerHeight}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float uTime,uCA,uGrain,uVig,uMode,uGlitch,uFx,uAsp;uniform vec2 uRes;uniform vec3 uCoin;varying vec2 vUv;
+    float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    void main(){
+      vec2 uv=vUv;
+      vec2 c=uv-.5;float rr=dot(c,c);vec2 o=c*uCA*(.4+rr*3.);
+      vec3 col=vec3(texture2D(tDiffuse,uv+o).r,texture2D(tDiffuse,uv).g,texture2D(tDiffuse,uv-o).b);
+      // film grade: gentle S-curve, cold steel in the shadows, clean neutral highlights
+      float L=dot(col,vec3(.2126,.7152,.0722));
+      col=mix(col,col*col*(3.-2.*col),.22);
+      col+=vec3(-.003,.002,.008)*(1.-smoothstep(0.,.35,L));
+      col=mix(col,vec3(L),.12*smoothstep(.55,1.,L));
+      col*=mix(1.,smoothstep(.8,.02,rr*1.45),uVig*.95);
+      float n=h(floor(vUv*uRes)+fract(uTime*7.)*91.);
+      col+=(n-.5)*uGrain*(1.-dot(col,vec3(.3))*.6);
+      gl_FragColor=vec4(col,1.);}`
+});
+composer.addPass(finish);
+
+/* ================================================================
+   Layout helpers: where the coin parks (the .vx-emblem slot)
+   ================================================================ */
+const emb={x:0,y:.7,s:.3};
+let heroS=.9;
+function measure(){
+  const r=$('.vx-emblem').getBoundingClientRect(),aspect=innerWidth/innerHeight,hh=CAMZ*tanH,hw=hh*aspect;
+  emb.x=((r.left+r.width/2)/innerWidth*2-1)*hw;
+  emb.y=-((r.top+scrollY+r.height/2)/innerHeight*2-1)*hh;
+  emb.s=r.width*hh/innerHeight*.98;
+  heroS=Math.min(.9,hw*.62);
+  back.material.uniforms.uOrigin.value.set(0,.12*(1+4/CAMZ)); // landing point projected on the back wall
+}
+function setDPR(pr){
+  DPR=pr;renderer.setPixelRatio(pr);composer.setPixelRatio(pr);composer.setSize(innerWidth,innerHeight);
+  dust.material.uniforms.uPix.value=22*pr;dotPts.material.uniforms.uPx.value=pr;layoutGrid();
+}
+// render resolution = screen density x zoom (browser zoom and pinch zoom both count) x a quality factor,
+// capped by a pixel budget so a big zoomed window can't stall the GPU
+let QF=1;
+function wantDPR(){
+  const z=(devicePixelRatio||1)*((window.visualViewport&&visualViewport.scale)||1);
+  const budget=Math.sqrt(11e6/Math.max(1,innerWidth*innerHeight));
+  return Math.max(1,Math.min(3,budget,z*QF));
+}
+function applyDPR(){const d=wantDPR();if(Math.abs(d-DPR)>.04)setDPR(d)}
+// frame-time watchdog with hysteresis: drop quality while frames run long, bring it back once they're fast again
+const perf={ema:0,n:0,cool:0};
+function watchFrames(dt){
+  if(dt<=0||dt>.25)return;                                   // tab switches and one-off hitches don't count
+  perf.n++;perf.ema=perf.n<10?dt:perf.ema+(dt-perf.ema)*.06;
+  if(perf.cool>0){perf.cool-=dt;return}
+  if(perf.n<40)return;
+  if(perf.ema>1/45&&QF>.5){QF=Math.max(.5,QF-.125);applyDPR();perf.cool=1.2;perf.ema=1/60}
+  else if(perf.ema<1/57&&QF<1){QF=Math.min(1,QF+.125);applyDPR();perf.cool=2.5;perf.ema=1/60}
+}
+let _zd;const onZoom=()=>{clearTimeout(_zd);_zd=setTimeout(applyDPR,180)};
+addEventListener('resize',onZoom);if(window.visualViewport)visualViewport.addEventListener('resize',onZoom);
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);composer.setSize(w,h);bloom.resolution.set(w,h);
+  finish.uniforms.uRes.value.set(w,h);finish.uniforms.uAsp.value=w/h;layoutGrid();
+  measure();
+}
+addEventListener('resize',resize);
+let _rd;addEventListener('resize',()=>{clearTimeout(_rd);_rd=setTimeout(()=>{buildDots();layoutGrid();lastDot=-1},150)});
+
+/* pointer -> world position on the back wall, smoothed */
+const ptrT={x:0,y:0},ptr={x:0,y:0};
+addEventListener('pointermove',e=>{ptrT.x=e.clientX/innerWidth*2-1;ptrT.y=-(e.clientY/innerHeight*2-1)},{passive:true});
+
+/* ================================================================
+   Title reveal: the word is built from a grid of glowing LED dots that switch on in
+   flickering blocks from the centre outward, then the solid lettering takes over
+   ================================================================ */
+const word=$('.vx-word'),dotsCv=document.createElement('canvas');dotsCv.id='vx-dots';dotsCv.setAttribute('aria-hidden','true');word.appendChild(dotsCv);
+const dctx=dotsCv.getContext('2d');
+let dots=null;
+function buildDots(){
+  const r=word.getBoundingClientRect();if(!r.width)return;
+  const pad=24,W=Math.ceil(r.width+pad*2),H=Math.ceil(r.height+pad*2),d=Math.min(devicePixelRatio||1,2);
+  Object.assign(dotsCv.style,{left:-pad+'px',top:-pad+'px',width:W+'px',height:H+'px'});
+  dotsCv.width=W*d;dotsCv.height=H*d;
+  const m=document.createElement('canvas');m.width=W;m.height=H;const g=m.getContext('2d');
+  const cs=getComputedStyle(word),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*.92;
+  g.font=`400 ${fs}px "Michroma"`;g.fillStyle='#fff';g.textBaseline='alphabetic';
+  const mt=g.measureText('VERITY'),asc=mt.fontBoundingBoxAscent||fs*.9,desc=mt.fontBoundingBoxDescent||fs*.25;
+  $$('.vx-word span').forEach(sp=>{const sr=sp.getBoundingClientRect(),pl=parseFloat(getComputedStyle(sp).paddingLeft)||0;
+    g.fillText(sp.textContent,sr.left-r.left+pad+pl,sr.top-r.top+pad+(lh-(asc+desc))/2+asc)});
+  const img=g.getImageData(0,0,W,H).data;
+  const P=Math.max(3,Math.round(fs/56)),B=P*4,cx=W/2,cy=H*.55,blocks=new Map(),list=[];
+  for(let y=P/2;y<H;y+=P)for(let x=P/2;x<W;x+=P){
+    if(img[((y|0)*W+(x|0))*4+3]<110)continue;
+    const bx=Math.floor(x/B),by=Math.floor(y/B),k=bx*4096+by;
+    let b=blocks.get(k);
+    if(!b){const dx=(bx*B+B/2-cx)/W,dy=(by*B+B/2-cy)/H*.4;b=[Math.hypot(dx,dy)*1.75+Math.random()*.32,Math.random()*100,.35+Math.random()*.65];blocks.set(k,b)}
+    list.push(x,y,b[0],b[1],b[2],y/H);
+  }
+  dots={list:new Float32Array(list),W,H,d,P};
+}
+const fr=x=>x-Math.floor(x),DOT_COL=new Map();
+function drawDots(T,fade){
+  if(!dots)return;
+  dctx.setTransform(dots.d,0,0,dots.d,0,0);dctx.clearRect(0,0,dots.W,dots.H);
+  if(T<=0||fade>=1)return;
+  const L=dots.list,sz=dots.P*.5,h=sz/2;let lastFs='';
+  for(let i=0;i<L.length;i+=6){
+    const lt=T-L[i+2];if(lt<0)continue;
+    let a=Math.min(1,lt/.08);
+    if(lt<.55&&fr(Math.sin((Math.floor(lt*26)+L[i+3])*12.9898)*43758.5453)<.42)a*=.12; // blocks stutter on, like a display warming up
+    const k=Math.min(1,lt/.9);
+    const sw=Math.exp(-Math.pow((L[i]/dots.W-(T-.55)*1.4)*5,2));   // a bright band sweeps left to right as it settles
+    a*=Math.min(1,L[i+4]*(.4+.6*k)+sw*.9)*(1-fade*(1-sw*.6));
+    if(a<.015)continue;
+    const ck=(Math.round(k*12)*13+Math.round(L[i+5]*12))*21+Math.round(a*20);
+    let fs=DOT_COL.get(ck);
+    if(!fs){const kk=Math.round(k*12)/12,v=Math.round(L[i+5]*12)/12;fs=`rgba(${150+90*kk-v*40|0},${162+82*kk-v*38|0},${200+48*kk-v*20|0},${(Math.round(a*20)/20).toFixed(2)})`;DOT_COL.set(ck,fs)}
+    if(fs!==lastFs){dctx.fillStyle=fs;lastFs=fs}
+    dctx.fillRect(L[i]-h,L[i+1]-h,sz,sz);
+  }
+}
+let lastDot=-1;
+
+/* ================================================================
+   Layout grid (SVG): columns hug the title block, rows sit on content edges
+   ================================================================ */
+const gridEl=$('#vx-grid'),NS='http://www.w3.org/2000/svg';
+let gridLines=[];
+// an element's box without any transform on it (the intro slides the tagline in; the grid must use where it ends up)
+function restRect(el){const r=el.getBoundingClientRect(),t=getComputedStyle(el).transform;let ty=0;
+  if(t&&t!=='none'){try{ty=new DOMMatrixReadOnly(t).m42}catch(e){}}
+  return {top:r.top-ty,bottom:r.bottom-ty,left:r.left,right:r.right,width:r.width,height:r.height}}
+// vertical middle of a text block's visible letters: cap top of the first line to the baseline of the last,
+// from the font's own metrics, so the result is right for whichever font actually loaded
+const _mctx=document.createElement('canvas').getContext('2d');
+function letterCentre(el,r){
+  const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight)||fs*1.35;
+  _mctx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const m=_mctx.measureText('H');
+  const asc=m.fontBoundingBoxAscent||fs*.92,desc=m.fontBoundingBoxDescent||fs*.24,cap=m.actualBoundingBoxAscent||fs*.7;
+  const n=Math.max(1,Math.round((r.bottom-r.top)/lh)),base1=r.top+(lh-(asc+desc))/2+asc,baseN=base1+(n-1)*lh;
+  return (base1-cap+baseN)/2;
+}
+function layoutGrid(){
+  const W=innerWidth,H=innerHeight,sy=scrollY;
+  const cta=$('.vx-cta').getBoundingClientRect(),fr=$('.vx-frame').getBoundingClientRect(),em=$('.vx-emblem').getBoundingClientRect(),nav=$('.vx-nav').getBoundingClientRect(),tag=restRect($('.vx-tag')),wd=word.getBoundingClientRect();
+  const g=Math.round(Math.max(34,Math.min(72,W*.048)));
+  const xs=[fr.left-g,fr.left,fr.right,fr.right+g].map(v=>Math.round(v)+.5);
+  // positions as they sit with the page at the top; the grid then stays put on screen
+  const upper=wd.bottom+2,vc=letterCentre($('.vx-tag'),tag),above=Math.max(10,(vc-upper)*2-(tag.bottom-tag.top));   // band centred on the letters
+  const ctaGap=Math.max(10,cta.top-(2*vc-upper));               // buttons sit centred between the tagline's lower line and a new one
+  const ys=[nav.bottom+sy,em.top-14+sy,em.bottom+14+sy,wd.bottom+2+sy,2*vc-upper+sy,cta.bottom+ctaGap+sy].map(v=>Math.round(v)+.5);
+  const u=gridQuad.material.uniforms;u.uX.value.set(...xs);u.uY.value=ys;u.uMy.value=(ys[2]+ys[3])/2;u.uRes.value.set(W,H);u.uDpr.value=DPR;
+}
+let gridProg=0;
+function applyGrid(p){gridProg=p;gridQuad.material.uniforms.uProg.value=p}
+
+const _v=new THREE.Vector3();
+let coinPx={x:0,y:0,r:0};
+
+/* ================================================================
+   Timeline state (GSAP drives these numbers; the render loop reads them)
+   ================================================================ */
+const S={x:-1.9,dof:0,spin:0,grid2:0,dotT:0,dotFade:0,rainT:0,exposure:0,beam:0,grid:0,dust:0,source:0,bloom:.34,env:-1.15,pulse:-1,ca:0,
+  y:4.4,z:2.2,rx:-3*Math.PI,ry:0,rz:.55,settle:0,flip:0,idle:0};
+
+let _rt=-1,FDT=1/60;
+function render(time){
+  const t=time;FDT=_rt<0?1/60:Math.min(.1,Math.max(0,t-_rt));_rt=t;watchFrames(FDT);
+  const kp=1-Math.exp(-FDT*3.7);ptr.x+=(ptrT.x-ptr.x)*kp;ptr.y+=(ptrT.y-ptr.y)*kp;
+  renderer.toneMappingExposure=S.exposure;
+  const u=back.material.uniforms;u.uTime.value=t;u.uGrid.value=S.grid;u.uBeam.value=S.beam;u.uPulse.value=S.pulse;
+  const hh=(CAMZ+4)*tanH;u.uMouse.value.set(ptr.x*hh*camera.aspect,ptr.y*hh+(S.idle<.01?20:0));
+  [beamWide,beamCore].forEach(b=>{b.material.uniforms.uO.value=S.beam;b.material.uniforms.uTime.value=t});
+  source.material.opacity=S.source;
+  dust.material.uniforms.uTime.value=t;dust.material.uniforms.uO.value=S.dust;
+  bloom.strength=S.bloom;
+  finish.uniforms.uTime.value=t;finish.uniforms.uCA.value=S.ca;
+  scene.environmentRotation.set((ptr.y*.18-.16)*S.idle,S.env+(ptr.x*.35+.55)*S.idle,0);   // at rest the studio strip sits off the face, so it doesn't glare
+
+  // coin: hero pose -> parked emblem pose
+  const k=S.settle;
+  const sc=heroS+(emb.s-heroS)*k;
+  const fl=Math.sin(t*.9)*.018*S.idle;
+  coinRoot.position.set(emb.x*k+S.x*(1-k),S.y+(emb.y-S.y)*k+fl,S.z*(1-k));
+  coinRoot.scale.setScalar(sc);
+  tilt.rotation.x=S.rx+(-ptr.y*.32-.1+Math.sin(t*.37)*.06)*S.idle;
+  tilt.rotation.y=S.ry+S.flip+S.spin+(ptr.x*.5+Math.sin(t*.29)*.22)*S.idle;
+  body.rotation.z=S.rz;
+  const P=pageProg();gridQuad.material.uniforms.uSy.value=P.sy;gridQuad.visible=P.sy<innerHeight*1.05;ambEl.style.opacity=String(sm(cl((P.sy-innerHeight*.25)/(innerHeight*.9))));inertia();chatPose(t,P);privacyPose(t,P);scrollPose(t,P);chatUI(P);updateFrags(P.c,t,P);
+
+  coinRoot.updateMatrixWorld(true);
+  _v.setFromMatrixPosition(coinRoot.matrixWorld);const depth=CAMZ-_v.z;_v.project(camera);
+  const rUv=sc/(2*depth*tanH);
+  coinPx.x=(_v.x*.5+.5)*innerWidth;coinPx.y=(-_v.y*.5+.5)*innerHeight;coinPx.r=rUv*innerHeight;
+  const fu=finish.uniforms;fu.uCoin.value.set(_v.x*.5+.5,_v.y*.5+.5,rUv);
+  if(Math.abs(S.grid2-gridProg)>1e-4)applyGrid(S.grid2);
+  updateRain(S.rainT);
+  const dk=S.dotT*1000+S.dotFade;if(dk!==lastDot){lastDot=dk;drawDots(S.dotT,S.dotFade)}
+  composer.render();
+}
+
+/* ================================================================
+   v4 page map: hero -> chat stage (A1) -> pinned chat story (c) -> footer track (A2, B)
+   ================================================================ */
+const chatSec=$('#s-chat'),trackSec=$('#s-track'),privSec=$('#s-priv'),ambEl=$('#amb');
+const SEC={};
+function measureSections(){const vh=innerHeight;
+  SEC.cT=chatSec.offsetTop;SEC.cPin=Math.max(1,chatSec.offsetHeight-vh);
+  SEC.pT=privSec.offsetTop;SEC.pPin=Math.max(1,privSec.offsetHeight-vh);
+  SEC.tT=trackSec.offsetTop;SEC.tPin=Math.max(1,trackSec.offsetHeight-vh);SEC.ok=true}
+addEventListener('resize',measureSections);
+if(window.ResizeObserver)new ResizeObserver(measureSections).observe(document.body);
+function pageProg(){
+  if(!SEC.ok)measureSections();
+  const sy=lenis?lenis.animatedScroll:scrollY,vh=innerHeight;
+  const cT=SEC.cT,cPin=SEC.cPin,cEnd=cT+cPin;
+  const pT=SEC.pT,pPin=SEC.pPin,pEnd=pT+pPin;
+  const tT=SEC.tT,tPin=SEC.tPin;
+  const C=x=>Math.min(1,Math.max(0,x));
+  return {sy,vh,A1:C(sy/cT),c:C((sy-cT)/cPin),Ap:C((sy-cEnd)/Math.max(1,pT-cEnd)),p:C((sy-pT)/pPin),A2:C((sy-pEnd)/Math.max(1,tT-pEnd)),B:C((sy-tT)/tPin)};
+}
+// where the coin waits: left of the prompt before the transfer, right of it after (screen px)
+function stages(){const W=innerWidth,H=innerHeight;
+  if(W>860){const r=Math.min(88,H*.105);return {L:{x:W*.16,y:H*.5,r},R:{x:W*.5,y:H*.77,r}}}
+  const r=Math.min(52,H*.065);return {L:{x:W*.5,y:H*.24,r},R:{x:W*.5,y:H*.8,r}}}
+const _sp=new THREE.Vector3();
+function chatPose(t,P){
+  const W=innerWidth,H=innerHeight,hh=CAMZ*tanH,hw=hh*camera.aspect,kpx=2*hh/H;
+  // the hero's light and backdrop scroll up and away with the hero instead of switching off
+  const off=Math.min(P.sy,H*2.4),kz=z=>2*(CAMZ-z)*tanH/H;
+  back.position.y=off*kz(-4);beamWide.position.y=beamCore.position.y=BEAM_TOP-BEAM_H/2+off*kz(BEAM_Z);
+  source.position.y=BEAM_TOP+.05+off*kz(BEAM_Z);dust.position.y=off*kz(BEAM_Z);
+  back.visible=beamWide.visible=beamCore.visible=source.visible=dust.visible=P.sy<H*2.3;
+  if(P.A1<=0){coinRoot.visible=true;return}
+  const e1=eio(P.A1),ST=stages(),after=P.c>=.5,st=after?ST.R:ST.L,s=st.r*kpx;
+  _sp.set((st.x/W*2-1)*hw,-(st.y/H*2-1)*hh,0);
+  if(!after){_hp.copy(coinRoot.position);_hp.y+=Math.min(P.sy,H)*kpx;coinRoot.position.lerpVectors(_hp,_sp,e1);coinRoot.position.y+=Math.sin(Math.PI*e1)*.3}
+  else coinRoot.position.copy(_sp);
+  // the coin is replaced by its dot grid (left), and later rebuilt from it (right)
+  const gone=sm(cl((P.c-.09)/.025)),back_=sm(cl((P.c-.925)/.025));   // coin shrinks away under its pieces / grows back beneath them
+  const vis=after?1:1;
+  const grow=sm(cl((P.c-.9)/.06));                                    // the coin grows in beneath its arriving pieces
+  coinRoot.scale.setScalar(Math.max(.001,coinRoot.scale.x+(s-coinRoot.scale.x)*e1));
+  coinRoot.visible=after?P.c>=.925:P.c<.115;
+  const face=sm(cl((P.c-.0)/.06));                                   // squares up face-on before it breaks
+  tilt.rotation.x*=1-e1;
+  tilt.rotation.y=tilt.rotation.y*(1-e1)+e1*(Math.PI*2*sm(P.A1)+(after?Math.sin(t*.5)*.3*sm(cl((P.c-.95)/.05)):Math.sin(t*.55)*.3*(1-face)));
+}
+
+/* ---------- section 3: the coin turns to its ETH face, a shackle locks it, a ripple, then it flips to Verity ---------- */
+const _pv=new THREE.Vector3(),pvCopy=$('.pv-copy'),pvA=$('.pv-a'),pvB=$('.pv-b');
+function pvStage(){const W=innerWidth,H=innerHeight;return W>860?{x:W*.64,y:H*.52,r:Math.min(140,H*.17)}:{x:W*.5,y:H*.62,r:Math.min(92,H*.11)}}
+const backOut=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function privacyPose(t,P){
+  const ca=sm(cl((P.Ap-.55)/.45))*(1-sm(cl(P.A2/.35)));
+  pvCopy.style.opacity=ca.toFixed(3);pvCopy.style.transform=`translateY(${((1-ca)*24).toFixed(1)}px)`;
+  {const sw=sm(cl((P.p-.63)/.12));pvA.style.opacity=(1-sw).toFixed(3);pvB.style.opacity=sw.toFixed(3);   // checks -> keys: changes as the coin turns over, after the lock has clicked shut
+   pvA.setAttribute('aria-hidden',sw>.5);pvB.setAttribute('aria-hidden',sw<=.5)}
+  if(backEth){backEth.visible=true;backVerity.visible=false}           // the back is always the Ethereum face
+  const ru=ripple.material.uniforms;ru.uT.value=t;
+  if(P.Ap<=0||P.A2>0){ripple.visible=false;if(shackle)shackle.visible=false;if(backEth)backEth.scale.set(1,1,1);if(P.Ap<=0)return}
+  const e=eio(P.Ap),st=pvStage(),kpx=2*CAMZ*tanH/innerHeight,s=st.r*kpx;
+  pxW(st.x,st.y,_pv);
+  _hp.copy(coinRoot.position);
+  coinRoot.position.lerpVectors(_hp,_pv,e);coinRoot.position.y+=Math.sin(Math.PI*e)*.3;
+  coinRoot.scale.setScalar(coinRoot.scale.x+(s-coinRoot.scale.x)*e);coinRoot.visible=true;
+  // turn to the ETH face on the way in; flip to Verity after the lock
+  const flip=sm(cl((P.p-.62)/.16));
+  tilt.rotation.x*=1-e;
+  tilt.rotation.y=tilt.rotation.y*(1-e)+e*(Math.PI*(1+flip)+Math.sin(t*.45)*.1*(1-sm(cl((P.p-.08)/.06))));
+  coinRoot.position.y+=Math.sin(Math.PI*flip)*s*.22*e;
+  if(P.A2>0)return;                                                   // the footer flight starts from exactly here
+  // the ETH mark sinks into the face as a flat padlock extrudes out of it; the shackle drops and clicks; later it sinks back
+  if(shackle){
+    const lin=sm(cl((P.p-.08)/.12)),lout=sm(cl((P.p-.54)/.08)),lv=lin*(1-lout);
+    const click=cl((P.p-.28)/.08),ce=click>0?backOut(click):0;
+    shackle.visible=lv>.002;shackle.scale.set(.75+.25*lv,.75+.25*lv,Math.max(.001,lv));
+    const open=1-ce;shackle.userData.arm.position.y=.085+open*.13;
+    shackle.userData.arm.rotation.y=-.62*sm(cl((open-.45)/.55));     // open: the free leg swings out on the long leg; it swings back before it drops
+    if(backEth){const es=Math.max(.001,1-lv);backEth.scale.set(es,es,es)}
+  }
+  // LED ripples: one when it locks, a softer one with the flip
+  const k1=cl((P.p-.33)/.3),k2=cl((P.p-.66)/.3);
+  ripple.visible=(k1>0&&k1<1)||(k2>0&&k2<1);
+  _pv.copy(coinRoot.position).project(camera);ru.uC.value.set((_pv.x+1)/2*innerWidth*DPR,(_pv.y+1)/2*innerHeight*DPR);ru.uP.value=Math.max(2.2,innerHeight/420)*DPR;
+  ru.uS.value=coinRoot.scale.x/(2*CAMZ*tanH/innerHeight)*DPR;ru.uR1.value=1+1.8*eOut(k1);ru.uA1.value=k1>0?(1-k1)*Math.min(1,k1*12):0;
+  ru.uR2.value=1+1.8*eOut(k2);ru.uA2.value=k2>0?(1-k2)*Math.min(1,k2*12):0;
+}
+
+/* ---------- shatter: the silver coin breaks into thousands of real metal shards, then rebuilds ---------- */
+const FR_N=6500,FR=[];
+const frMat=new THREE.MeshStandardMaterial({color:0xc3c9d4,metalness:.5,roughness:.72,envMapIntensity:.8});   // matte steel dots
+const frags=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,2),frMat,FR_N);   // round dots
+frags.instanceMatrix.setUsage(THREE.DynamicDrawUsage);frags.frustumCulled=false;frags.visible=false;scene.add(frags);
+{
+  const zA=new THREE.Vector3(0,0,1),n=new THREE.Vector3(),col=new THREE.Color();
+  for(let i=0;i<FR_N;i++){
+    const u=Math.random();let x,y,z;
+    if(u<.76){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.985;x=Math.cos(a)*r;y=Math.sin(a)*r;z=.056;n.set(0,0,1)}
+    else if(u<.95){const a=Math.random()*6.283;x=Math.cos(a);y=Math.sin(a);z=(Math.random()-.5)*.13;n.set(x,y,0)}
+    else{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.985;x=Math.cos(a)*r;y=Math.sin(a)*r;z=-.056;n.set(0,0,-1)}
+    const qh=new THREE.Quaternion().setFromUnitVectors(zA,n);
+    qh.multiply(new THREE.Quaternion().setFromAxisAngle(zA,Math.random()*6.283));   // shards sit flat on the surface, random rotation
+    const sz=.016+Math.random()*.012;
+    FR.push({x,y,z,n:n.clone(),qh,o:(x+1)/2,j:Math.random(),ax:new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),
+      spin:(5+Math.random()*9)*(Math.random()<.5?-1:1),sx:sz,sy:sz,sz:sz,
+      dy:(Math.random()-.5),dz:(Math.random()-.5)});
+    const v=.92+Math.random()*.06;col.setRGB(v,v,v*1.02);frags.setColorAt(i,col);
+  }
+  frags.instanceColor.needsUpdate=true;
+}
+// clean round dots (screen-facing sprites) for the dissolve
+const DOT_N=FR_N,dotPos=new Float32Array(DOT_N*3),dotSz=new Float32Array(DOT_N),dotA=new Float32Array(DOT_N),dotG=new Float32Array(DOT_N).fill(-1);
+const dotGeo=new THREE.BufferGeometry();
+dotGeo.setAttribute('position',new THREE.BufferAttribute(dotPos,3).setUsage(THREE.DynamicDrawUsage));
+dotGeo.setAttribute('aS',new THREE.BufferAttribute(dotSz,1).setUsage(THREE.DynamicDrawUsage));
+dotGeo.setAttribute('aA',new THREE.BufferAttribute(dotA,1).setUsage(THREE.DynamicDrawUsage));
+dotGeo.setAttribute('aG',new THREE.BufferAttribute(dotG,1).setUsage(THREE.DynamicDrawUsage));
+const dotPts=new THREE.Points(dotGeo,new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,
+  uniforms:{uPx:{value:DPR},uAtlas:{value:glyphTex},uT:{value:0}},
+  vertexShader:`attribute float aS,aA,aG;uniform float uPx,uT;varying float vA,vG,vC;${GLSL_NOISE}
+    void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aS*uPx*clamp(7./-mv.z,.4,1.8);vA=aA;vG=aG;
+      vC=fbm(position.xy*2.2+vec2(uT*.25,-uT*.17));}`,
+  fragmentShader:`uniform sampler2D uAtlas;varying float vA,vG,vC;${GLSL_GLYPH}
+    void main(){
+      if(vG<0.){float a=smoothstep(.5,.3,length(gl_PointCoord-.5))*vA*(.45+.8*vC);if(a<.01)discard;gl_FragColor=vec4(mix(vec3(.5,.57,.7),vec3(.82,.86,.93),vC),min(a,1.));return;}
+      float a=glyph(uAtlas,vG,gl_PointCoord)*vA*1.2;if(a<.01)discard;
+      gl_FragColor=vec4(mix(vec3(.5,.57,.72),vec3(.8,.85,.93),clamp(vA,0.,1.)),min(a,1.));}`}));   // LED dots that turn into cipher characters
+dotPts.frustumCulled=false;dotPts.visible=false;dotPts.renderOrder=4;scene.add(dotPts);
+// the coin itself is cut away (and rebuilt) along a moving edge
+const clipPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),1e5);renderer.localClippingEnabled=true;
+let clipSet=false;
+function setCoinClip(){if(clipSet)return;clipSet=true;body.traverse(o=>{if(o.material){o.material.clippingPlanes=[clipPlane];o.material.needsUpdate=true}})}
+const _fm=new THREE.Matrix4(),_fq=new THREE.Quaternion(),_fq2=new THREE.Quaternion(),_fp=new THREE.Vector3(),_fs=new THREE.Vector3(),_f0=new THREE.Vector3(),_f1=new THREE.Vector3(),_f2=new THREE.Vector3(),_zero=new THREE.Matrix4().makeScale(0,0,0);
+function pxW(x,y,out){const hh=CAMZ*tanH,hw=hh*camera.aspect;return out.set((x/innerWidth*2-1)*hw,-(y/innerHeight*2-1)*hh,0)}
+const bz2=(a,b,c,t)=>{const u=1-t;return u*u*a+2*u*t*b+t*t*c};
+const bz3=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
+FR.forEach(f=>{f.cx=Math.random()*2-1;f.cy=Math.random()*2-1;f.cz=Math.random()*2-1;f.cw=Math.pow(Math.random(),.7);f.e=Math.random();f.c1=Math.random();f.c2=Math.random()});
+const eOut=x=>1-Math.pow(1-x,3),eOut4=x=>1-Math.pow(1-x,4);
+const _E=new THREE.Vector3(),_H=new THREE.Vector3(),_T=new THREE.Vector3(),_sv=new THREE.Vector3(),_C=new THREE.Vector3(),_hw=new THREE.Vector3(),_bq=new THREE.Quaternion(),_qt=new THREE.Quaternion();
+// the coin as an LED panel: a grid of square dots, the logo and rim picked out brighter
+const LOGO_D=['M126.068 13.5572L199 53V65.5L125.855 27.0617C110.275 18.8742 91.6827 18.7933 76.032 26.8448L14.5 58.5L75.6172 88.882C91.5107 96.7828 110.272 96.3689 125.802 87.7748L152.5 73L159.5 69L172.5 77.5L167 80.5L125.531 103.119C110.146 111.511 91.6451 111.915 75.9084 104.203L0 67V52L75.6618 13.0454C91.5176 4.88205 110.381 5.07359 126.068 13.5572Z','M199 77.5L125.659 38.6073C109.638 30.1112 90.4224 30.2241 74.5023 38.9079L23 67L35 73L74.2831 52.1498C90.3354 43.6297 109.597 43.7554 125.537 52.4843L184 84.5L122.819 114.73C107.799 122.152 90.1858 122.182 75.1409 114.811L0 78V90.5L75.4572 128.229C90.3167 135.658 107.769 135.835 122.776 128.707L199 92.5V77.5Z'];
+const LED_P=.036;let ledBuilt=false;
+const hsh2=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+const BL=[];let REVpx=-1;
+function buildLed(){
+  const m=document.createElement('canvas');m.width=m.height=256;const g=m.getContext('2d'),k=133/199;
+  g.translate(128-99.5*k,128-70.5*k);g.scale(k,k);g.fillStyle='#fff';LOGO_D.forEach(d=>g.fill(new Path2D(d)));
+  const img=g.getImageData(0,0,256,256).data;FR.length=0;BL.length=0;const map={};
+  for(let y=-1+LED_P/2;y<1;y+=LED_P)for(let x=-1+LED_P/2;x<1;x+=LED_P){
+    const r=Math.hypot(x,y);if(r>.985)continue;
+    const px=Math.min(255,Math.round((x+1)*128)),py=Math.min(255,Math.round((1-y)*128)),inLogo=img[(py*256+px)*4+3]>110;
+    let lum=.4;if(r>.8)lum=.62+.3*(1-Math.min(1,Math.abs(r-.9)/.1));if(inLogo)lum=1;
+    const bx=Math.floor((x+1)/(LED_P*4)),by=Math.floor((y+1)/(LED_P*4)),key=bx+','+by;
+    let bl=map[key];if(!bl){bl=map[key]={id:BL.length,sx:0,sy:0,n:0,lum:0,bk:hsh2(bx,by),j:Math.random(),cw:Math.pow(Math.random(),.7),cx:Math.random()*2-1,cy:Math.random()*2-1,cz:Math.random()*2-1,c1:Math.random(),c2:Math.random(),on:0,k:0,raw:0};BL.push(bl)}
+    bl.sx+=x;bl.sy+=y;bl.n++;bl.lum=Math.max(bl.lum,lum);
+    FR.push({x,y,lum,b:bl});
+  }
+  BL.forEach(b=>{b.x=b.sx/b.n;b.y=b.sy/b.n;b.o=(b.x+1)/2;b.ob=Math.floor(b.o*8)/8});
+  // reading order: each character gets its own slot in a hex-dump block (rows x 25 columns)
+  [...BL].sort((p,q)=>Math.abs(q.y-p.y)>LED_P*2?q.y-p.y:p.x-q.x).forEach((b,i)=>{b.idx=i;b.col=i%25;b.row=Math.floor(i/25)});
+  BL.rows=Math.ceil(BL.length/25);
+  for(let i=FR.length;i<DOT_N;i++)dotA[i]=0;dotG.fill(-1);ledBuilt=true;
+}
+// dot-matrix character sprites (5x7 LED dots per character, unlit dots faintly visible, lit ones with a soft glow)
+const SPR_P=2.3,SPR=[];
+function buildSprites(){
+  const d=Math.min(devicePixelRatio||1,2),P=SPR_P*d,pad=3*d,W=Math.ceil(6*P+pad*2),H=Math.ceil(8*P+pad*2);
+  for(let gi=0;gi<22;gi++){
+    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    for(let pass=0;pass<2;pass++)for(let row=0;row<7;row++)for(let col=0;col<5;col++){
+      const lit=FONT_ROWS[row][gi*5+col]==='#';if((pass===1)!==lit)continue;
+      x.beginPath();x.arc(pad+(col+1)*P,pad+(row+1)*P,P*(lit?.4:.3),0,6.2832);
+      if(lit){x.shadowColor='rgba(120,138,175,.45)';x.shadowBlur=1.8*d;x.fillStyle='#a3adc1'}else{x.shadowBlur=0;x.fillStyle='rgba(110,122,150,.12)'}
+      x.fill();
+    }
+    SPR.push(c);
+  }
+  SPR.w=W/d;SPR.h=H/d;
+}
+const FUN={ok:false},_fp2={x:0,y:0};
+function cvPt(t){const C=FUN.c,u=1-t,w0=u*u*u,w1=3*u*u*t,w2=3*u*t*t,w3=t*t*t;_fp2.x=w0*C[0]+w1*C[2]+w2*C[4]+w3*C[6];_fp2.y=w0*C[1]+w1*C[3]+w2*C[5]+w3*C[7]}
+function cvArc(f){const T=FUN.lut,n=T.length-1,tgt=f*T[n];let i=1;while(i<n&&T[i]<tgt)i++;const seg=T[i]-T[i-1]||1;cvPt((i-1+(tgt-T[i-1])/seg)/n)}
+function legPt(b,t){const u=1-t;_fp2.x=u*u*b.mx+2*u*t*b.f0x+t*t*b.f0x;_fp2.y=u*u*b.my+2*u*t*b.my+t*t*b.f0y}   // drops in from above
+function funArc(b,f){const T=b.lut,n=T.length-1,tgt=f*T[n];let i=1;while(i<n&&T[i]<tgt)i++;const t0=(i-1)/n,seg=T[i]-T[i-1]||1;funPt(b,t0+(tgt-T[i-1])/seg/n)}
+function funPt(b,t){const u=1-t,w0=u*u*u,w1=3*u*u*t,w2=3*u*t*t,w3=t*t*t;
+  _fp2.x=w0*b.f0x+w1*b.f1x+w2*b.f2x+w3*b.f3x;_fp2.y=w0*b.f0y+w1*b.f1y+w2*b.f2y+w3*b.f3y}
+function updateFrags(c,t,P){
+  frags.visible=false;setCoinClip();if(!ledBuilt)buildLed();if(!SPR.length)buildSprites();
+  const goingIn=c<.5,active=goingIn?(c>=.055&&c<.4):(c>.7&&c<.99);
+  dotPts.visible=active;
+  if(!active){clipPlane.constant=1e5;INBOX.length=0;drawInbox(null);REVpx=-1;return}
+  dotPts.material.uniforms.uT.value=t;
+  bloom.strength=Math.min(bloom.strength,.16);
+  const ST=stages(),kpx=2*CAMZ*tanH/innerHeight,st=goingIn?ST.L:ST.R,s=st.r*kpx,r=st.r;
+  const tr=$('#pbText').getBoundingClientRect(),pr=pb.getBoundingClientRect(),ly=tr.top+tr.height*.52;
+  if(!msgW)measureMsg();const lw=Math.min(msgW||tr.width*.6,tr.width);INBOX.length=0;
+  pxW(st.x,st.y,_H);
+  const front=goingIn?1.05-2.1*sm(Math.min(1,Math.max(0,(c-.085)/.025))):-1.05+2.1*sm(Math.min(1,Math.max(0,(c-.925)/.03)));
+  clipPlane.normal.set(-1,0,0);clipPlane.constant=_H.x+front*s;
+  const q=Math.floor(t*22),dsz=Math.max(1.8,LED_P*r*.7),cell=LED_P*4*r/(6*SPR_P)*.66;   // a character fills its block
+  const cl=x=>Math.min(1,Math.max(0,x));
+  // ---- blocks: the panel encrypts in place, reflows into a neat hex-dump block, and that block glides into the text line ----
+  const sweep=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,N=BL.length,PX=LED_P*4*r,PY=PX*1.32,ROWS=BL.rows;
+  const lineK=Math.min(.62,lw/(25*PX));
+  const kH=pr.height*.7/(ROWS*PY),WbIn=25*PX*kH,bcy=pr.top+pr.height/2;            // block height = the box's inner height
+  const xOut=Math.min(pr.right+WbIn/2+8+Math.min(WbIn*.7,110),innerWidth-WbIn/2-14),xIn0=pr.left-WbIn/2-8-Math.min(WbIn*.7,110),xIn1=tr.left+(msgW||200)+WbIn/2+16;
+  FUN.ok=false;FUN.out=false;
+  const fIn=goingIn&&c>.245,fOut=!goingIn&&c>.695&&c<.865;
+  if(fIn){
+    const ex=fIn?pr.left+16:pr.right-16,ey=bcy,base=fIn?xIn0:xOut;let pre=0;
+    for(const b of BL){
+      let px,py;
+      if(fIn){px=xIn0+(b.col-12)*PX*kH;py=bcy+(b.row-(ROWS-1)/2)*PY*kH;const dx=ex-px;b.f1x=px+dx*.5;b.f1y=py;b.f2x=ex-dx*.5;b.f2y=ey}
+      else{                                                               // out: full-size block centred on the coin below the box;
+        px=st.x+(b.col-12)*PX;py=st.y+(b.row-(ROWS-1)/2)*PY;              // the path leaves the box heading right, swings round and drops in from above
+        const sw=Math.max(90,Math.min(220,(innerWidth-ex)*.6));b.f1x=px;b.f1y=py-(py-ey)*.6;b.f2x=ex+sw;b.f2y=ey}
+      b.f0x=px;b.f0y=py;b.f3x=ex;b.f3y=ey;
+      let L=0,lx=px,ly2=py;const lut=b.lut||(b.lut=new Float32Array(17));lut[0]=0;for(let i=1;i<=16;i++){funPt(b,i/16);L+=Math.hypot(_fp2.x-lx,_fp2.y-ly2);lut[i]=L;lx=_fp2.x;ly2=_fp2.y}
+      b.len=Math.max(1,L);pre=Math.max(pre,b.len);
+    }
+    [...BL].sort((p,q2)=>p.len-q2.len).forEach((b,i)=>b.sn=i);
+    const cw=PX*kH,run=fIn?(xIn1+30)-ex:ex-(pr.left+24),total=(N-1)*cw+pre+run;
+    const sl=fIn?cl((c-.25)/.15):1-cl((c-.74)/.1),eS=sl*sl*sl*(sl*(sl*6-15)+10);   // out: the same stream run backwards
+    Object.assign(FUN,{ok:true,ex,ey,cw,pre,run,L:eS*total});
+  }
+  if(fOut){
+    // one shared track: out of the box heading right, swinging round and down to a point just above the block's
+    // right corner; from there each character takes a short drop into its slot (farthest slots fill first)
+    const ex=pr.right-16,ey=bcy,cw=PX*kH,top=st.y-ROWS/2*PY,Mx=Math.min(st.x+12.5*PX+18,ex-10),My=top-22;
+    const sw=Math.max(70,Math.min(180,(innerWidth-ex)*.55));
+    FUN.c=[ex,ey,ex+sw,ey,Math.max(Mx,ex)+sw*.7,My,Mx,My];
+    let Lc=0,lx=ex,ly2=ey;const lut=FUN.lut||(FUN.lut=new Float32Array(25));lut[0]=0;
+    for(let i=1;i<=24;i++){cvPt(i/24);Lc+=Math.hypot(_fp2.x-lx,_fp2.y-ly2);lut[i]=Lc;lx=_fp2.x;ly2=_fp2.y}
+    let maxLeg=0;
+    for(const b of BL){
+      b.f0x=st.x+(b.col-12)*PX;b.f0y=st.y+(b.row-(ROWS-1)/2)*PY;b.mx=Mx;b.my=My;
+      let l=0,px=Mx,py=My;for(let i=1;i<=8;i++){legPt(b,i/8);l+=Math.hypot(_fp2.x-px,_fp2.y-py);px=_fp2.x;py=_fp2.y}
+      b.leg=Math.max(1,l);maxLeg=Math.max(maxLeg,b.leg);
+    }
+    [...BL].sort((p,q2)=>q2.leg-p.leg).forEach((b,i)=>b.sn=i);
+    let total=0;for(const b of BL)total=Math.max(total,b.sn*cw+Lc+b.leg);   // the moment the last character settles
+    const p=cl((c-.7)/.16),eS=p*p*(3-2*p);                                // gentle ease: no rush in the middle
+    Object.assign(FUN,{out:true,ex,ey,cw,Lc,run:ex-(pr.left+24),L:eS*total});
+  }
+  for(const b of BL){
+    const hx=st.x+b.x*r,hy=st.y-b.y*r,stut=hsh2(b.bk*97,q)>.35;
+    const gx=(b.col-12)*PX,gy=(b.row-(ROWS-1)/2)*PY;                       // slot in the block
+    let X=hx,Y=hy,a=.5+.35*b.lum,show=false,sc=cell,busy=0;
+    if(goingIn){
+      b.on=cl((c-.055-(1-b.o)*.025-b.bk*.012)/.008);
+      b.k=cl((c-.1-(1-b.o)*.035-b.bk*.012)/.012);                      // dots -> character, sweeping right to left
+      if(b.k>0){
+        const rf=sweep(cl((c-.145-b.idx/N*.04)/.045));                  // reflow: disc -> block (centred on the coin)
+        const tv=sweep(cl((c-.2)/.05));                                   // to the box's doorstep, shrinking to the box's height
+        // then into the box one line at a time: each row folds onto the text line and slides in behind the one before
+        // the block funnels in: every character curves from its slot toward the box's edge at once, so the rows merge,
+        // and they pass the edge one after another as a single unbroken line (nearest characters first)
+        const sl=cl((c-.25)/.15);
+        const k=1+(kH-1)*tv;
+        const bx=st.x+(xIn0-st.x)*tv,by=st.y+(bcy-st.y)*tv-Math.sin(Math.PI*tv)*r*.18;
+        let PXx=bx+gx*k,PYy=by+gy*k,fade=1;
+        if(sl>0&&FUN.ok){
+          const q=FUN.L-b.sn*FUN.cw-FUN.pre;                              // distance past the edge (negative: still on its curve)
+          const A=FUN.pre+b.sn*FUN.cw;                                    // stream length at which this character reaches the edge
+          if(q>=0){PXx=FUN.ex+q;PYy=FUN.ey}
+          else{const d=A-FUN.L,s=Math.max(b.len-d,b.len*.55*cl(FUN.L/A));   // all set off together, then fall into single file
+            funArc(b,cl(s/b.len));PXx=_fp2.x;PYy=_fp2.y}
+          fade=1-sm(cl((PXx-(xIn1-24))/30));
+          if(q<FUN.run)busy+=1;
+        }
+        X=hx+(PXx-hx)*rf;Y=hy+(PYy-hy)*rf;
+        sc=cell*k;busy+=Math.sin(Math.PI*rf)+Math.sin(Math.PI*tv);
+        a*=fade;if(b.k<1&&!stut)a*=.25;show=true;
+        if(b===BL[0]){const qT=FUN.L-(N-1)*FUN.cw-FUN.pre;
+          REVpx=sl>0&&FUN.ok?Math.max(0,FUN.ex+Math.max(0,qT)-tr.left-4):0}   // the message is uncovered right behind the last character
+      }
+    }else{
+      // mirror of the way in: a single line slides out of the box, fans out along curves into a block beside it
+      // (all characters landing together), then the block flies home along the S and settles into the disc
+      const rf=1-sweep(cl((c-.865-(N-b.idx)/N*.02)/.045));
+      const dec=cl((c-.935-b.o*.02-b.bk*.008)/.012);b.dec=dec;
+      if(c>.7&&dec<1){
+        let k=1,sx,sy,vis=1;
+        if(c<.865&&FUN.out){
+          const s=FUN.L-b.sn*FUN.cw;                                        // distance along the track (negative: still in the box)
+          if(s<0){sx=FUN.ex+s;sy=FUN.ey;k=kH;if(-s>FUN.run)vis=0}             // inside the box, hidden by its clip
+          else if(s<FUN.Lc){cvArc(s/FUN.Lc);sx=_fp2.x;sy=_fp2.y;k=kH}         // one line, riding the shared curve
+          else if(s<FUN.Lc+b.leg){const f=(s-FUN.Lc)/b.leg;legPt(b,f);sx=_fp2.x;sy=_fp2.y;k=kH+(1-kH)*f}   // drop into its slot, growing
+          else{sx=b.f0x;sy=b.f0y}
+          if(s<FUN.Lc+b.leg)busy+=1;
+        }else{sx=st.x+gx;sy=st.y+gy}                                      // the block, assembled over the coin
+        X=hx+(sx-hx)*rf;Y=hy+(sy-hy)*rf;
+        sc=cell*k;busy+=Math.sin(Math.PI*rf);
+        a*=vis;if(dec>0&&!stut)a*=.25;show=true;
+      }
+    }
+    if(show&&a>.01){
+      const gi=Math.floor(hsh2(b.id*.731+1.3,Math.floor(t*(3+9*Math.min(1,busy)))+b.j*9)*16);   // cipher scrambles while it moves
+      INBOX.push({x:X,y:Y,s:sc,a,g:gi});
+    }
+  }
+  // ---- the panel's own dots: on until their block peels away / back once it lands ----
+  for(let i=0;i<FR.length;i++){
+    const f=FR[i],b=f.b,stut=hsh2(b.bk*97,q)>.35?1:.14;let a=f.lum;
+    if(goingIn){if(b.on<=0||b.k>=1){dotA[i]=0;continue}if(b.on<1||b.k>0)a*=stut}
+    else{
+      if(!(b.dec>0)){dotA[i]=0;continue}if(b.dec<1)a*=stut;
+      const off=cl((c-.97-b.bk*.01)/.008);if(off>0)a*=off<1?stut*(1-off):0;
+    }
+    if(a<=.005){dotA[i]=0;continue}
+    pxW(st.x+f.x*r,st.y-f.y*r,_fp);dotPos[i*3]=_fp.x;dotPos[i*3+1]=_fp.y;dotPos[i*3+2]=.12*s;dotSz[i]=dsz;dotA[i]=a;
+  }
+  dotGeo.attributes.position.needsUpdate=true;dotGeo.attributes.aS.needsUpdate=true;dotGeo.attributes.aA.needsUpdate=true;dotGeo.attributes.aG.needsUpdate=true;
+  drawInbox(goingIn?null:pr,true);
+}
+let msgW=0;
+function measureMsg(){msgW=$('#pbMi').getBoundingClientRect().width||0}
+addEventListener('resize',measureMsg);
+/* chips that have crossed into the prompt are drawn on top of it (the 3D scene sits behind the page) */
+const pfx=$('#pfx'),pctx=pfx.getContext('2d');let pfxClear=true;const INBOX=[];
+function sizePfx(){const d=Math.min(devicePixelRatio||1,2);pfx.width=innerWidth*d;pfx.height=innerHeight*d;pctx.setTransform(d,0,0,d,0,0)}
+sizePfx();addEventListener('resize',sizePfx);
+function drawInbox(pr,keep){
+  const W=innerWidth,H=innerHeight;
+  if(!keep)INBOX.length=0;
+  if(!INBOX.length){if(!pfxClear){pctx.clearRect(0,0,W,H);pfxClear=true}return}
+  pfxClear=false;pctx.clearRect(0,0,W,H);pctx.imageSmoothingEnabled=true;pctx.save();
+  if(pr){pctx.beginPath();pctx.rect(0,0,W,H);if(pctx.roundRect)pctx.roundRect(pr.left,pr.top,pr.width,pr.height,16);else pctx.rect(pr.left,pr.top,pr.width,pr.height);pctx.clip('evenodd')}   // the box swallows / releases them
+  for(const q of INBOX){pctx.globalAlpha=Math.min(1,q.a);const w=SPR.w*q.s,h=SPR.h*q.s;pctx.drawImage(SPR[q.g],q.x-w/2,q.y-h/2,w,h)}
+  pctx.restore();pctx.globalAlpha=1;INBOX.length=0;
+}
+
+/* ---------- prompt UI, driven by scroll ---------- */
+const pb=$('#pb'),pbe={ph:$('#pbPh'),msg:$('#pbMsg'),tx:$('#pbTx'),st:$('#pbSt'),send:$('#pbSend'),ring:$('#pbRing'),glow:$('#pbGlow'),prog:$('#pbProg')};
+const tog=(el,cls,on)=>{if(el.classList.contains(cls)!==on)el.classList.toggle(cls,on)};
+const txt=(el,v)=>{if(el.textContent!==v)el.textContent=v};
+function chatUI(P){
+  const c=P.c,arrive=sm(cl((P.A1-.45)/.55));
+  pb.style.opacity=String(arrive);pb.style.transform=`translateY(${(1-arrive)*30}px)`;
+  // ring of light while the dots pour in and the words form
+  const ring=sm(cl((c-.18)/.05))*(1-sm(cl((c-.44)/.04)));
+  // the message is revealed by the app's dotted wave, as the dots arrive
+  const reveal=cl((c-.24)/.16);let gr=reveal*((msgW||220)+190);
+  if(c<.4&&REVpx>=0)gr=c<.25?0:REVpx;                                // uncovered right behind the cipher block
+  pbe.msg.style.setProperty('--gr',gr.toFixed(1)+'px');pbe.msg.style.opacity=c>=.24&&c<.47?'1':'0';
+  pbe.ph.style.opacity=String(1-sm(cl((c-.2)/.04)));
+  // send, then the prompt becomes a single transfer line
+  const sending=c>=.44,txOn=sm(cl((c-.46)/.03));
+  tog(pbe.send,'on',c>=.4&&c<.46);pbe.send.style.transform=`scale(${1-.1*Math.sin(Math.PI*cl((c-.44)/.02))})`;
+  pbe.tx.style.opacity=String(txOn);pbe.tx.style.transform=`translateY(${(1-txOn)*6}px)`;
+  const prog=cl((c-.47)/.19);pbe.prog.style.transform=`scaleX(${prog.toFixed(4)})`;pbe.prog.style.opacity=c>.47&&c<.8?'1':'0';
+  tog($('#pbChip'),'on',c>=.385);                                     // vitalik.eth picked as the contact
+  const done=c>=.66;tog(pb,'busy',c>=.46&&!done);tog(pb,'done',done);
+  txt(pbe.st,done?'Sent':c<.52?'Checking recipient':c<.58?'Simulating':'Signing');
+  // blue glow when it goes through, settling as the coin is rebuilt
+  const g=sm(cl((c-.66)/.035))*(1-.65*sm(cl((c-.76)/.08)));
+  const lvl=Math.max(ring*.45,g);pb.style.setProperty('--lvl',lvl.toFixed(3));pbe.msg.style.setProperty('--lvl',(ring*.6).toFixed(3));
+  pbe.ring.style.opacity=String(Math.max(ring,g*.9));
+}
+
+/* ================================================================
+   Scroll: hero -> track (A), then the pinned roll along the rail (B)
+   ================================================================ */
+let lenis=null;
+// Lenis smooth scrolling with real friction: started at load, held while the intro plays
+function initLenis(){
+  if(!window.Lenis||lenis||reduce)return;
+  lenis=new Lenis({lerp:.042,smoothWheel:true,wheelMultiplier:.75,syncTouch:true,syncTouchLerp:.065,touchInertiaExponent:1.7,touchMultiplier:1.1,anchors:true,autoRaf:false});
+  // GSAP and Lenis share one clock; lag smoothing is switched off once scrolling unlocks (Lenis README)
+  lenis.stop();window.__lenis=lenis;
+  initSettle();
+}
+// settle points: the calm moments of each section (section starts, the beat before Send, 'Sent', lock closed, coin turned, the end)
+function settlePoints(){
+  if(!SEC.ok)measureSections();const S=SEC,end=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+  return [0,S.cT,S.cT+S.cPin*.43,S.cT+S.cPin*.68,S.cT+S.cPin,S.pT,S.pT+S.pPin*.5,S.pT+S.pPin*.88,S.pT+S.pPin,S.tT,end]
+    .map(v=>Math.min(end,Math.max(0,Math.round(v))));
+}
+function initSettle(){
+  let timer=0,settling=false;
+  const cancel=()=>{settling=false};                                 // any new input wins straight away
+  ['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,cancel,{passive:true}));
+  const trySettle=()=>{
+    if(!lenis||lenis.isStopped||settling||root.classList.contains('lock'))return;
+    if(Math.abs(lenis.velocity||0)>.25){timer=setTimeout(trySettle,120);return}   // still coasting: wait
+    const y=lenis.scroll,pts=settlePoints();let best=null,bd=1e9;
+    for(const p of pts){const d=Math.abs(p-y);if(d<bd){bd=d;best=p}}
+    if(best===null||bd<3||bd>innerHeight*.55)return;                // already there, or too far: leave it where it is
+    settling=true;
+    lenis.scrollTo(best,{duration:Math.min(1.4,.7+bd/innerHeight),easing:x=>1-Math.pow(1-x,3),onComplete:()=>{settling=false}});
+  };
+  lenis.on('scroll',()=>{if(settling)return;clearTimeout(timer);timer=setTimeout(trySettle,200)});
+}
+// friction you can see: text and the prompt lag behind fast scrolling, then settle (CSS translate composes with their own transforms)
+const INERT=[...document.querySelectorAll('.pb,.pv-copy,.trk-copy,.ft')].map((el,i)=>({el,k:[1,.8,.8,.5][i]||.7}));let _vs=0;
+function inertia(){
+  const v=lenis?lenis.velocity||0:0;_vs+=(v-_vs)*(1-Math.exp(-FDT*6.3));
+  const y=Math.max(-26,Math.min(26,-_vs*.9));
+  for(const o of INERT){const yy=(y*o.k).toFixed(2);if(o.el._y!==yy){o.el._y=yy;o.el.style.translate=`0 ${yy}px`}}
+}
+function unlockScroll(){
+  root.classList.remove('lock');initLenis();if(lenis){gsap.ticker.lagSmoothing(0);lenis.start()}
+}
+const trkCopy=$('.trk-copy'),trkSteps=[...document.querySelectorAll('.trk-steps li')];
+const sm=x=>x*x*(3-2*x),cl=x=>x<0?0:x>1?1:x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const _hp=new THREE.Vector3(),_tp=new THREE.Vector3(),_cam=new THREE.Vector3(),_look=new THREE.Vector3(),_heroCam=new THREE.Vector3(0,0,7),_o=new THREE.Vector3();
+let lastStep=-1;const _qI=new THREE.Quaternion(),_anc=new THREE.Vector3(),_fol=new THREE.Vector3(),_camOff=new THREE.Vector3(-.5,1.35,7.4),_lookOff=new THREE.Vector3(.55,-.15,0);const _steel=new THREE.Color(0xc9d0dc);
+function scrollPose(t,P){
+  const A=P.A2,B=P.B;
+  const e=eio(A),b=eio(B);
+  // copy fades in as the section arrives; steps light up as the coin passes them
+  const ca=sm(cl((A-.7)/.3));trkCopy.style.opacity=String(ca);trkCopy.style.transform=`translateY(${(1-ca)*24}px)`;
+  const step=B<=.02?-1:Math.min(2,Math.floor(B*3.05));
+  if(step!==lastStep){lastStep=step;trkSteps.forEach((li,i)=>li.classList.toggle('on',i<=step))}
+  if(A<=0){LAND.v=0;coinRoot.quaternion.identity();camera.clearViewOffset();camera.position.copy(_heroCam);camera.lookAt(0,0,0);key.position.set(0,6.5,1.8);key.intensity=62;key.angle=.38;rim.intensity=1.5;fill.intensity=.35;scene.environmentIntensity=1;return}
+  // where the coin stands on the rail
+  const dt=Math.min(.05,Math.max(0,t-_lastT));_lastT=t;
+  // touchdown: a longer scroll ramp, smoothed in time as well, so even a quick flick settles softly
+  const landT=sm(cl((A-.9)/.1));LAND.v+=(landT-LAND.v)*(1-Math.exp(-dt*3.2));
+  const land=LAND.v;
+  // distance along the rail only ever grows: scrolling either way, and idling, both roll it forward
+  if(lastB<0)lastB=b;
+  if(land>.002)railD+=dt*.6*sm(cl((land-.35)/.65));else railD=0;   // rolls only once it has settled, easing up to its steady pace
+  lastB=b;
+  const D=railD*land,x=TR.x0+D;
+  const fp=0,flipAng=0;                                              // no hops or half-turns: it just keeps rolling
+  pressSlats(x,land*(1-Math.sin(Math.PI*fp)),dt);const lift=TR.ped*land*(1-Math.sin(Math.PI*fp));   // smooth ride, no bumps
+  _tp.set(x,TR.top+TR.R+coinH(x)+lift,0).applyMatrix4(trackG.matrixWorld);
+  // coin: from its hero slot, along a lifted arc, onto the rail; then roll (rotation = distance / radius)
+  _hp.copy(coinRoot.position);
+  coinRoot.position.lerpVectors(_hp,_tp,e);coinRoot.position.y+=Math.sin(Math.PI*e)*.45;coinRoot.position.z+=Math.sin(Math.PI*e)*1.1;
+  coinRoot.scale.setScalar(coinRoot.scale.x+(TR.R-coinRoot.scale.x)*e);
+  coinRoot.quaternion.slerpQuaternions(_qI,trackG.quaternion,e);     // face square to the rail
+  coinRoot.quaternion.multiply(_qr.setFromAxisAngle(_zR,-(x-TR.x0)/TR.R));   // roll about the rail's axle, above the flip, so the turn never reverses
+  tilt.rotation.x*=1-e;tilt.rotation.y=tilt.rotation.y*(1-e)+Math.PI*2*sm(e);
+  body.rotation.z=body.rotation.z*(1-e);
+  tilt.rotation.y+=flipAng;coinRoot.position.y+=Math.sin(Math.PI*fp)*.1*e;
+  // camera: from the hero view down to a low three-quarter view that follows the coin and swings round it
+  _anc.set(TR.x0,TR.top+TR.R+coinH(TR.x0),0).applyMatrix4(trackG.matrixWorld);
+  _fol.copy(_tp);                                                   // camera rides with the coin: it stays centred on the track
+  _cam.copy(_fol).add(_camOff);_look.copy(_fol).add(_lookOff);
+  camera.position.lerpVectors(_heroCam,_cam,e);
+  _o.set(0,0,0).lerp(_look,e).lerp(coinRoot.position,.65*Math.sin(Math.PI*e));camera.lookAt(_o); // keep the coin framed in flight
+  // keep the coin to the right of the copy on wide screens, below it on narrow ones
+  const W=innerWidth,H=innerHeight;
+  if(W>860)camera.setViewOffset(W,H,-W*.12*e,H*.02*e,W,H);else camera.setViewOffset(W,H,0,-H*.16*e,W,H);
+  key.position.set(coinRoot.position.x-2.6*e,coinRoot.position.y+6.5-2.5*e,coinRoot.position.z*e+1.8*(1-e)+4.2*e);key.intensity=62-30*e;key.angle=.38-.1*e;
+  rim.intensity=1.5*(1-e)+.25*e;fill.intensity=.35*(1-e);
+  scene.environmentIntensity=1;
+  scene.environmentRotation.y+=-.3*e;            // keep the face catching the studio strip at this angle
+}
+
+/* ================================================================
+   The intro: ~3.6s from first light to buttons
+   ================================================================ */
+function intro(){
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  const H=.55; // hero starts after the rain has begun
+  const SP=1.55; // spin phase length
+  // light: a slow, soft swell (no flicker), then the shower of coins
+  tl.to(S,{exposure:.78,duration:1.4,ease:'power2.out'},0)
+    .to(S,{beam:1,duration:1.6,ease:'power2.inOut'},.05)
+    .to(S,{source:1,duration:1.2,ease:'power2.out'},.1)
+    .to(S,{grid:1,duration:1.8,ease:'power2.inOut'},.4)
+    .to(S,{dust:1,duration:1.8,ease:'power1.out'},.3)
+    .to(S,{rainT:3.4,duration:3.4,ease:'none'},.05)
+    .to(S,{dof:1,duration:.6,ease:'power1.out'},.05)
+    .to(S,{dof:0,duration:.9,ease:'power2.inOut'},2.7)
+  // the hero: falls through the beam tumbling, caught softly at the centre
+    .to(S,{y:.12,duration:1.45,ease:'expo.out'},.22+H)
+    .to(S,{x:0,duration:1.7,ease:'power2.out'},.22+H)
+    .fromTo(S,{ry:2.8},{ry:0,duration:1.8,ease:'power3.out'},.22+H)
+    .to(S,{z:0,duration:1.35,ease:'power3.out'},.22+H)
+    .to(S,{rx:0,duration:1.7,ease:'power3.out'},.22+H)
+    .to(S,{rz:0,duration:1.7,ease:'elastic.out(1,.55)'},.5+H)
+    .to(S,{keyframes:[{ca:.008,duration:.25,ease:'power2.out'},{ca:0,duration:.9,ease:'power2.out'}]},.18+H)
+  // impact: a soft ripple through the grid, bloom breathes, a glint sweeps the face
+    .to(S,{keyframes:[{bloom:.6,duration:.25,ease:'power2.out'},{bloom:.36,duration:1.1,ease:'power2.inOut'}]},1.02+H)
+    .to(S,{env:1.05,duration:1.25,ease:'power2.inOut'},.95+H)
+  // a smooth double turn under the light
+    .to(S,{spin:Math.PI*4,duration:SP+.35,ease:'power3.inOut'},1.5+H)
+  // park: rises into the emblem slot
+    .to(S,{settle:1,duration:1.15,ease:'power3.inOut'},1.95+H+SP)
+    .to(S,{env:.2,duration:1.3,ease:'power2.inOut'},2.05+H+SP)
+    .to(S,{idle:1,duration:1.4,ease:'power2.inOut'},3.0+H+SP)
+    .to(S,{grid2:1,duration:1.6,ease:'power2.inOut'},2.3+H+SP);
+
+  // typography
+  const letters=$$('.vx-word span');
+  const R=2.2+H+SP; // title reveal start
+  tl.to(S,{dotT:2.4,duration:2.4,ease:'none'},R)
+    .fromTo(letters,{opacity:0},{keyframes:[{opacity:.1,duration:.3,ease:'power1.inOut',delay:.45},{opacity:.42,duration:.4,ease:'power1.inOut'},{opacity:1,duration:.55,ease:'power2.inOut'}]},R)
+    .to(S,{dotFade:1,duration:.7,ease:'power2.in'},R+.95)
+    .fromTo('.vx-tag',{opacity:0,y:12,filter:'blur(6px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,clearProps:'filter'},3.3+H+SP)
+    .fromTo('.vx-btn',{opacity:0,y:16},{opacity:1,y:0,duration:.9,stagger:.08,clearProps:'transform'},3.5+H+SP)
+    .fromTo('.vx-nav .vx-a',{opacity:0,y:-8},{opacity:1,y:0,duration:.8,stagger:.06},3.6+H+SP)
+    .add(()=>{hero.classList.add('live');layoutGrid();unlockScroll()},3.5+H+SP);
+  return tl;
+}
+
+function finalState(){
+  Object.assign(S,{x:0,dof:0,ry:0,grid2:1,spin:0,dotT:9,dotFade:1,rainT:9,exposure:.78,beam:1,grid:1,dust:1,source:1,bloom:.36,env:.2,pulse:-1,ca:0,y:.12,z:0,rx:0,rz:0,settle:1,flip:0,idle:1});
+  gsap.set('.vx-a',{opacity:1});hero.classList.add('live');layoutGrid();unlockScroll();
+}
+
+/* ================================================================
+   Boot: build, warm up shaders, drop the loader, roll
+   ================================================================ */
+(async()=>{
+  try{
+    if(root.classList.contains('vx-static')){goStatic();return}
+    window.__vxStarted=true;clearTimeout(window.__vxFallback);
+    resize();
+    await buildFace();
+    try{await document.fonts.load('400 100px "Michroma"');await document.fonts.load('400 16px "Host Grotesk"')}catch(e){}
+    buildDots();layoutGrid();applyGrid(0);
+    // warm-up behind the loader: make everything that appears later visible for a few black frames,
+    // so shaders compile and textures upload now instead of mid-animation
+    const hidden=[...rainMeshes,dotPts,ripple,backEth,shackle].filter(Boolean);
+    setCoinClip();hidden.forEach(o=>o.visible=true);updateRain(1.2);rainMeshes.forEach(m=>m.visible=true);
+    renderer.compile(scene,camera);composer.render();
+    [dotPts,ripple].forEach(o=>o.visible=false);              // time the heaviest real moment: the rain
+    // calibrate: time a few full frames (with the rain on screen) and lower the resolution until it fits
+    const gl=renderer.getContext(),px=new Uint8Array(4);
+    const timeFrames=()=>{gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const t0=performance.now();
+      for(let i=0;i<3;i++)composer.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return (performance.now()-t0)/3};
+    timeFrames();
+    applyDPR();timeFrames();
+    for(let guard=0;guard<4&&QF>.5&&timeFrames()>15;guard++){QF-=.125;applyDPR()}   // only the coin rain is this heavy; quality recovers after it
+    hidden.forEach(o=>o.visible=false);if(backEth){backEth.visible=true;backVerity.visible=false}
+    render(0);
+    loader.classList.add('done');
+    await new Promise(r=>setTimeout(r,260));
+    loader.classList.add('gone');
+    setTimeout(()=>loader.remove(),700);
+    initLenis();
+    gsap.ticker.lagSmoothing(250,33);   // during the intro a stalled frame slows the shot down instead of skipping ahead
+    gsap.ticker.add(t=>{if(lenis)lenis.raf(t*1000);render(t)});
+    addEventListener('resize',()=>{lenis&&lenis.resize()});
+    if(reduce)finalState();else intro();
+  }catch(err){console.error(err);goStatic();}
+})();
+</script>
+</body>
+</html>

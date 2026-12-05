@@ -1,0 +1,47 @@
+{
+ "note": "Spans that go ahead of the detector's spans: code-point offsets [start, end, kind], detector spans add a confidence. TestFirstMergeFixture checks screen.ApplyDetectionsMap against these cases and test_public_filter.py checks public_filter.py --first.",
+ "cases": [
+  {
+   "name": "partial overlap on both sides",
+   "text": "Note INV-2027-4940. Dana Reyes will pay",
+   "first": [[5, 18, "account_id"]],
+   "detector": [[0, 9, "person", 0.6], [5, 30, "person", 0.9]],
+   "expected": [[0, 4, "person"], [5, 18, "account_id"], [20, 30, "person"]]
+  },
+  {
+   "name": "full overlap",
+   "text": "Ticket BL-1820-810 is closed",
+   "first": [[7, 18, "account_id"]],
+   "detector": [[7, 18, "account_id", 0.95], [10, 14, "order_id", 0.7]],
+   "expected": [[7, 18, "account_id"]]
+  },
+  {
+   "name": "no overlap",
+   "text": "Send Q-2028-5125 to Mira Ash today",
+   "first": [[5, 16, "account_id"]],
+   "detector": [[20, 28, "person", 0.9]],
+   "expected": [[5, 16, "account_id"], [20, 28, "person"]]
+  },
+  {
+   "name": "a free segment that is a public term",
+   "text": "Pay MEM-379021 USDC now",
+   "first": [[4, 14, "account_id"]],
+   "detector": [[4, 19, "account_id", 0.8]],
+   "expected": [[4, 14, "account_id"]]
+  },
+  {
+   "name": "code points, not bytes",
+   "text": "Zahlung für INV-2027-4940 an Jörg Ölund",
+   "first": [[12, 25, "account_id"]],
+   "detector": [[21, 39, "person", 0.9]],
+   "expected": [[12, 25, "account_id"], [26, 39, "person"]]
+  },
+  {
+   "name": "no code",
+   "text": "Pay Mira 5 USDC",
+   "first": [],
+   "detector": [[4, 8, "person", 0.9]],
+   "expected": [[4, 8, "person"]]
+  }
+ ]
+}

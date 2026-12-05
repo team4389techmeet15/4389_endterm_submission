@@ -1,0 +1,30 @@
+;; Seatbelt profile for the bundled Anvil local test network (from sim.sb,
+;; with no network path out).
+;; Deny by default. Anvil may read its program in the helper host app and the
+;; system libraries, write only its state folder, which holds the saved chain
+;; state, and listen on its one port. It connects to nothing: the
+;; chain is a plain chain 31337 with no fork.
+;; Parameters: HELPERS (the helper host app's Contents folder), STATE (its
+;; data folder), PORT (its listening port).
+(version 1)
+(deny default)
+(import "system.sb")
+
+(allow process-exec (literal (string-append (param "HELPERS") "/MacOS/anvil")))
+(allow sysctl-read)
+(allow file-read*
+  (subpath (string-append (param "HELPERS") "/MacOS"))
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/System")
+  (subpath "/private/var/db/timezone")
+  (literal "/private/etc/localtime"))
+(allow file-read* file-write* (subpath (param "STATE")))
+(allow file-read* file-write-data
+  (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
+
+;; The bind rules name IPv4 TCP on the service's own port. Seatbelt takes only
+;; "*" or "localhost" as a host, and a "localhost" rule also matches 0.0.0.0,
+;; so the helper host stops a service that listens beyond 127.0.0.1
+;; (openListeners in cmd/helperhost/ports_darwin.go).
+(allow network-bind network-inbound (local tcp4 (string-append "localhost:" (param "PORT"))))

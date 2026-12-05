@@ -1,0 +1,95 @@
+# Scenario seed of one recorded turn. It holds structural data only: no user text,
+# argument value or result data. Write synthetic text and synthetic results in place of
+# each TODO.
+kind: "observe.scenario_seed"
+version: 1
+source:
+  turn_id: "turn_f1234d75178d892a133a410355a5a990"
+  config_hash: "b4e01d8bb7a9"
+  model_id: "test-model"
+  profile: "hosted_native"
+  wire: "native"
+  privacy_mode: "hosted_strict"
+  build_revision: "fixture"
+trajectory:
+  - n: 1
+    kind: "model"
+    tool: ""
+    outcome: "call"
+    code: ""
+    gate: ""
+    rule: ""
+    calls:
+      - tool: "draft_payment"
+        args_shape:
+          not_an_object: false
+          keys:
+            amount: "number"
+            to: "handle:CONTACT"
+          unknown_keys: 0
+  - n: 2
+    kind: "tool"
+    tool: "draft_payment"
+    args_shape:
+      not_an_object: false
+      keys:
+        amount: "number"
+        to: "handle:CONTACT"
+      unknown_keys: 0
+    outcome: "error"
+    code: "invalid_arguments"
+    gate: "schema"
+    rule: "invalid_arguments"
+  - n: 3
+    kind: "model"
+    tool: ""
+    outcome: "call"
+    code: ""
+    gate: ""
+    rule: ""
+    calls:
+      - tool: "draft_payment"
+        args_shape:
+          not_an_object: false
+          keys:
+            amount: "handle:AMT"
+            to: "handle:CONTACT"
+          unknown_keys: 0
+  - n: 4
+    kind: "tool"
+    tool: "draft_payment"
+    args_shape:
+      not_an_object: false
+      keys:
+        amount: "handle:AMT"
+        to: "handle:CONTACT"
+      unknown_keys: 0
+    outcome: "ok"
+    code: ""
+    gate: "tool"
+    rule: ""
+  - n: 5
+    kind: "model"
+    tool: ""
+    outcome: "reply"
+    code: ""
+    gate: ""
+    rule: ""
+    calls: []
+expect:
+  final_state: "proposed"
+  outcome_code: ""
+  codes:
+    - "invalid_arguments"
+  diagnosis_class: "model"
+inputs:
+  user_messages:
+    - turn_seq: 1
+      text: "TODO"
+    - turn_seq: 3
+      text: "TODO"
+  tool_results:
+    - step: 4
+      tool: "draft_payment"
+      status: "ok"
+      result: "TODO"

@@ -1,0 +1,124 @@
+{
+  "model": "fixture-model",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the assistant inside a wallet app on the Sepolia test network.\nYou cannot sign or send anything. The user reviews every proposal.\nCopy a placeholder exactly as written. Call at most one tool."
+    },
+    {
+      "role": "user",
+      "content": "Send 0.1 ETH to [ADDR_1]."
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tool\":\"propose_transfer\",\"args\":null}"
+    },
+    {
+      "role": "user",
+      "content": "[tool result from propose_transfer] {\"status\":\"error\",\"code\":\"invalid_arguments\",\"retry\":\"fix_arguments\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check first.",
+      "tool_calls": [
+        {
+          "id": "call_2",
+          "type": "function",
+          "function": {
+            "name": "wallet_overview",
+            "arguments": "{}"
+          }
+        },
+        {
+          "id": "call_3",
+          "type": "function",
+          "function": {
+            "name": "propose_transfer",
+            "arguments": "{\"to\":\"[ADDR_1]\",\"amount\":\"0.1\",\"token\":\"ETH\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"status\":\"ok\",\"data\":{\"balances\":[\"1.2 ETH\"]}}",
+      "tool_call_id": "call_2"
+    },
+    {
+      "role": "tool",
+      "content": "{\"status\":\"ok\",\"data\":{\"draft\":\"ready\"}}",
+      "tool_call_id": "call_3"
+    }
+  ],
+  "stream": true,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "wallet_overview",
+        "description": "Read the balances of the user's wallet.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "Search the web. The user approves the query first.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "propose_transfer",
+        "description": "Propose sending a token to one recipient. The user reviews it.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "type": "string",
+              "pattern": "^\\[(ADDR|CONTACT)_[0-9]+\\]$"
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            "token": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]{2,10}$"
+            }
+          },
+          "required": [
+            "to",
+            "amount",
+            "token"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "cache_prompt": true
+}

@@ -1,0 +1,23 @@
+dbs=2 skipped=2 turns=16 signal_turns=10 clusters=10
+cache measured=30 breaks=budget_notice:1,tainted_prior:1 reuse=0.9707 cached=0
+latency p50/p95 ttft_ms=3/3 model_ms=10/20 rpc_ms=0/10 sim_ms=0/0 detector_ms=0/0 ingress_ms=4/4 tokens=215/625
+cluster tag=tool_schema class=model code=invalid_arguments tool=draft_payment field=amount turns=3 calls=3 models=2 ex=turn_29b252d92779384711bc2a2fd43f3556,turn_f1234d75178d892a133a410355a5a990,turn_f7131328fbd173d08d37c894458d1e79
+cluster tag=tool class=tool code=lookup_unavailable tool=lookup field=- turns=2 calls=2 models=1 ex=turn_25bf8e1a2393f1108d37029b3df55932,turn_cba06b5736faf67e54b07b561eae9439
+cluster tag=model class=model code=BUDGET_ENDED tool=- field=- turns=1 calls=1 models=1 ex=turn_0af96a8ed622a394e8b2a239284ee46e
+cluster tag=loop class=model code=budget_ended tool=get_balance field=- turns=1 calls=1 models=1 ex=turn_0af96a8ed622a394e8b2a239284ee46e
+cluster tag=harness class=harness code=config_unverified tool=- field=- turns=1 calls=1 models=1 ex=turn_97b7e2db799e2b79e65f418b42a7d305
+cluster tag=policy class=policy code=explain_only tool=draft_payment field=- turns=1 calls=1 models=1 ex=turn_0818ab2593f5cb6c2daa8ffdd20578aa
+cluster tag=model class=model code=invalid_arguments tool=get_balance field=- turns=1 calls=1 models=1 ex=turn_25bf8e1a2393f1108d37029b3df55932
+cluster tag=provider class=provider code=provider_unavailable tool=- field=- turns=1 calls=1 models=1 ex=turn_5c4c1964340aca5b65393bbe9d3249cd
+cluster tag=loop class=model code=repeated_call tool=get_balance field=- turns=1 calls=1 models=1 ex=turn_25e2b6b106523880e27763084ffa6a07
+cluster tag=provider class=provider code=retried tool=- field=- turns=1 calls=1 models=1 ex=turn_5c4c1964340aca5b65393bbe9d3249cd
+recovery code=budget_ended stalled=1
+recovery code=explain_only moved_on=1
+recovery code=invalid_arguments moved_on=1 recovered=2
+recovery code=lookup_unavailable moved_on=2
+recovery code=repeated_call moved_on=1
+cohort config=b4e01d8bb7a9 model=test-model profile=hosted_native mode=hosted_strict turns=9 signal=5 model=3 none=4 policy=1 provider=1
+cohort config=f84213985a8a model=other-model profile=hosted_native mode=hosted_strict turns=3 signal=2 model=2 none=1
+cohort config=cd4e51498506 model=local-model profile=local_json mode=local_standard turns=2 signal=1 model=1 none=1
+cohort config=abababababab model=test-model profile=hosted_native mode=hosted_strict turns=1 signal=1 harness=1
+cohort config=cd4e51498506 model=local-model profile=- mode=- turns=1 signal=1 tool=1

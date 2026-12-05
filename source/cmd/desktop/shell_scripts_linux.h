@@ -1,0 +1,77 @@
+/* Generated from shell_darwin.m JS lock scripts; keep in sync with it. */
+#ifndef AL_SHELL_SCRIPTS_LINUX_H
+#define AL_SHELL_SCRIPTS_LINUX_H
+
+static const char *const kALSinkLockScript =
+    "(() => {"
+    "  const deny = (name) => function () { throw new TypeError(name + ' is disabled in Access Layer'); };"
+    "  const lockSetter = (proto, prop) => {"
+    "    const d = proto && Object.getOwnPropertyDescriptor(proto, prop);"
+    "    if (d && d.configurable) Object.defineProperty(proto, prop, { get: d.get, set: deny(prop), configurable: false });"
+    "  };"
+    "  const lockValue = (obj, prop, value) => {"
+    "    if (obj && prop in obj) Object.defineProperty(obj, prop, { value, writable: false, configurable: false });"
+    "  };"
+    "  const lockMethod = (obj, prop) => lockValue(obj, prop, deny(prop));"
+    "  lockSetter(Element.prototype, 'outerHTML');"
+    "  lockSetter(ShadowRoot.prototype, 'innerHTML');"
+    "  lockSetter(HTMLIFrameElement.prototype, 'srcdoc');"
+    "  lockMethod(Element.prototype, 'insertAdjacentHTML');"
+    "  lockMethod(Element.prototype, 'setHTMLUnsafe');"
+    "  lockMethod(ShadowRoot.prototype, 'setHTMLUnsafe');"
+    "  lockMethod(Document, 'parseHTMLUnsafe');"
+    "  lockMethod(Document.prototype, 'write');"
+    "  lockMethod(Document.prototype, 'writeln');"
+    "  lockMethod(Document.prototype, 'execCommand');"
+    "  lockMethod(Range.prototype, 'createContextualFragment');"
+    "  lockMethod(DOMParser.prototype, 'parseFromString');"
+    "  const unsafeAttr = (name) => { const n = String(name).toLowerCase(); return n.startsWith('on') || n === 'srcdoc'; };"
+    "  const setAttr = Element.prototype.setAttribute;"
+    "  const setAttrNS = Element.prototype.setAttributeNS;"
+    "  lockValue(Element.prototype, 'setAttribute', function (name, value) {"
+    "    if (unsafeAttr(name)) throw new TypeError('setAttribute(' + name + ') is disabled in Access Layer');"
+    "    return setAttr.call(this, name, value);"
+    "  });"
+    "  lockValue(Element.prototype, 'setAttributeNS', function (ns, name, value) {"
+    "    if (unsafeAttr(String(name).split(':').pop())) throw new TypeError('setAttributeNS(' + name + ') is disabled in Access Layer');"
+    "    return setAttrNS.call(this, ns, name, value);"
+    "  });"
+    "  const frameTags = new Set(['iframe', 'frame', 'object', 'embed']);"
+    "  const createEl = Document.prototype.createElement;"
+    "  const createElNS = Document.prototype.createElementNS;"
+    "  lockValue(Document.prototype, 'createElement', function (tag, opts) {"
+    "    if (frameTags.has(String(tag).toLowerCase())) throw new TypeError('<' + tag + '> is disabled in Access Layer');"
+    "    return createEl.call(this, tag, opts);"
+    "  });"
+    "  lockValue(Document.prototype, 'createElementNS', function (ns, tag, opts) {"
+    "    if (frameTags.has(String(tag).split(':').pop().toLowerCase())) throw new TypeError('<' + tag + '> is disabled in Access Layer');"
+    "    return createElNS.call(this, ns, tag, opts);"
+    "  });"
+    "  lockValue(window, 'eval', deny('eval'));"
+    "  const ctors = [function () {}, async function () {}, function* () {}, async function* () {}].map((f) => f.constructor);"
+    "  for (const C of ctors) {"
+    "    const blocked = deny(C.name || 'Function');"
+    "    lockValue(C.prototype, 'constructor', blocked);"
+    "  }"
+    "  lockValue(window, 'Function', deny('Function'));"
+    "  for (const t of ['setTimeout', 'setInterval']) {"
+    "    const orig = window[t];"
+    "    lockValue(window, t, function (handler, ...rest) {"
+    "      if (typeof handler !== 'function') throw new TypeError(t + ' with a string is disabled in Access Layer');"
+    "      return orig.call(window, handler, ...rest);"
+    "    });"
+    "  }"
+    "  lockSetter(Element.prototype, 'innerHTML');"
+    "})();";
+
+static const char *const kALWebRTCLockScript =
+    "(() => {"
+    "  for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCSessionDescription', 'RTCIceCandidate', 'RTCDataChannel']) {"
+    "    if (name in window) Object.defineProperty(window, name, { value: function () { throw new TypeError(name + ' is disabled in Access Layer'); }, writable: false, configurable: false });"
+    "  }"
+    "})();";
+
+static const char *const kALSinkProbeScript =
+    "try { document.createElement('div').innerHTML = '<b></b>'; return false; } catch (e) { return e instanceof TypeError; }";
+
+#endif

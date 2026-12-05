@@ -1,0 +1,8 @@
+data: {"choices": [{"index": 0, "delta": {"content": "{\"tool\":\"reply\",\"args\":{\"text\":\"hi\"}}"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": " {\"tool\":\"reply\",\"args\":{\"text\":\"again\"}}"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}], "model": "fixture-model"}
+
+data: [DONE]
+

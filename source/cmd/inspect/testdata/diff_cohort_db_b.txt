@@ -1,0 +1,37 @@
+A cohort model_id=test-model  10 turns
+B cohort model_id=other-model  3 turns
+
+counts (A -> B)
+  class:harness  1 -> 0
+  class:model  3 -> 2
+  class:none  4 -> 1
+  class:policy  1 -> 0
+  class:provider  1 -> 0
+  signal_turns  6 -> 2
+  turns  10 -> 3
+
+clusters
+  disappeared  BUDGET_ENDED - -  model model  turns 1  calls 1
+  disappeared  budget_ended get_balance -  model loop  turns 1  calls 1
+  disappeared  config_unverified - -  harness harness  turns 1  calls 1
+  disappeared  explain_only draft_payment -  policy policy  turns 1  calls 1
+  disappeared  provider_unavailable - -  provider provider  turns 1  calls 1
+  disappeared  repeated_call get_balance -  model loop  turns 1  calls 1
+  disappeared  retried - -  provider provider  turns 1  calls 1
+  changed      invalid_arguments draft_payment amount  turns 1 -> 2  calls 1 -> 2
+
+cache (A -> B)
+  breaks:budget_notice  1 -> 0
+  breaks:tainted_prior  1 -> 0
+  cached_token_requests  0 -> 0
+  measured_requests  20 -> 7
+  reuse_ratio  0.973 -> 0.9592
+
+latency p50/p95 (A -> B)
+  ttft_ms  3/3 (n 20) -> 3/3 (n 7)
+  model_ms  10/20 (n 10) -> 10/15 (n 3)
+  rpc_ms  0/10 (n 10) -> 0/5 (n 3)
+  sim_ms  0/0 (n 10) -> 0/0 (n 3)
+  detector_ms  0/0 (n 10) -> 0/0 (n 3)
+  ingress_ms  4/4 (n 10) -> 4/4 (n 3)
+  tokens  216/625 (n 10) -> 215/317 (n 3)

@@ -1,0 +1,3 @@
+replay turns=3 pass=1 differ=0 skip=2
+skip turn_cba06b5736faf67e54b07b561eae9439 #1 no_diagnostics
+skip turn_c071cf5f5ed6f884cc70155b6f05f755 #5 not_finished

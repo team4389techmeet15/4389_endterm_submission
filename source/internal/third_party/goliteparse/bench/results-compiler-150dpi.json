@@ -1,0 +1,164 @@
+{
+  "compile_ms": 7513.216,
+  "dpi": 150,
+  "engine": "wazero compiler",
+  "peak_rss_mb": 928.34375,
+  "results": [
+    {
+      "case": "northline-clean",
+      "pages": 2,
+      "ms_per_page": 8416.9275,
+      "ocr_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "text_layer_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "ocr_value_near_label": {
+        "amount_due": "350.50"
+      },
+      "ocr_cer_vs_text_layer": 0.1337719298245614,
+      "ocr_lines": 31,
+      "ocr_mean_confidence": 0.9898303751612902,
+      "first_call_ms": 16886.617,
+      "warm_call_ms_mean": 16833.855
+    },
+    {
+      "case": "northline-text-layer-conflict",
+      "pages": 2,
+      "ms_per_page": 8560.777,
+      "ocr_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "text_layer_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "ocr_value_near_label": {
+        "amount_due": "350.50"
+      },
+      "ocr_cer_vs_text_layer": -1,
+      "ocr_lines": 31,
+      "ocr_mean_confidence": 0.9895501364516128,
+      "first_call_ms": 17011.484,
+      "warm_call_ms_mean": 17121.554
+    },
+    {
+      "case": "northline-bad-arithmetic",
+      "pages": 2,
+      "ms_per_page": 8499.1775,
+      "ocr_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "text_layer_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "ocr_value_near_label": {
+        "amount_due": "355.00"
+      },
+      "ocr_cer_vs_text_layer": 0.1337719298245614,
+      "ocr_lines": 31,
+      "ocr_mean_confidence": 0.9897945790322579,
+      "first_call_ms": 17976.082,
+      "warm_call_ms_mean": 16998.355
+    },
+    {
+      "case": "northline-photo-page1",
+      "pages": 1,
+      "ms_per_page": 9418.191,
+      "ocr_found": {
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Northline Printing": true,
+        "phrase:Tax 9%": true,
+        "subtotal": true,
+        "tax": true
+      },
+      "text_layer_found": {},
+      "ocr_value_near_label": {
+        "amount_due": ""
+      },
+      "ocr_cer_vs_text_layer": -1,
+      "ocr_lines": 22,
+      "ocr_mean_confidence": 0.9923611577272726,
+      "first_call_ms": 11474,
+      "warm_call_ms_mean": 9418.191
+    },
+    {
+      "case": "northline-photo-page2",
+      "pages": 1,
+      "ms_per_page": 7895.186,
+      "ocr_found": {
+        "amount_due": true,
+        "deposit": true,
+        "gross": true,
+        "invoice_number": true,
+        "phrase:Amount due": true,
+        "phrase:Deposit paid": true,
+        "phrase:Northline Printing": true
+      },
+      "text_layer_found": {},
+      "ocr_value_near_label": {
+        "amount_due": "350.50"
+      },
+      "ocr_cer_vs_text_layer": -1,
+      "ocr_lines": 9,
+      "ocr_mean_confidence": 0.9889311277777778,
+      "first_call_ms": 7988.14,
+      "warm_call_ms_mean": 7895.186
+    }
+  ]
+}

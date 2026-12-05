@@ -1,0 +1,42 @@
+databases 2 read, 2 skipped; turns 16, 0 not readable
+
+cohorts
+  config        model        profile        mode            turns  signal  classes
+  b4e01d8bb7a9  test-model   hosted_native  hosted_strict   9      5       model 3, none 4, policy 1, provider 1
+  f84213985a8a  other-model  hosted_native  hosted_strict   3      2       model 2, none 1
+  cd4e51498506  local-model  local_json     local_standard  2      1       model 1, none 1
+  abababababab  test-model   hosted_native  hosted_strict   1      1       harness 1
+  cd4e51498506  local-model  -              -               1      1       tool 1
+
+clusters (largest first)
+  turns  calls  models  class     tag          code                  tool           field   examples
+  3      3      2       model     tool_schema  invalid_arguments     draft_payment  amount  turn_29b252d92779384711bc2a2fd43f3556 turn_f1234d75178d892a133a410355a5a990 turn_f7131328fbd173d08d37c894458d1e79
+  2      2      1       tool      tool         lookup_unavailable    lookup         -       turn_25bf8e1a2393f1108d37029b3df55932 turn_cba06b5736faf67e54b07b561eae9439
+  1      1      1       model     model        BUDGET_ENDED          -              -       turn_0af96a8ed622a394e8b2a239284ee46e
+  1      1      1       model     loop         budget_ended          get_balance    -       turn_0af96a8ed622a394e8b2a239284ee46e
+  1      1      1       harness   harness      config_unverified     -              -       turn_97b7e2db799e2b79e65f418b42a7d305
+  1      1      1       policy    policy       explain_only          draft_payment  -       turn_0818ab2593f5cb6c2daa8ffdd20578aa
+  1      1      1       model     model        invalid_arguments     get_balance    -       turn_25bf8e1a2393f1108d37029b3df55932
+  1      1      1       provider  provider     provider_unavailable  -              -       turn_5c4c1964340aca5b65393bbe9d3249cd
+  1      1      1       model     loop         repeated_call         get_balance    -       turn_25e2b6b106523880e27763084ffa6a07
+  1      1      1       provider  provider     retried               -              -       turn_5c4c1964340aca5b65393bbe9d3249cd
+
+recovery after the first signal the model can act on
+  budget_ended  stalled 1
+  explain_only  moved_on 1
+  invalid_arguments  moved_on 1, recovered 2
+  lookup_unavailable  moved_on 2
+  repeated_call  moved_on 1
+
+cache
+  measured requests 30  prefix breaks budget_notice 1, tainted_prior 1  reuse ratio 0.9707  requests with a cached-token count 0
+
+latency (nearest rank)
+  metric       n   p50  p95
+  ttft_ms      27  3    3
+  model_ms     16  10   20
+  rpc_ms       16  0    10
+  sim_ms       16  0    0
+  detector_ms  16  0    0
+  ingress_ms   15  4    4
+  tokens       16  215  625

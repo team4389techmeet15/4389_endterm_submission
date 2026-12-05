@@ -1,0 +1,9036 @@
+{
+ "source": "https://api.llama.fi/protocols",
+ "recorded_at": "2026-11-28",
+ "protocols": [
+  {
+   "slug": "1212-capital",
+   "name": "1212 Capital",
+   "category": "Risk Curators",
+   "site": "https://1212.capital/",
+   "github": []
+  },
+  {
+   "slug": "1inch-swap",
+   "name": "1inch Swap",
+   "category": "DEX Aggregator",
+   "site": "https://1inch.com/",
+   "github": []
+  },
+  {
+   "slug": "1sec",
+   "name": "1sec",
+   "category": "Bridge",
+   "site": "https://1sec.to/",
+   "github": []
+  },
+  {
+   "slug": "2xswap",
+   "name": "2xSwap",
+   "category": "Derivatives",
+   "site": "https://2xswap.com/",
+   "github": [
+    "XUser77"
+   ]
+  },
+  {
+   "slug": "3f",
+   "name": "3F",
+   "category": "Leveraged Farming",
+   "site": "https://3f.xyz/",
+   "github": [
+    "3FLabs"
+   ]
+  },
+  {
+   "slug": "3jane-lending",
+   "name": "3Jane Lending",
+   "category": "Uncollateralized Lending",
+   "site": "https://3jane.xyz/",
+   "github": []
+  },
+  {
+   "slug": "3jane-options",
+   "name": "3Jane Options",
+   "category": "Options Vault",
+   "site": "https://3jane.xyz/",
+   "github": []
+  },
+  {
+   "slug": "9inch-v2",
+   "name": "9inch V2",
+   "category": "Dexs",
+   "site": "https://app.9inch.io/",
+   "github": []
+  },
+  {
+   "slug": "9summits",
+   "name": "9Summits",
+   "category": "Risk Curators",
+   "site": "https://9summits.io/",
+   "github": []
+  },
+  {
+   "slug": "aarna-protocol",
+   "name": "Aarna Protocol",
+   "category": "Yield",
+   "site": "https://aarna.ai/",
+   "github": []
+  },
+  {
+   "slug": "aave-arc",
+   "name": "Aave Arc",
+   "category": "Lending",
+   "site": "https://aave.com/",
+   "github": []
+  },
+  {
+   "slug": "aave-horizon-rwa",
+   "name": "Aave Horizon RWA",
+   "category": "Lending",
+   "site": "https://app.aave.com/",
+   "github": []
+  },
+  {
+   "slug": "aave-v1",
+   "name": "Aave V1",
+   "category": "Lending",
+   "site": "https://aave.com/",
+   "github": []
+  },
+  {
+   "slug": "aave-v2",
+   "name": "Aave V2",
+   "category": "Lending",
+   "site": "https://aave.com/",
+   "github": []
+  },
+  {
+   "slug": "aave-v3",
+   "name": "Aave V3",
+   "category": "Lending",
+   "site": "https://aave.com/",
+   "github": []
+  },
+  {
+   "slug": "aave-v4",
+   "name": "Aave V4",
+   "category": "Lending",
+   "site": "https://aave.com/",
+   "github": []
+  },
+  {
+   "slug": "aavegotchi",
+   "name": "Aavegotchi",
+   "category": "Gaming",
+   "site": "https://aavegotchi.com/",
+   "github": [
+    "aavegotchi"
+   ]
+  },
+  {
+   "slug": "abracadabra-spell",
+   "name": "Abracadabra Spell",
+   "category": "CDP",
+   "site": "https://abracadabra.money/",
+   "github": []
+  },
+  {
+   "slug": "abstract",
+   "name": "Abstract",
+   "category": "Chain",
+   "site": "https://abs.xyz/",
+   "github": []
+  },
+  {
+   "slug": "accountable",
+   "name": "Accountable",
+   "category": "Uncollateralized Lending",
+   "site": "https://accountable.capital/",
+   "github": []
+  },
+  {
+   "slug": "accumulated-finance-liquid-staking",
+   "name": "Accumulated Finance Liquid Staking",
+   "category": "Liquid Staking",
+   "site": "https://accumulated.finance/",
+   "github": []
+  },
+  {
+   "slug": "acre",
+   "name": "Acre",
+   "category": "Yield",
+   "site": "https://acre.fi/",
+   "github": [
+    "acre-btc"
+   ]
+  },
+  {
+   "slug": "across",
+   "name": "Across",
+   "category": "Cross Chain Bridge",
+   "site": "https://across.to/",
+   "github": [
+    "across-protocol"
+   ]
+  },
+  {
+   "slug": "ad-astra-bridge",
+   "name": "Ad-Astra Bridge",
+   "category": "Bridge",
+   "site": "https://ad-astra.multiversx.com/",
+   "github": []
+  },
+  {
+   "slug": "adi-bridge",
+   "name": "ADI Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.adifoundation.ai/",
+   "github": []
+  },
+  {
+   "slug": "aegis-yusd",
+   "name": "Aegis YUSD",
+   "category": "Basis Trading",
+   "site": "https://app.aegis.im/",
+   "github": []
+  },
+  {
+   "slug": "aera-v2",
+   "name": "Aera V2",
+   "category": "Onchain Capital Allocator",
+   "site": "https://aera.finance/",
+   "github": []
+  },
+  {
+   "slug": "aera-v3",
+   "name": "Aera V3",
+   "category": "Onchain Capital Allocator",
+   "site": "https://aera.finance/",
+   "github": []
+  },
+  {
+   "slug": "aero-basic",
+   "name": "Aero Basic",
+   "category": "Dexs",
+   "site": "https://aero.xyz/",
+   "github": []
+  },
+  {
+   "slug": "aero-slipstream",
+   "name": "Aero Slipstream",
+   "category": "Dexs",
+   "site": "https://aero.xyz/",
+   "github": []
+  },
+  {
+   "slug": "aethir",
+   "name": "Aethir",
+   "category": "Developer Tools",
+   "site": "https://aethir.com/",
+   "github": []
+  },
+  {
+   "slug": "aevo-perps",
+   "name": "Aevo Perps",
+   "category": "Derivatives",
+   "site": "https://app.aevo.xyz/",
+   "github": []
+  },
+  {
+   "slug": "affine-defi-earn",
+   "name": "Affine DeFi Earn",
+   "category": "Yield Aggregator",
+   "site": "https://app.affinedefi.com/",
+   "github": []
+  },
+  {
+   "slug": "affine-restaking",
+   "name": "Affine Restaking",
+   "category": "Liquid Restaking",
+   "site": "https://app.affinedefi.com/",
+   "github": []
+  },
+  {
+   "slug": "ai-hedge",
+   "name": "AI Hedge",
+   "category": "Yield Aggregator",
+   "site": "https://aihedge.finance/",
+   "github": [
+    "aihedge-finance"
+   ]
+  },
+  {
+   "slug": "airpuff",
+   "name": "AirPuff",
+   "category": "Leveraged Farming",
+   "site": "https://airpuff.io/",
+   "github": [
+    "Airpuff"
+   ]
+  },
+  {
+   "slug": "ajna-v1",
+   "name": "Ajna V1",
+   "category": "Lending",
+   "site": "https://ajna.finance/",
+   "github": []
+  },
+  {
+   "slug": "ajna-v2",
+   "name": "Ajna V2",
+   "category": "Lending",
+   "site": "https://ajna.finance/",
+   "github": []
+  },
+  {
+   "slug": "akronswap",
+   "name": "Akronswap",
+   "category": "Dexs",
+   "site": "https://akronswap.com/",
+   "github": [
+    "akron-finance"
+   ]
+  },
+  {
+   "slug": "aladdin-dao",
+   "name": "Aladdin DAO",
+   "category": "Yield Aggregator",
+   "site": "https://aladdin.club/",
+   "github": [
+    "AladdinDAO"
+   ]
+  },
+  {
+   "slug": "alchemix-v2",
+   "name": "Alchemix V2",
+   "category": "Synthetics",
+   "site": "https://alchemix.fi/",
+   "github": []
+  },
+  {
+   "slug": "alchemix-v3",
+   "name": "Alchemix V3",
+   "category": "Synthetics",
+   "site": "https://alchemix.fi/",
+   "github": []
+  },
+  {
+   "slug": "alcor-bridge",
+   "name": "Alcor Bridge",
+   "category": "Bridge",
+   "site": "https://alcor.exchange/",
+   "github": []
+  },
+  {
+   "slug": "alcum",
+   "name": "Alcum",
+   "category": "Yield",
+   "site": "https://alcum.com/",
+   "github": []
+  },
+  {
+   "slug": "alienx",
+   "name": "AlienX",
+   "category": "Chain",
+   "site": "https://alienxchain.io/",
+   "github": []
+  },
+  {
+   "slug": "allbridge-classic",
+   "name": "Allbridge Classic",
+   "category": "Bridge",
+   "site": "https://app.allbridge.io/",
+   "github": []
+  },
+  {
+   "slug": "allstake",
+   "name": "Allstake",
+   "category": "Restaking",
+   "site": "https://allstake.org/",
+   "github": [
+    "allstake"
+   ]
+  },
+  {
+   "slug": "almanak",
+   "name": "Almanak",
+   "category": "Onchain Capital Allocator",
+   "site": "https://almanak.co/",
+   "github": [
+    "almanak-co"
+   ]
+  },
+  {
+   "slug": "alpaca-city",
+   "name": "Alpaca City",
+   "category": "Yield",
+   "site": "https://alpaca.city/",
+   "github": [
+    "AlpacaCity"
+   ]
+  },
+  {
+   "slug": "alphagrowth",
+   "name": "alphagrowth",
+   "category": "Risk Curators",
+   "site": "https://app.euler.finance/",
+   "github": []
+  },
+  {
+   "slug": "alphaping",
+   "name": "AlphaPing",
+   "category": "Risk Curators",
+   "site": "https://alphaping.ch/",
+   "github": []
+  },
+  {
+   "slug": "alphax",
+   "name": "AlphaX",
+   "category": "Derivatives",
+   "site": "https://alphax.com/",
+   "github": [
+    "AlphaX-Protocol"
+   ]
+  },
+  {
+   "slug": "altera-finance",
+   "name": "Altera Finance",
+   "category": "Risk Curators",
+   "site": "https://altera.finance/",
+   "github": []
+  },
+  {
+   "slug": "alterscope",
+   "name": "Alterscope",
+   "category": "Risk Curators",
+   "site": "https://alterscope.org/",
+   "github": []
+  },
+  {
+   "slug": "alto",
+   "name": "Alto",
+   "category": "CDP",
+   "site": "https://altofoundation.org/",
+   "github": [
+    "altomoney"
+   ]
+  },
+  {
+   "slug": "alvara",
+   "name": "Alvara",
+   "category": "Yield Aggregator",
+   "site": "https://alvara.xyz/",
+   "github": [
+    "Alvara-Protocol"
+   ]
+  },
+  {
+   "slug": "ambient",
+   "name": "Ambient",
+   "category": "Dexs",
+   "site": "https://ambient.finance/",
+   "github": [
+    "CrocSwap"
+   ]
+  },
+  {
+   "slug": "ambire-wallet",
+   "name": "Ambire Wallet",
+   "category": "Wallets",
+   "site": "https://ambire.com/",
+   "github": [
+    "AmbireTech"
+   ]
+  },
+  {
+   "slug": "ammalgam-dlex",
+   "name": "Ammalgam DLEX",
+   "category": "Lending",
+   "site": "https://ammalgam.xyz/",
+   "github": []
+  },
+  {
+   "slug": "ammalgam-vaults",
+   "name": "Ammalgam Vaults",
+   "category": "Yield",
+   "site": "https://app.ammalgam.xyz/",
+   "github": []
+  },
+  {
+   "slug": "amphor",
+   "name": "Amphor",
+   "category": "Yield",
+   "site": "https://amphor.io/",
+   "github": []
+  },
+  {
+   "slug": "amphora",
+   "name": "Amphora",
+   "category": "Lending",
+   "site": "https://amphorafinance.com/",
+   "github": [
+    "AmphoraProtocol"
+   ]
+  },
+  {
+   "slug": "ample",
+   "name": "Ample",
+   "category": "Yield Lottery",
+   "site": "https://ample.money/",
+   "github": []
+  },
+  {
+   "slug": "ancient8",
+   "name": "Ancient8",
+   "category": "Chain",
+   "site": "https://ancient8.gg/",
+   "github": []
+  },
+  {
+   "slug": "anemoy-capital",
+   "name": "Anemoy Capital",
+   "category": "RWA",
+   "site": "https://anemoy.io/",
+   "github": []
+  },
+  {
+   "slug": "angle",
+   "name": "Angle",
+   "category": "CDP",
+   "site": "https://app.angle.money/",
+   "github": [
+    "AngleProtocol"
+   ]
+  },
+  {
+   "slug": "angstrom",
+   "name": "Angstrom",
+   "category": "Dexs",
+   "site": "https://angstrom.xyz/",
+   "github": [
+    "SorellaLabs"
+   ]
+  },
+  {
+   "slug": "ankr",
+   "name": "Ankr",
+   "category": "Liquid Staking",
+   "site": "https://ankr.com/",
+   "github": [
+    "Ankr-network"
+   ]
+  },
+  {
+   "slug": "ante-finance",
+   "name": "Ante Finance",
+   "category": "Insurance",
+   "site": "https://ante.finance/",
+   "github": [
+    "antefinance"
+   ]
+  },
+  {
+   "slug": "antfarm-finance",
+   "name": "Antfarm finance",
+   "category": "Liquidity Manager",
+   "site": "https://antfarm.finance/",
+   "github": []
+  },
+  {
+   "slug": "antimatter",
+   "name": "Antimatter",
+   "category": "Options",
+   "site": "https://antimatter.finance/",
+   "github": [
+    "antimatter-dao"
+   ]
+  },
+  {
+   "slug": "anvil",
+   "name": "Anvil",
+   "category": "Collateral Management",
+   "site": "https://anvil.xyz/",
+   "github": [
+    "AcronymFoundation"
+   ]
+  },
+  {
+   "slug": "ao-bridge",
+   "name": "AO Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://ao.arweave.net/",
+   "github": []
+  },
+  {
+   "slug": "ape-finance",
+   "name": "Ape Finance",
+   "category": "Lending",
+   "site": "https://ape.fi/",
+   "github": []
+  },
+  {
+   "slug": "apebond-staking",
+   "name": "ApeBond Staking",
+   "category": "Farm",
+   "site": "https://ape.bond/",
+   "github": []
+  },
+  {
+   "slug": "apechain-bridge",
+   "name": "ApeChain Bridge",
+   "category": "Bridge",
+   "site": "https://apechain.com/",
+   "github": []
+  },
+  {
+   "slug": "apeswap-amm",
+   "name": "ApeSwap AMM",
+   "category": "Dexs",
+   "site": "https://ape.bond/",
+   "github": []
+  },
+  {
+   "slug": "apex-omni",
+   "name": "Apex Omni",
+   "category": "Derivatives",
+   "site": "https://omni.apex.exchange/",
+   "github": []
+  },
+  {
+   "slug": "apex-pro",
+   "name": "ApeX Pro",
+   "category": "Derivatives",
+   "site": "https://apex.exchange/",
+   "github": []
+  },
+  {
+   "slug": "api3",
+   "name": "Api3",
+   "category": "Risk Curators",
+   "site": "https://api3.org/",
+   "github": [
+    "api3dao"
+   ]
+  },
+  {
+   "slug": "apostro",
+   "name": "Apostro",
+   "category": "Risk Curators",
+   "site": "https://apostro.xyz/",
+   "github": []
+  },
+  {
+   "slug": "appchain-bridge",
+   "name": "Appchain Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://appchain.xyz/",
+   "github": []
+  },
+  {
+   "slug": "apx-bridge",
+   "name": "APX Bridge",
+   "category": "Bridge",
+   "site": "https://asterdex.com/",
+   "github": []
+  },
+  {
+   "slug": "apy-finance",
+   "name": "APY Finance",
+   "category": "Yield",
+   "site": "https://apy.finance/",
+   "github": []
+  },
+  {
+   "slug": "arbitrum-bridge",
+   "name": "Arbitrum Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://portal.arbitrum.io/",
+   "github": []
+  },
+  {
+   "slug": "arbitrum-nova-bridge",
+   "name": "Arbitrum Nova Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://portal.arbitrum.io/",
+   "github": []
+  },
+  {
+   "slug": "arc-swap",
+   "name": "Arc Swap",
+   "category": "Services",
+   "site": "https://arc.ai/",
+   "github": []
+  },
+  {
+   "slug": "arca-labs-arcoin",
+   "name": "Arca Labs ArCoin",
+   "category": "RWA",
+   "site": "https://arcalabs.com/",
+   "github": []
+  },
+  {
+   "slug": "arcadia-v1",
+   "name": "Arcadia V1",
+   "category": "Leveraged Farming",
+   "site": "https://arcadia.finance/",
+   "github": []
+  },
+  {
+   "slug": "arch",
+   "name": "Arch",
+   "category": "Indexes",
+   "site": "https://arch.finance/",
+   "github": []
+  },
+  {
+   "slug": "archly-v2",
+   "name": "Archly V2",
+   "category": "Dexs",
+   "site": "https://archly.fi/",
+   "github": []
+  },
+  {
+   "slug": "archon-bridge",
+   "name": "Archon Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.archon.finance/",
+   "github": []
+  },
+  {
+   "slug": "arkham-exchange",
+   "name": "Arkham Exchange",
+   "category": "CEX",
+   "site": "https://arkm.com/",
+   "github": []
+  },
+  {
+   "slug": "arkis",
+   "name": "Arkis",
+   "category": "Lending",
+   "site": "https://arkis.xyz/",
+   "github": [
+    "ArkisXYZ"
+   ]
+  },
+  {
+   "slug": "arkonix",
+   "name": "Arkonix",
+   "category": "Onchain Capital Allocator",
+   "site": "https://arkonix.xyz/",
+   "github": [
+    "Arkonix-finance"
+   ]
+  },
+  {
+   "slug": "armitage-by-wintermute",
+   "name": "Armitage by Wintermute",
+   "category": "Risk Curators",
+   "site": "https://armitage.wintermute.com/",
+   "github": []
+  },
+  {
+   "slug": "arpa-staking",
+   "name": "ARPA Staking",
+   "category": "Staking Pool",
+   "site": "https://staking.arpanetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "arrakis-modular",
+   "name": "Arrakis Modular",
+   "category": "Liquidity Manager",
+   "site": "https://arrakis.finance/",
+   "github": []
+  },
+  {
+   "slug": "arrakis-v1",
+   "name": "Arrakis V1",
+   "category": "Liquidity Manager",
+   "site": "https://arrakis.finance/",
+   "github": []
+  },
+  {
+   "slug": "arrakis-v2",
+   "name": "Arrakis V2",
+   "category": "Liquidity Manager",
+   "site": "https://arrakis.finance/",
+   "github": []
+  },
+  {
+   "slug": "aster-bridge",
+   "name": "Aster Bridge",
+   "category": "Bridge",
+   "site": "https://asterdex.com/",
+   "github": []
+  },
+  {
+   "slug": "asymetrix-protocol",
+   "name": "Asymetrix Protocol",
+   "category": "Yield",
+   "site": "https://asymetrix.io/",
+   "github": []
+  },
+  {
+   "slug": "asymmetry-finance",
+   "name": "Asymmetry Finance",
+   "category": "Indexes",
+   "site": "https://asymmetry.finance/",
+   "github": []
+  },
+  {
+   "slug": "asymmetry-usdaf",
+   "name": "Asymmetry USDaf",
+   "category": "CDP",
+   "site": "https://usdaf.asymmetry.finance/",
+   "github": []
+  },
+  {
+   "slug": "auctus",
+   "name": "Auctus",
+   "category": "Options",
+   "site": "https://auctus.org/",
+   "github": [
+    "AuctusProject"
+   ]
+  },
+  {
+   "slug": "augur",
+   "name": "Augur",
+   "category": "Prediction Market",
+   "site": "https://augur.net/",
+   "github": [
+    "AugurProject"
+   ]
+  },
+  {
+   "slug": "august-digital",
+   "name": "August Digital",
+   "category": "Risk Curators",
+   "site": "https://augustdigital.io/",
+   "github": []
+  },
+  {
+   "slug": "aura",
+   "name": "Aura",
+   "category": "Yield",
+   "site": "https://aura.finance/",
+   "github": [
+    "aurafinance"
+   ]
+  },
+  {
+   "slug": "autofinance",
+   "name": "AUTOfinance",
+   "category": "Yield",
+   "site": "https://auto.finance/",
+   "github": [
+    "Tokemak"
+   ]
+  },
+  {
+   "slug": "autorange",
+   "name": "AutoRange",
+   "category": "Dexs",
+   "site": "https://autorange.xyz/",
+   "github": []
+  },
+  {
+   "slug": "avalanche-core-bridge",
+   "name": "Avalanche Core Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://core.app/",
+   "github": []
+  },
+  {
+   "slug": "avalon-cedefi",
+   "name": "Avalon CeDeFi",
+   "category": "Anchor BTC",
+   "site": "https://avalonfinance.xyz/",
+   "github": []
+  },
+  {
+   "slug": "avalon-finance",
+   "name": "Avalon Finance",
+   "category": "Lending",
+   "site": "https://avalonfinance.xyz/",
+   "github": []
+  },
+  {
+   "slug": "avalon-superearn",
+   "name": "Avalon Superearn",
+   "category": "Yield",
+   "site": "https://app.avalonfinance.xyz/",
+   "github": []
+  },
+  {
+   "slug": "avalon-usda",
+   "name": "Avalon USDa",
+   "category": "CDP",
+   "site": "https://avalonfinance.xyz/",
+   "github": []
+  },
+  {
+   "slug": "avant-aveth",
+   "name": "Avant avETH",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.avantprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "axelar",
+   "name": "Axelar",
+   "category": "Bridge",
+   "site": "https://axelar.network/",
+   "github": []
+  },
+  {
+   "slug": "axelar-cross-chain",
+   "name": "Axelar Cross Chain",
+   "category": "Bridge",
+   "site": "https://axelar.network/",
+   "github": []
+  },
+  {
+   "slug": "axis",
+   "name": "Axis",
+   "category": "Basis Trading",
+   "site": "https://axis.to/",
+   "github": []
+  },
+  {
+   "slug": "aztec-connect",
+   "name": "Aztec Connect",
+   "category": "Privacy",
+   "site": "https://aztec.network/",
+   "github": [
+    "AztecProtocol"
+   ]
+  },
+  {
+   "slug": "backpack",
+   "name": "Backpack",
+   "category": "CEX",
+   "site": "https://backpack.exchange/",
+   "github": []
+  },
+  {
+   "slug": "badger-dao",
+   "name": "Badger DAO",
+   "category": "Yield Aggregator",
+   "site": "https://badger.com/",
+   "github": [
+    "Badger-Finance"
+   ]
+  },
+  {
+   "slug": "balancer-cow-amm",
+   "name": "Balancer CoW AMM",
+   "category": "Dexs",
+   "site": "https://balancer.fi/",
+   "github": []
+  },
+  {
+   "slug": "balancer-v1",
+   "name": "Balancer V1",
+   "category": "Dexs",
+   "site": "https://balancer.fi/",
+   "github": []
+  },
+  {
+   "slug": "balancer-v2",
+   "name": "Balancer V2",
+   "category": "Dexs",
+   "site": "https://balancer.fi/",
+   "github": []
+  },
+  {
+   "slug": "balancer-v3",
+   "name": "Balancer V3",
+   "category": "Dexs",
+   "site": "https://balancer.fi/",
+   "github": []
+  },
+  {
+   "slug": "bancor-v3",
+   "name": "Bancor V3",
+   "category": "Dexs",
+   "site": "https://app.bancor.network/",
+   "github": []
+  },
+  {
+   "slug": "bao-ballast",
+   "name": "BAO Ballast",
+   "category": "CDP",
+   "site": "https://app.baofinance.io/",
+   "github": []
+  },
+  {
+   "slug": "bao-baskets",
+   "name": "BAO Baskets",
+   "category": "Leveraged Farming",
+   "site": "https://app.baofinance.io/",
+   "github": []
+  },
+  {
+   "slug": "bao-markets",
+   "name": "BAO Markets",
+   "category": "Lending",
+   "site": "https://app.baofinance.io/",
+   "github": []
+  },
+  {
+   "slug": "bao-masterchef-v1",
+   "name": "Bao Masterchef V1",
+   "category": "Farm",
+   "site": "https://baofinance.io/",
+   "github": []
+  },
+  {
+   "slug": "base-bridge",
+   "name": "Base Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://docs.base.org/",
+   "github": []
+  },
+  {
+   "slug": "base-protocol",
+   "name": "Base Protocol",
+   "category": "Indexes",
+   "site": "https://baseprotocol.org/",
+   "github": [
+    "Base-Protocol"
+   ]
+  },
+  {
+   "slug": "basedbid",
+   "name": "basedbid",
+   "category": "Launchpad",
+   "site": "https://based.bid/",
+   "github": []
+  },
+  {
+   "slug": "baseline-protocol",
+   "name": "Baseline Protocol",
+   "category": "Liquidity Manager",
+   "site": "https://baseline.markets/",
+   "github": [
+    "0xBaseline"
+   ]
+  },
+  {
+   "slug": "basin-exchange",
+   "name": "Basin Exchange",
+   "category": "Dexs",
+   "site": "https://basin.exchange/",
+   "github": []
+  },
+  {
+   "slug": "basis-cash",
+   "name": "Basis Cash",
+   "category": "Algo-Stables",
+   "site": "https://basis.cash/",
+   "github": [
+    "Basis-Cash"
+   ]
+  },
+  {
+   "slug": "bb84",
+   "name": "bb84",
+   "category": "Canonical Bridge",
+   "site": "https://bb84.com/",
+   "github": []
+  },
+  {
+   "slug": "beanstalk",
+   "name": "Beanstalk",
+   "category": "Algo-Stables",
+   "site": "https://bean.money/",
+   "github": []
+  },
+  {
+   "slug": "bedrock-unibtc",
+   "name": "Bedrock uniBTC",
+   "category": "Anchor BTC",
+   "site": "https://app.bedrock.technology/",
+   "github": []
+  },
+  {
+   "slug": "bedrock-unieth",
+   "name": "Bedrock uniETH",
+   "category": "Liquid Restaking",
+   "site": "https://bedrock.rockx.com/",
+   "github": []
+  },
+  {
+   "slug": "beefy",
+   "name": "Beefy",
+   "category": "Yield Aggregator",
+   "site": "https://beefy.com/",
+   "github": [
+    "beefyfinance"
+   ]
+  },
+  {
+   "slug": "behodler",
+   "name": "Behodler",
+   "category": "Dexs",
+   "site": "https://behodler.io/",
+   "github": [
+    "Behodler"
+   ]
+  },
+  {
+   "slug": "benddao-ape-staking",
+   "name": "BendDAO APE Staking",
+   "category": "Yield",
+   "site": "https://benddao.xyz/",
+   "github": []
+  },
+  {
+   "slug": "benddao-lending-v1",
+   "name": "BendDAO Lending V1",
+   "category": "NFT Lending",
+   "site": "https://benddao.xyz/",
+   "github": []
+  },
+  {
+   "slug": "bepro-network",
+   "name": "Bepro Network",
+   "category": "Services",
+   "site": "https://layerx.xyz/",
+   "github": [
+    "bepronetwork"
+   ]
+  },
+  {
+   "slug": "bifi",
+   "name": "BiFi",
+   "category": "Lending",
+   "site": "https://bifi.finance/",
+   "github": [
+    "bifrost-platform"
+   ]
+  },
+  {
+   "slug": "bifrost-liquid-staking",
+   "name": "Bifrost Liquid Staking",
+   "category": "Liquid Staking",
+   "site": "https://app.bifrost.io/",
+   "github": []
+  },
+  {
+   "slug": "big-data-protocol",
+   "name": "Big Data Protocol",
+   "category": "Yield",
+   "site": "https://bigdataprotocol.com/",
+   "github": [
+    "bigdataprotocol"
+   ]
+  },
+  {
+   "slug": "bigone",
+   "name": "BigONE",
+   "category": "CEX",
+   "site": "https://big.one/",
+   "github": []
+  },
+  {
+   "slug": "bim-yield",
+   "name": "BIM Yield",
+   "category": "Yield Aggregator",
+   "site": "https://exchange.bim.finance/",
+   "github": []
+  },
+  {
+   "slug": "bima-cdp",
+   "name": "BIMA CDP",
+   "category": "CDP",
+   "site": "https://bima.money/",
+   "github": []
+  },
+  {
+   "slug": "bima-lending",
+   "name": "BIMA Lending",
+   "category": "Lending",
+   "site": "https://bima.money/",
+   "github": []
+  },
+  {
+   "slug": "binance-cex",
+   "name": "Binance CEX",
+   "category": "CEX",
+   "site": "https://binance.com/",
+   "github": []
+  },
+  {
+   "slug": "binance-staked-eth",
+   "name": "Binance staked ETH",
+   "category": "Liquid Staking",
+   "site": "https://binance.com/",
+   "github": []
+  },
+  {
+   "slug": "bingx",
+   "name": "BingX",
+   "category": "CEX",
+   "site": "https://bingx.com/",
+   "github": []
+  },
+  {
+   "slug": "bio-protocol",
+   "name": "Bio Protocol",
+   "category": "Launchpad",
+   "site": "https://bio.xyz/",
+   "github": [
+    "bio-xyz"
+   ]
+  },
+  {
+   "slug": "biswap-v3",
+   "name": "Biswap V3",
+   "category": "Dexs",
+   "site": "https://biswap.org/",
+   "github": []
+  },
+  {
+   "slug": "bitbond-lockers",
+   "name": "Bitbond Lockers",
+   "category": "Token Locker",
+   "site": "https://tokentool.bitbond.com/",
+   "github": []
+  },
+  {
+   "slug": "bitbond-sales",
+   "name": "Bitbond Sales",
+   "category": "Launchpad",
+   "site": "https://tokentool.bitbond.com/",
+   "github": []
+  },
+  {
+   "slug": "bitfi-basis",
+   "name": "BitFi Basis",
+   "category": "Basis Trading",
+   "site": "https://bitfi.one/",
+   "github": []
+  },
+  {
+   "slug": "bitfinex",
+   "name": "Bitfinex",
+   "category": "CEX",
+   "site": "https://bitfinex.com/",
+   "github": []
+  },
+  {
+   "slug": "bitget",
+   "name": "Bitget",
+   "category": "CEX",
+   "site": "https://bitget.com/",
+   "github": []
+  },
+  {
+   "slug": "bitkan",
+   "name": "BitKan",
+   "category": "CEX",
+   "site": "https://bitkan.com/",
+   "github": []
+  },
+  {
+   "slug": "bitkub",
+   "name": "Bitkub",
+   "category": "CEX",
+   "site": "https://bitkub.com/",
+   "github": []
+  },
+  {
+   "slug": "bitlayer-ybtc-family",
+   "name": "Bitlayer YBTC Family",
+   "category": "Anchor BTC",
+   "site": "https://bitlayer.org/",
+   "github": []
+  },
+  {
+   "slug": "bitlo",
+   "name": "Bitlo",
+   "category": "CEX",
+   "site": "https://bitlo.com/",
+   "github": []
+  },
+  {
+   "slug": "bitmart",
+   "name": "BitMart",
+   "category": "CEX",
+   "site": "https://bitmart.com/",
+   "github": []
+  },
+  {
+   "slug": "bitomato",
+   "name": "BiTomato",
+   "category": "CEX",
+   "site": "https://bitomato.com/",
+   "github": []
+  },
+  {
+   "slug": "bitrue",
+   "name": "Bitrue",
+   "category": "CEX",
+   "site": "https://bitrue.com/",
+   "github": []
+  },
+  {
+   "slug": "bits",
+   "name": "Bits",
+   "category": "Yield",
+   "site": "https://bits.financial/",
+   "github": []
+  },
+  {
+   "slug": "bitstable-finance",
+   "name": "BitStable Finance",
+   "category": "CDP",
+   "site": "https://bitstable.finance/",
+   "github": [
+    "BitStable-Finance"
+   ]
+  },
+  {
+   "slug": "bitstamp",
+   "name": "Bitstamp",
+   "category": "CEX",
+   "site": "https://bitstamp.net/",
+   "github": []
+  },
+  {
+   "slug": "bitswap",
+   "name": "BitSwap",
+   "category": "Cross Chain Bridge",
+   "site": "https://bitswap.site/",
+   "github": []
+  },
+  {
+   "slug": "bitty-lending",
+   "name": "Bitty Lending",
+   "category": "NFT Lending",
+   "site": "https://bitty.io/",
+   "github": []
+  },
+  {
+   "slug": "bitty-vaults",
+   "name": "Bitty Vaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://bitty.io/",
+   "github": []
+  },
+  {
+   "slug": "bitunix",
+   "name": "Bitunix",
+   "category": "CEX",
+   "site": "https://bitunix.com/",
+   "github": []
+  },
+  {
+   "slug": "bitvavo",
+   "name": "Bitvavo",
+   "category": "CEX",
+   "site": "https://bitvavo.com/",
+   "github": []
+  },
+  {
+   "slug": "bitvenus",
+   "name": "BitVenus",
+   "category": "CEX",
+   "site": "https://bvox.com/",
+   "github": []
+  },
+  {
+   "slug": "bitwise",
+   "name": "Bitwise",
+   "category": "Risk Curators",
+   "site": "https://app.morpho.org/",
+   "github": []
+  },
+  {
+   "slug": "blackpool",
+   "name": "BlackPool",
+   "category": "Indexes",
+   "site": "https://blackpool.finance/",
+   "github": [
+    "BlackPool-Finance"
+   ]
+  },
+  {
+   "slug": "blackwing",
+   "name": "Blackwing",
+   "category": "Farm",
+   "site": "https://blackwing.fi/",
+   "github": []
+  },
+  {
+   "slug": "blast-pre-launch-farm",
+   "name": "Blast pre-launch Farm",
+   "category": "Farm",
+   "site": "https://blast.io/",
+   "github": []
+  },
+  {
+   "slug": "block-analitica",
+   "name": "Block Analitica",
+   "category": "Risk Curators",
+   "site": "https://blockanalitica.com/",
+   "github": []
+  },
+  {
+   "slug": "blofin",
+   "name": "BloFin",
+   "category": "CEX",
+   "site": "https://blofin.com/",
+   "github": []
+  },
+  {
+   "slug": "bloxmove",
+   "name": "BloXmove",
+   "category": "Services",
+   "site": "https://bloxmove.com/",
+   "github": []
+  },
+  {
+   "slug": "blueberry",
+   "name": "Blueberry",
+   "category": "Yield",
+   "site": "https://app.blueberry.garden/",
+   "github": []
+  },
+  {
+   "slug": "blur-bids",
+   "name": "Blur Bids",
+   "category": "NFT Marketplace",
+   "site": "https://blur.io/",
+   "github": []
+  },
+  {
+   "slug": "blur-lending",
+   "name": "Blur Lending",
+   "category": "NFT Lending",
+   "site": "https://blur.io/",
+   "github": []
+  },
+  {
+   "slug": "boardwalk",
+   "name": "Boardwalk",
+   "category": "Launchpad",
+   "site": "https://useboardwalk.com/",
+   "github": []
+  },
+  {
+   "slug": "bob-bridge",
+   "name": "BOB Bridge",
+   "category": "Bridge",
+   "site": "https://gobob.xyz/",
+   "github": []
+  },
+  {
+   "slug": "bob-fusion",
+   "name": "BOB Fusion",
+   "category": "Farm",
+   "site": "https://gobob.xyz/",
+   "github": [
+    "bob-collective"
+   ]
+  },
+  {
+   "slug": "boba-bridge",
+   "name": "Boba Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://gateway.boba.network/",
+   "github": []
+  },
+  {
+   "slug": "boringdao",
+   "name": "BoringDAO",
+   "category": "Cross Chain Bridge",
+   "site": "https://boringdao.com/",
+   "github": [
+    "BoringDAO"
+   ]
+  },
+  {
+   "slug": "boson-protocol",
+   "name": "Boson Protocol",
+   "category": "RWA",
+   "site": "https://bosonprotocol.io/",
+   "github": [
+    "bosonprotocol"
+   ]
+  },
+  {
+   "slug": "botto",
+   "name": "Botto",
+   "category": "AI Agents",
+   "site": "https://botto.com/",
+   "github": []
+  },
+  {
+   "slug": "bounce-finance",
+   "name": "Bounce Finance",
+   "category": "Launchpad",
+   "site": "https://bounce.finance/",
+   "github": []
+  },
+  {
+   "slug": "bouncebit-ethena",
+   "name": "BounceBit Ethena",
+   "category": "Yield",
+   "site": "https://portal.bouncebit.io/",
+   "github": []
+  },
+  {
+   "slug": "bouncebit-pre-launch-farm",
+   "name": "BounceBit pre-launch Farm",
+   "category": "Farm",
+   "site": "https://bouncebit.io/",
+   "github": []
+  },
+  {
+   "slug": "bouncebit-prime",
+   "name": "BounceBit Prime",
+   "category": "Basis Trading",
+   "site": "https://prime.bouncebit.io/",
+   "github": []
+  },
+  {
+   "slug": "bracket-escrow-staking",
+   "name": "Bracket Escrow Staking",
+   "category": "Farm",
+   "site": "https://bracket.fi/",
+   "github": []
+  },
+  {
+   "slug": "bracket-lst",
+   "name": "Bracket LST",
+   "category": "Liquid Staking",
+   "site": "https://app.bracket.fi/",
+   "github": []
+  },
+  {
+   "slug": "bracket-vaults",
+   "name": "Bracket Vaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.bracket.fi/",
+   "github": []
+  },
+  {
+   "slug": "brickken",
+   "name": "Brickken",
+   "category": "RWA",
+   "site": "https://brickken.com/",
+   "github": []
+  },
+  {
+   "slug": "bridgers",
+   "name": "Bridgers",
+   "category": "Dexs",
+   "site": "https://bridgers.ai/",
+   "github": []
+  },
+  {
+   "slug": "btcd",
+   "name": "BTCD",
+   "category": "Yield",
+   "site": "https://btcd.fi/",
+   "github": [
+    "BTCDLabs"
+   ]
+  },
+  {
+   "slug": "bundles",
+   "name": "Bundles",
+   "category": "Indexes",
+   "site": "https://bundles.fi/",
+   "github": []
+  },
+  {
+   "slug": "bunni-v1",
+   "name": "Bunni v1",
+   "category": "Liquidity Manager",
+   "site": "https://bunni.pro/",
+   "github": []
+  },
+  {
+   "slug": "bunni-v2",
+   "name": "Bunni V2",
+   "category": "Dexs",
+   "site": "https://bunni.xyz/",
+   "github": []
+  },
+  {
+   "slug": "butter-network",
+   "name": "Butter Network",
+   "category": "Cross Chain Bridge",
+   "site": "https://butterswap.io/",
+   "github": [
+    "butternetwork"
+   ]
+  },
+  {
+   "slug": "button-tranche",
+   "name": "Button Tranche",
+   "category": "Yield",
+   "site": "https://app.button.finance/",
+   "github": []
+  },
+  {
+   "slug": "button-wrappers",
+   "name": "Button Wrappers",
+   "category": "CDP",
+   "site": "https://app.button.finance/",
+   "github": []
+  },
+  {
+   "slug": "bybit",
+   "name": "Bybit",
+   "category": "CEX",
+   "site": "https://bybit.com/",
+   "github": []
+  },
+  {
+   "slug": "bydfi",
+   "name": "BYDFi",
+   "category": "CEX",
+   "site": "https://bydfi.com/",
+   "github": []
+  },
+  {
+   "slug": "byte-exchange",
+   "name": "Byte Exchange",
+   "category": "CEX",
+   "site": "https://bexc.io/",
+   "github": []
+  },
+  {
+   "slug": "byzanlink-rwa-markets",
+   "name": "Byzanlink RWA Markets",
+   "category": "RWA",
+   "site": "https://markets.byzanlink.com/",
+   "github": []
+  },
+  {
+   "slug": "cap",
+   "name": "cap",
+   "category": "Lending",
+   "site": "https://cap.app/",
+   "github": [
+    "cap-labs-dev"
+   ]
+  },
+  {
+   "slug": "capital-dao",
+   "name": "Capital DAO",
+   "category": "Services",
+   "site": "https://capital-dao.xyz/",
+   "github": []
+  },
+  {
+   "slug": "capitaldex",
+   "name": "CapitalDEX",
+   "category": "Dexs",
+   "site": "https://capitaldex.exchange/",
+   "github": []
+  },
+  {
+   "slug": "capyfi",
+   "name": "Capyfi",
+   "category": "Lending",
+   "site": "https://capyfi.com/",
+   "github": []
+  },
+  {
+   "slug": "carbon-defi",
+   "name": "Carbon Defi",
+   "category": "Dexs",
+   "site": "https://app.carbondefi.xyz/",
+   "github": []
+  },
+  {
+   "slug": "cassa",
+   "name": "Cassa",
+   "category": "Risk Curators",
+   "site": "https://cassa.fyi/",
+   "github": []
+  },
+  {
+   "slug": "cbridge",
+   "name": "cBridge",
+   "category": "Bridge",
+   "site": "https://cbridge.celer.network/",
+   "github": [
+    "celer-network"
+   ]
+  },
+  {
+   "slug": "ccip",
+   "name": "CCIP",
+   "category": "Bridge",
+   "site": "https://chain.link/",
+   "github": []
+  },
+  {
+   "slug": "chain-fusion",
+   "name": "Chain Fusion",
+   "category": "Decentralized BTC",
+   "site": "https://dashboard.internetcomputer.org/",
+   "github": []
+  },
+  {
+   "slug": "chainflip-amm",
+   "name": "Chainflip AMM",
+   "category": "Dexs",
+   "site": "https://chainflip.io/",
+   "github": []
+  },
+  {
+   "slug": "chaingpt",
+   "name": "ChainGPT",
+   "category": "Launchpad",
+   "site": "https://pad.chaingpt.org/",
+   "github": []
+  },
+  {
+   "slug": "chainlink-staking",
+   "name": "Chainlink Staking",
+   "category": "Services",
+   "site": "https://chain.link/",
+   "github": []
+  },
+  {
+   "slug": "chainport",
+   "name": "ChainPort",
+   "category": "Bridge",
+   "site": "https://app.chainport.io/",
+   "github": []
+  },
+  {
+   "slug": "chamber-vaults",
+   "name": "Chamber Vaults",
+   "category": "Indexes",
+   "site": "https://chamberfi.com/",
+   "github": []
+  },
+  {
+   "slug": "changex",
+   "name": "Changex",
+   "category": "Yield",
+   "site": "https://changex.io/",
+   "github": []
+  },
+  {
+   "slug": "charm-finance-v1",
+   "name": "Charm Finance V1",
+   "category": "Liquidity Manager",
+   "site": "https://charm.fi/",
+   "github": []
+  },
+  {
+   "slug": "charm-finance-v2",
+   "name": "Charm Finance V2",
+   "category": "Liquidity Manager",
+   "site": "https://alpha.charm.fi/",
+   "github": []
+  },
+  {
+   "slug": "chi-protocol",
+   "name": "Chi Protocol",
+   "category": "Partially Algorithmic Stablecoin",
+   "site": "https://app.chiprotocol.io/",
+   "github": [
+    "Chi-Protocol"
+   ]
+  },
+  {
+   "slug": "cian-automation",
+   "name": "CIAN Automation",
+   "category": "Yield",
+   "site": "https://yieldlayer.cian.app/",
+   "github": []
+  },
+  {
+   "slug": "cian-curating",
+   "name": "CIAN Curating",
+   "category": "Risk Curators",
+   "site": "https://yieldlayer.cian.app/",
+   "github": []
+  },
+  {
+   "slug": "cian-yield-layer",
+   "name": "CIAN Yield Layer",
+   "category": "Yield Aggregator",
+   "site": "https://yieldlayer.cian.app/",
+   "github": []
+  },
+  {
+   "slug": "circle-gateway",
+   "name": "Circle Gateway",
+   "category": "Cross Chain Bridge",
+   "site": "https://circle.com/",
+   "github": []
+  },
+  {
+   "slug": "citadao",
+   "name": "CitaDAO",
+   "category": "RWA",
+   "site": "https://citadao.io/",
+   "github": []
+  },
+  {
+   "slug": "citrea-bridge",
+   "name": "Citrea Bridge",
+   "category": "Bridge",
+   "site": "https://citrea.xyz/",
+   "github": []
+  },
+  {
+   "slug": "civfund",
+   "name": "CivFund",
+   "category": "Yield",
+   "site": "https://civfund.org/",
+   "github": [
+    "CivilizationCIV"
+   ]
+  },
+  {
+   "slug": "clearpool-lending",
+   "name": "Clearpool Lending",
+   "category": "Uncollateralized Lending",
+   "site": "https://clearpool.finance/",
+   "github": []
+  },
+  {
+   "slug": "clearpool-tpool",
+   "name": "Clearpool TPOOL",
+   "category": "RWA",
+   "site": "https://vaults.clearpool.finance/",
+   "github": []
+  },
+  {
+   "slug": "clearstar",
+   "name": "Clearstar",
+   "category": "Risk Curators",
+   "site": "https://clearstar.xyz/",
+   "github": []
+  },
+  {
+   "slug": "clever",
+   "name": "CLever",
+   "category": "Yield",
+   "site": "https://clever.aladdin.club/",
+   "github": [
+    "AladdinDAO"
+   ]
+  },
+  {
+   "slug": "clober-v1",
+   "name": "Clober V1",
+   "category": "Dexs",
+   "site": "https://clober.io/",
+   "github": []
+  },
+  {
+   "slug": "clovis",
+   "name": "Clovis",
+   "category": "Yield Aggregator",
+   "site": "https://clovis.network/",
+   "github": []
+  },
+  {
+   "slug": "coffer-protocol",
+   "name": "Coffer Protocol",
+   "category": "Lending",
+   "site": "https://coffer.bond/",
+   "github": [
+    "blockroad-doo"
+   ]
+  },
+  {
+   "slug": "coinbase-wrapped-staked-eth",
+   "name": "Coinbase Wrapped Staked ETH",
+   "category": "Liquid Staking",
+   "site": "https://coinbase.com/",
+   "github": [
+    "coinbase"
+   ]
+  },
+  {
+   "slug": "coindcx",
+   "name": "CoinDCX",
+   "category": "CEX",
+   "site": "https://coindcx.com/",
+   "github": []
+  },
+  {
+   "slug": "coinex",
+   "name": "CoinEx",
+   "category": "CEX",
+   "site": "https://coinex.com/",
+   "github": []
+  },
+  {
+   "slug": "coinscope",
+   "name": "Coinscope",
+   "category": "Token Locker",
+   "site": "https://coinscope.co/",
+   "github": []
+  },
+  {
+   "slug": "coinsquare",
+   "name": "Coinsquare",
+   "category": "CEX",
+   "site": "https://coinsquare.com/",
+   "github": []
+  },
+  {
+   "slug": "coinstore",
+   "name": "Coinstore",
+   "category": "CEX",
+   "site": "https://coinstore.com/",
+   "github": []
+  },
+  {
+   "slug": "coinw",
+   "name": "CoinW",
+   "category": "CEX",
+   "site": "https://coinw.com/",
+   "github": []
+  },
+  {
+   "slug": "compound-v1",
+   "name": "Compound V1",
+   "category": "Lending",
+   "site": "https://compound.xyz/",
+   "github": []
+  },
+  {
+   "slug": "compound-v2",
+   "name": "Compound V2",
+   "category": "Lending",
+   "site": "https://compound.xyz/",
+   "github": []
+  },
+  {
+   "slug": "compound-v3",
+   "name": "Compound V3",
+   "category": "Lending",
+   "site": "https://compound.xyz/",
+   "github": []
+  },
+  {
+   "slug": "concentrator",
+   "name": "Concentrator",
+   "category": "Yield",
+   "site": "https://concentrator.aladdin.club/",
+   "github": [
+    "AladdinDAO"
+   ]
+  },
+  {
+   "slug": "concrete",
+   "name": "Concrete",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.concrete.xyz/",
+   "github": []
+  },
+  {
+   "slug": "conduit-bridge",
+   "name": "Conduit Bridge",
+   "category": "Bridge",
+   "site": "https://conduit.xyz/",
+   "github": []
+  },
+  {
+   "slug": "conic-finance",
+   "name": "Conic Finance",
+   "category": "Yield",
+   "site": "https://conic.finance/",
+   "github": []
+  },
+  {
+   "slug": "connext",
+   "name": "Connext",
+   "category": "Bridge",
+   "site": "https://connext.network/",
+   "github": []
+  },
+  {
+   "slug": "contango-v1",
+   "name": "Contango V1",
+   "category": "Derivatives",
+   "site": "https://contango.xyz/",
+   "github": []
+  },
+  {
+   "slug": "contango-v2",
+   "name": "Contango V2",
+   "category": "Derivatives",
+   "site": "https://contango.xyz/",
+   "github": []
+  },
+  {
+   "slug": "convertibles",
+   "name": "Convertibles",
+   "category": "Options",
+   "site": "https://convertibles.io/",
+   "github": []
+  },
+  {
+   "slug": "convex-finance",
+   "name": "Convex Finance",
+   "category": "Yield",
+   "site": "https://convexfinance.com/",
+   "github": [
+    "convex-eth"
+   ]
+  },
+  {
+   "slug": "cooler-loans",
+   "name": "Cooler Loans",
+   "category": "Lending",
+   "site": "https://app.olympusdao.finance/",
+   "github": []
+  },
+  {
+   "slug": "core-bridge",
+   "name": "CORE Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.coredao.org/",
+   "github": []
+  },
+  {
+   "slug": "cork-phoenix",
+   "name": "Cork Phoenix",
+   "category": "Insurance",
+   "site": "https://app.cork.tech/",
+   "github": []
+  },
+  {
+   "slug": "cork-v1",
+   "name": "Cork V1",
+   "category": "Insurance",
+   "site": "https://cork.tech/",
+   "github": []
+  },
+  {
+   "slug": "corn-kernels",
+   "name": "Corn Kernels",
+   "category": "Farm",
+   "site": "https://usecorn.com/",
+   "github": []
+  },
+  {
+   "slug": "counterstake",
+   "name": "Counterstake",
+   "category": "Cross Chain Bridge",
+   "site": "https://counterstake.org/",
+   "github": []
+  },
+  {
+   "slug": "cove-boosties",
+   "name": "Cove Boosties",
+   "category": "Yield Aggregator",
+   "site": "https://cove.finance/",
+   "github": []
+  },
+  {
+   "slug": "cove-protocol",
+   "name": "Cove Protocol",
+   "category": "Yield",
+   "site": "https://cove.finance/",
+   "github": []
+  },
+  {
+   "slug": "cozy-earn",
+   "name": "Cozy Earn",
+   "category": "Insurance",
+   "site": "https://cozy.finance/",
+   "github": []
+  },
+  {
+   "slug": "cozy-v1",
+   "name": "Cozy V1",
+   "category": "Insurance",
+   "site": "https://cozy.finance/",
+   "github": []
+  },
+  {
+   "slug": "crafting-finance",
+   "name": "Crafting Finance",
+   "category": "Synthetics",
+   "site": "https://crafting.finance/",
+   "github": []
+  },
+  {
+   "slug": "cream-lending",
+   "name": "CREAM Lending",
+   "category": "Lending",
+   "site": "https://cream.finance/",
+   "github": []
+  },
+  {
+   "slug": "creamswap",
+   "name": "CreamSwap",
+   "category": "Dexs",
+   "site": "https://app.cream.finance/",
+   "github": []
+  },
+  {
+   "slug": "createmytoken",
+   "name": "CreateMyToken",
+   "category": "Launchpad",
+   "site": "https://createmytoken.com/",
+   "github": []
+  },
+  {
+   "slug": "credit-coop",
+   "name": "Credit Coop",
+   "category": "Uncollateralized Lending",
+   "site": "https://creditcoop.xyz/",
+   "github": []
+  },
+  {
+   "slug": "creth2",
+   "name": "CRETH2",
+   "category": "Liquid Staking",
+   "site": "https://classic.cream.finance/",
+   "github": []
+  },
+  {
+   "slug": "cronos-zkevm-bridge",
+   "name": "Cronos zkEVM Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://zkevm.cronos.org/",
+   "github": []
+  },
+  {
+   "slug": "crosschain-bridge",
+   "name": "CrossChain Bridge",
+   "category": "Cross Chain Bridge",
+   "site": "https://app.crosschainbridge.org/",
+   "github": []
+  },
+  {
+   "slug": "crosscurve",
+   "name": "CrossCurve",
+   "category": "Cross Chain Bridge",
+   "site": "https://crosscurve.fi/",
+   "github": [
+    "eywa-protocol"
+   ]
+  },
+  {
+   "slug": "crowdswap",
+   "name": "CrowdSwap",
+   "category": "Dexs",
+   "site": "https://app.crowdswap.org/",
+   "github": []
+  },
+  {
+   "slug": "crvusd",
+   "name": "crvUSD",
+   "category": "CDP",
+   "site": "https://curve.finance/",
+   "github": []
+  },
+  {
+   "slug": "cryptex-v1",
+   "name": "Cryptex V1",
+   "category": "Indexes",
+   "site": "https://cryptex.finance/",
+   "github": []
+  },
+  {
+   "slug": "crypto-com",
+   "name": "Crypto-com",
+   "category": "CEX",
+   "site": "https://crypto.com/",
+   "github": []
+  },
+  {
+   "slug": "csigma-finance",
+   "name": "cSigma Finance",
+   "category": "Uncollateralized Lending",
+   "site": "https://csigma.finance/",
+   "github": [
+    "csigma-labs"
+   ]
+  },
+  {
+   "slug": "curve-dex",
+   "name": "Curve DEX",
+   "category": "Dexs",
+   "site": "https://curve.finance/",
+   "github": []
+  },
+  {
+   "slug": "curve-llamalend",
+   "name": "Curve LlamaLend",
+   "category": "Lending",
+   "site": "https://curve.finance/",
+   "github": []
+  },
+  {
+   "slug": "curve-llamalend-v2",
+   "name": "Curve LlamaLend V2",
+   "category": "Lending",
+   "site": "https://curve.finance/",
+   "github": []
+  },
+  {
+   "slug": "cyber",
+   "name": "Cyber",
+   "category": "Chain",
+   "site": "https://cyber.co/",
+   "github": []
+  },
+  {
+   "slug": "cypher-v2",
+   "name": "Cypher V2",
+   "category": "Dexs",
+   "site": "https://cyphereth.com/",
+   "github": []
+  },
+  {
+   "slug": "cypher-v4",
+   "name": "Cypher V4",
+   "category": "Dexs",
+   "site": "https://cyphereth.com/",
+   "github": []
+  },
+  {
+   "slug": "cytonic-airdrop-campaign",
+   "name": "Cytonic Airdrop Campaign",
+   "category": "Farm",
+   "site": "https://cytonic.com/",
+   "github": []
+  },
+  {
+   "slug": "d2-finance",
+   "name": "D2 Finance",
+   "category": "Onchain Capital Allocator",
+   "site": "https://d2.finance/",
+   "github": []
+  },
+  {
+   "slug": "dackieswap-v2",
+   "name": "DackieSwap V2",
+   "category": "Dexs",
+   "site": "https://dackieswap.xyz/",
+   "github": []
+  },
+  {
+   "slug": "dackieswap-v3",
+   "name": "DackieSwap V3",
+   "category": "Dexs",
+   "site": "https://dackieswap.xyz/",
+   "github": []
+  },
+  {
+   "slug": "damm-capital",
+   "name": "DAMM Capital",
+   "category": "Risk Curators",
+   "site": "https://dammcap.finance/",
+   "github": [
+    "DAMM-Cap"
+   ]
+  },
+  {
+   "slug": "datamine-network",
+   "name": "Datamine Network",
+   "category": "Reserve Currency",
+   "site": "https://datamine-crypto.github.io/",
+   "github": [
+    "datamine-crypto"
+   ]
+  },
+  {
+   "slug": "de1",
+   "name": "De1",
+   "category": "DEX Aggregator",
+   "site": "https://app.de1.exchange/",
+   "github": [
+    "openocean-finance"
+   ]
+  },
+  {
+   "slug": "deaderal-reserve-protocol",
+   "name": "Deaderal Reserve Protocol",
+   "category": "CDP",
+   "site": "https://us.dead.box/",
+   "github": []
+  },
+  {
+   "slug": "debridge",
+   "name": "deBridge",
+   "category": "Bridge",
+   "site": "https://app.debridge.com/",
+   "github": [
+    "debridge-finance"
+   ]
+  },
+  {
+   "slug": "decentralized-euro",
+   "name": "Decentralized Euro",
+   "category": "CDP",
+   "site": "https://deuro.com/",
+   "github": [
+    "d-EURO"
+   ]
+  },
+  {
+   "slug": "defi-dollar",
+   "name": "DeFi Dollar",
+   "category": "CDP",
+   "site": "https://defidollar.io/",
+   "github": []
+  },
+  {
+   "slug": "defi-saver-asset-management",
+   "name": "Defi Saver Asset Management",
+   "category": "CDP Manager",
+   "site": "https://defisaver.com/",
+   "github": []
+  },
+  {
+   "slug": "defi-swap",
+   "name": "Defi Swap",
+   "category": "Dexs",
+   "site": "https://crypto.com/",
+   "github": []
+  },
+  {
+   "slug": "defi-yield-protocol",
+   "name": "Defi Yield Protocol",
+   "category": "Yield",
+   "site": "https://dypius.com/",
+   "github": [
+    "dypfinance"
+   ]
+  },
+  {
+   "slug": "defilords",
+   "name": "DefiLords",
+   "category": "Yield",
+   "site": "https://defilords.finance/",
+   "github": []
+  },
+  {
+   "slug": "definer",
+   "name": "DeFiner",
+   "category": "Lending",
+   "site": "https://definer.org/",
+   "github": [
+    "DeFinerOrg"
+   ]
+  },
+  {
+   "slug": "definitive-yield-vaults",
+   "name": "Definitive Yield Vaults",
+   "category": "Yield",
+   "site": "https://definitive.fi/",
+   "github": []
+  },
+  {
+   "slug": "defiplaza",
+   "name": "DefiPlaza",
+   "category": "Dexs",
+   "site": "https://defiplaza.net/",
+   "github": []
+  },
+  {
+   "slug": "delegate-marketplace",
+   "name": "Delegate Marketplace",
+   "category": "Services",
+   "site": "https://delegate.xyz/",
+   "github": [
+    "delegatexyz"
+   ]
+  },
+  {
+   "slug": "deltaswap",
+   "name": "DeltaSwap",
+   "category": "Dexs",
+   "site": "https://gammaswap.com/",
+   "github": []
+  },
+  {
+   "slug": "deq",
+   "name": "Deq",
+   "category": "Liquid Staking",
+   "site": "https://deq.fi/",
+   "github": [
+    "refresh-labs"
+   ]
+  },
+  {
+   "slug": "deribit",
+   "name": "Deribit",
+   "category": "CEX",
+   "site": "https://deribit.com/",
+   "github": []
+  },
+  {
+   "slug": "derive-v1",
+   "name": "Derive V1",
+   "category": "Options",
+   "site": "https://derive.xyz/",
+   "github": []
+  },
+  {
+   "slug": "derive-v2",
+   "name": "Derive V2",
+   "category": "Derivatives",
+   "site": "https://app.derive.xyz/",
+   "github": []
+  },
+  {
+   "slug": "derive-v3-options",
+   "name": "Derive V3 Options",
+   "category": "Options",
+   "site": "https://app.derive.xyz/",
+   "github": []
+  },
+  {
+   "slug": "deus-finance",
+   "name": "DEUS Finance",
+   "category": "CDP",
+   "site": "https://deus.finance/",
+   "github": [
+    "deusfinance"
+   ]
+  },
+  {
+   "slug": "dexalot-portfolio",
+   "name": "Dexalot Portfolio",
+   "category": "Bridge",
+   "site": "https://app.dexalot.com/",
+   "github": []
+  },
+  {
+   "slug": "dexfi-aggregator",
+   "name": "DexFi Aggregator",
+   "category": "Yield Aggregator",
+   "site": "https://dexfi.com/",
+   "github": []
+  },
+  {
+   "slug": "dforce-lending",
+   "name": "dForce Lending",
+   "category": "Lending",
+   "site": "https://dforce.network/",
+   "github": []
+  },
+  {
+   "slug": "dialectic",
+   "name": "Dialectic",
+   "category": "Risk Curators",
+   "site": "https://dialectic.com/",
+   "github": [
+    "dialecticch"
+   ]
+  },
+  {
+   "slug": "diamondswap",
+   "name": "Diamondswap",
+   "category": "Dexs",
+   "site": "https://diamondswap.com/",
+   "github": []
+  },
+  {
+   "slug": "ditto-earn",
+   "name": "Ditto Earn",
+   "category": "Yield Aggregator",
+   "site": "https://dittonetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "dlmm-king-pools",
+   "name": "DLMM KING Pools",
+   "category": "Dexs",
+   "site": "https://dlmmking.com/",
+   "github": []
+  },
+  {
+   "slug": "dlmm-king-vaults",
+   "name": "DLMM KING Vaults",
+   "category": "Liquidity Manager",
+   "site": "https://dlmmking.com/",
+   "github": []
+  },
+  {
+   "slug": "dodo-amm",
+   "name": "DODO AMM",
+   "category": "Dexs",
+   "site": "https://dodoex.io/",
+   "github": []
+  },
+  {
+   "slug": "doki-doki-finance",
+   "name": "Doki Doki Finance",
+   "category": "Yield",
+   "site": "https://dokidoki.com/",
+   "github": [
+    "dokidokidefi"
+   ]
+  },
+  {
+   "slug": "dolomite",
+   "name": "Dolomite",
+   "category": "Lending",
+   "site": "https://dolomite.io/",
+   "github": [
+    "dolomite-exchange"
+   ]
+  },
+  {
+   "slug": "domination-finance",
+   "name": "Domination Finance",
+   "category": "Derivatives",
+   "site": "https://domination.finance/",
+   "github": []
+  },
+  {
+   "slug": "doppler-finance",
+   "name": "Doppler Finance",
+   "category": "CeDeFi",
+   "site": "https://app.doppler.finance/",
+   "github": []
+  },
+  {
+   "slug": "drakewell-usddw",
+   "name": "Drakewell USDdw",
+   "category": "Basis Trading",
+   "site": "https://drakewell.fi/",
+   "github": []
+  },
+  {
+   "slug": "dtrinity-dlend",
+   "name": "dTRINITY dLEND",
+   "category": "Lending",
+   "site": "https://app.dtrinity.org/",
+   "github": []
+  },
+  {
+   "slug": "dtrinity-dusd",
+   "name": "dTRINITY dUSD",
+   "category": "Partially Algorithmic Stablecoin",
+   "site": "https://app.dtrinity.org/",
+   "github": []
+  },
+  {
+   "slug": "dxsale",
+   "name": "DxSale",
+   "category": "Launchpad",
+   "site": "https://dx.app/",
+   "github": []
+  },
+  {
+   "slug": "dydx-v3",
+   "name": "dYdX V3",
+   "category": "Derivatives",
+   "site": "https://dydx.trade/",
+   "github": []
+  },
+  {
+   "slug": "dypius",
+   "name": "Dypius",
+   "category": "Yield",
+   "site": "https://dypius.com/",
+   "github": []
+  },
+  {
+   "slug": "eclipse-bridge",
+   "name": "Eclipse Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://eclipse.xyz/",
+   "github": []
+  },
+  {
+   "slug": "edel",
+   "name": "Edel",
+   "category": "Lending",
+   "site": "https://edel.finance/",
+   "github": [
+    "Edel-Finance"
+   ]
+  },
+  {
+   "slug": "edgex-bridge",
+   "name": "edgeX Bridge",
+   "category": "Bridge",
+   "site": "https://pro.edgex.exchange/",
+   "github": []
+  },
+  {
+   "slug": "eigencloud",
+   "name": "EigenCloud",
+   "category": "Restaking",
+   "site": "https://eigencloud.xyz/",
+   "github": [
+    "Layr-Labs"
+   ]
+  },
+  {
+   "slug": "eigenpie",
+   "name": "Eigenpie",
+   "category": "Liquid Restaking",
+   "site": "https://eigenlayer.magpiexyz.io/",
+   "github": []
+  },
+  {
+   "slug": "ekubo",
+   "name": "Ekubo",
+   "category": "Dexs",
+   "site": "https://ekubo.org/",
+   "github": []
+  },
+  {
+   "slug": "elara-finance",
+   "name": "Elara Finance",
+   "category": "Treasury Manager",
+   "site": "https://elara.fi/",
+   "github": []
+  },
+  {
+   "slug": "elasticswap",
+   "name": "ElasticSwap",
+   "category": "Dexs",
+   "site": "https://elasticswap.org/",
+   "github": []
+  },
+  {
+   "slug": "electra",
+   "name": "Electra",
+   "category": "Derivatives",
+   "site": "https://electra.trade/",
+   "github": [
+    "ElectraFinance"
+   ]
+  },
+  {
+   "slug": "element-nft-marketplace",
+   "name": "Element NFT Marketplace",
+   "category": "NFT Marketplace",
+   "site": "https://element.market/",
+   "github": []
+  },
+  {
+   "slug": "elk",
+   "name": "Elk",
+   "category": "Dexs",
+   "site": "https://elk.finance/",
+   "github": [
+    "elkfinance"
+   ]
+  },
+  {
+   "slug": "ember",
+   "name": "Ember",
+   "category": "RWA",
+   "site": "https://ember.so/",
+   "github": []
+  },
+  {
+   "slug": "enmonetic",
+   "name": "Enmonetic",
+   "category": "Yield Aggregator",
+   "site": "https://enmonetic.com/",
+   "github": []
+  },
+  {
+   "slug": "ensuro",
+   "name": "Ensuro",
+   "category": "Insurance",
+   "site": "https://ensuro.co/",
+   "github": []
+  },
+  {
+   "slug": "envelop",
+   "name": "Envelop",
+   "category": "NftFi",
+   "site": "https://envelop.is/",
+   "github": [
+    "dao-envelop"
+   ]
+  },
+  {
+   "slug": "enzyme-finance",
+   "name": "Enzyme Finance",
+   "category": "Onchain Capital Allocator",
+   "site": "https://enzyme.finance/",
+   "github": [
+    "enzymefinance"
+   ]
+  },
+  {
+   "slug": "epns",
+   "name": "EPNS",
+   "category": "Services",
+   "site": "https://push.org/",
+   "github": [
+    "ethereum-push-notification-service"
+   ]
+  },
+  {
+   "slug": "equilibria",
+   "name": "Equilibria",
+   "category": "Yield",
+   "site": "https://equilibria.fi/",
+   "github": [
+    "eqbtech"
+   ]
+  },
+  {
+   "slug": "erasure",
+   "name": "Erasure",
+   "category": "Derivatives",
+   "site": "https://numer.ai/",
+   "github": []
+  },
+  {
+   "slug": "eth-strategy",
+   "name": "ETH Strategy",
+   "category": "Onchain Capital Allocator",
+   "site": "https://ethstrat.xyz/",
+   "github": []
+  },
+  {
+   "slug": "ethena-usde",
+   "name": "Ethena USDe",
+   "category": "Basis Trading",
+   "site": "https://app.ethena.fi/",
+   "github": []
+  },
+  {
+   "slug": "ethena-usdtb",
+   "name": "Ethena USDtb",
+   "category": "RWA",
+   "site": "https://usdtb.money/",
+   "github": []
+  },
+  {
+   "slug": "ethereal-season-zero",
+   "name": "Ethereal Season Zero",
+   "category": "Farm",
+   "site": "https://ethereal.trade/",
+   "github": []
+  },
+  {
+   "slug": "ethervista",
+   "name": "Ethervista",
+   "category": "Dexs",
+   "site": "https://ethervista.app/",
+   "github": []
+  },
+  {
+   "slug": "ethichub",
+   "name": "EthicHub",
+   "category": "RWA",
+   "site": "https://ethichub.com/",
+   "github": [
+    "EthicHub"
+   ]
+  },
+  {
+   "slug": "euclid-protocol",
+   "name": "Euclid Protocol",
+   "category": "Cross Chain Bridge",
+   "site": "https://euclidprotocol.io/",
+   "github": [
+    "EuclidProtocol"
+   ]
+  },
+  {
+   "slug": "euler-dao",
+   "name": "Euler DAO",
+   "category": "Risk Curators",
+   "site": "https://app.euler.finance/",
+   "github": []
+  },
+  {
+   "slug": "euler-v1",
+   "name": "Euler V1",
+   "category": "Lending",
+   "site": "https://euler.finance/",
+   "github": []
+  },
+  {
+   "slug": "euler-v2",
+   "name": "Euler V2",
+   "category": "Lending",
+   "site": "https://euler.finance/",
+   "github": []
+  },
+  {
+   "slug": "eulerdebt",
+   "name": "EulerDebt",
+   "category": "Secondary Debt Markets",
+   "site": "https://eulerdebt.com/",
+   "github": []
+  },
+  {
+   "slug": "eva-markets",
+   "name": "eva Markets",
+   "category": "RWA",
+   "site": "https://eva.markets/",
+   "github": []
+  },
+  {
+   "slug": "everrise",
+   "name": "EverRise",
+   "category": "Cross Chain Bridge",
+   "site": "https://everrise.com/",
+   "github": []
+  },
+  {
+   "slug": "everything",
+   "name": "Everything",
+   "category": "Lending",
+   "site": "https://everything.inc/",
+   "github": []
+  },
+  {
+   "slug": "exactly",
+   "name": "Exactly",
+   "category": "Lending",
+   "site": "https://exact.ly/",
+   "github": [
+    "exactly"
+   ]
+  },
+  {
+   "slug": "exmo",
+   "name": "Exmo",
+   "category": "CEX",
+   "site": "https://exmo.com/",
+   "github": []
+  },
+  {
+   "slug": "extended-perps",
+   "name": "Extended Perps",
+   "category": "Derivatives",
+   "site": "https://app.extended.exchange/",
+   "github": []
+  },
+  {
+   "slug": "ezmanager",
+   "name": "EZManager",
+   "category": "Liquidity Manager",
+   "site": "https://ezmanager.finance/",
+   "github": [
+    "EZManagerCL"
+   ]
+  },
+  {
+   "slug": "fake-world-assets-v1",
+   "name": "Fake World Assets V1",
+   "category": "Luck Games",
+   "site": "https://fwa.fun/",
+   "github": []
+  },
+  {
+   "slug": "fake-world-assets-v2",
+   "name": "Fake World Assets V2",
+   "category": "Luck Games",
+   "site": "https://fwa.fun/",
+   "github": []
+  },
+  {
+   "slug": "falcon-finance",
+   "name": "Falcon Finance",
+   "category": "Basis Trading",
+   "site": "https://app.falcon.finance/",
+   "github": []
+  },
+  {
+   "slug": "feather",
+   "name": "Feather",
+   "category": "Risk Curators",
+   "site": "https://app.feather.zone/",
+   "github": []
+  },
+  {
+   "slug": "fegex",
+   "name": "Fegex",
+   "category": "Services",
+   "site": "https://feg.io/",
+   "github": []
+  },
+  {
+   "slug": "felix-usdhl",
+   "name": "Felix USDhl",
+   "category": "Yield",
+   "site": "https://usefelix.xyz/",
+   "github": []
+  },
+  {
+   "slug": "fence-finance",
+   "name": "Fence Finance",
+   "category": "Risk Curators",
+   "site": "https://fence.finance/",
+   "github": []
+  },
+  {
+   "slug": "fija-finance",
+   "name": "fija Finance",
+   "category": "Yield Aggregator",
+   "site": "https://fija.finance/",
+   "github": []
+  },
+  {
+   "slug": "fira",
+   "name": "Fira",
+   "category": "Lending",
+   "site": "https://fira.money/",
+   "github": []
+  },
+  {
+   "slug": "flamincome",
+   "name": "Flamincome",
+   "category": "Yield Aggregator",
+   "site": "https://n2.flamingo.finance/",
+   "github": [
+    "flamincome"
+   ]
+  },
+  {
+   "slug": "flashstake",
+   "name": "Flashstake",
+   "category": "Yield",
+   "site": "https://flashstake.io/",
+   "github": [
+    "BlockzeroLabs"
+   ]
+  },
+  {
+   "slug": "flashstake-old",
+   "name": "Flashstake OLD",
+   "category": "Yield",
+   "site": "https://flashstake.io/",
+   "github": []
+  },
+  {
+   "slug": "flex",
+   "name": "Flex",
+   "category": "Lending",
+   "site": "https://flexmeow.com/",
+   "github": [
+    "flexmeow"
+   ]
+  },
+  {
+   "slug": "flexa",
+   "name": "Flexa",
+   "category": "Payments",
+   "site": "https://amp.xyz/",
+   "github": [
+    "flexahq"
+   ]
+  },
+  {
+   "slug": "flipster",
+   "name": "Flipster",
+   "category": "CEX",
+   "site": "https://flipster.io/",
+   "github": []
+  },
+  {
+   "slug": "flokifi-locker",
+   "name": "FlokiFi Locker",
+   "category": "Token Locker",
+   "site": "https://flokifi.com/",
+   "github": []
+  },
+  {
+   "slug": "flowdesk",
+   "name": "Flowdesk",
+   "category": "Risk Curators",
+   "site": "https://flowdesk.co/",
+   "github": []
+  },
+  {
+   "slug": "fluid-dex",
+   "name": "Fluid DEX",
+   "category": "Dexs",
+   "site": "https://fluid.io/",
+   "github": []
+  },
+  {
+   "slug": "fluid-lending",
+   "name": "Fluid Lending",
+   "category": "Lending",
+   "site": "https://fluid.io/",
+   "github": []
+  },
+  {
+   "slug": "fluid-lite",
+   "name": "Fluid Lite",
+   "category": "Yield Aggregator",
+   "site": "https://fluid.io/",
+   "github": []
+  },
+  {
+   "slug": "flux-finance",
+   "name": "Flux Finance",
+   "category": "Lending",
+   "site": "https://fluxfinance.com/",
+   "github": []
+  },
+  {
+   "slug": "flying-tulip-ftusd",
+   "name": "Flying Tulip ftUSD",
+   "category": "Basis Trading",
+   "site": "https://flyingtulip.com/",
+   "github": []
+  },
+  {
+   "slug": "flying-tulip-lend",
+   "name": "Flying Tulip Lend",
+   "category": "Lending",
+   "site": "https://flyingtulip.com/",
+   "github": []
+  },
+  {
+   "slug": "folks-finance-xchain",
+   "name": "Folks Finance xChain",
+   "category": "Lending",
+   "site": "https://xapp.folks.finance/",
+   "github": []
+  },
+  {
+   "slug": "forest-road-vault",
+   "name": "Forest Road Vault",
+   "category": "RWA",
+   "site": "https://forestroadvault.com/",
+   "github": [
+    "Forest-Road-Company"
+   ]
+  },
+  {
+   "slug": "forgeyields",
+   "name": "ForgeYields",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.forgeyields.com/",
+   "github": [
+    "ForgeYields"
+   ]
+  },
+  {
+   "slug": "fortunafi",
+   "name": "Fortunafi",
+   "category": "RWA",
+   "site": "https://fortunafi.com/",
+   "github": []
+  },
+  {
+   "slug": "fractal-protocol",
+   "name": "Fractal Protocol",
+   "category": "Yield",
+   "site": "https://fractalprotocol.org/",
+   "github": []
+  },
+  {
+   "slug": "frankencoin",
+   "name": "Frankencoin",
+   "category": "CDP",
+   "site": "https://frankencoin.com/",
+   "github": [
+    "Frankencoin-ZCHF"
+   ]
+  },
+  {
+   "slug": "frax",
+   "name": "Frax",
+   "category": "Algo-Stables",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "frax-ether",
+   "name": "Frax Ether",
+   "category": "Liquid Staking",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "frax-fpi",
+   "name": "Frax FPI",
+   "category": "Algo-Stables",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "frax-swap",
+   "name": "Frax Swap",
+   "category": "Dexs",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "frax-usd",
+   "name": "Frax USD",
+   "category": "RWA",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "fraxlend",
+   "name": "Fraxlend",
+   "category": "Lending",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "fraxtal",
+   "name": "Fraxtal",
+   "category": "Chain",
+   "site": "https://frax.com/",
+   "github": []
+  },
+  {
+   "slug": "fuel-bridge",
+   "name": "Fuel Bridge",
+   "category": "Bridge",
+   "site": "https://app.fuel.network/",
+   "github": []
+  },
+  {
+   "slug": "fx-protocol",
+   "name": "fx Protocol",
+   "category": "Dual-Token Stablecoin",
+   "site": "https://fx.aladdin.club/",
+   "github": []
+  },
+  {
+   "slug": "fynd-amm",
+   "name": "Fynd AMM",
+   "category": "Dexs",
+   "site": "https://swap.fynd.xyz/",
+   "github": [
+    "propeller-heads"
+   ]
+  },
+  {
+   "slug": "gain",
+   "name": "Gain",
+   "category": "Onchain Capital Allocator",
+   "site": "https://kelpdao.xyz/",
+   "github": []
+  },
+  {
+   "slug": "galaxy-curation",
+   "name": "Galaxy Curation",
+   "category": "Risk Curators",
+   "site": "https://galaxy.com/",
+   "github": []
+  },
+  {
+   "slug": "gami-labs",
+   "name": "Gami Labs",
+   "category": "Risk Curators",
+   "site": "https://gamilabs.io/",
+   "github": []
+  },
+  {
+   "slug": "gamma",
+   "name": "Gamma",
+   "category": "Liquidity Manager",
+   "site": "https://gamma.xyz/",
+   "github": [
+    "GammaStrategies"
+   ]
+  },
+  {
+   "slug": "gammaswap-open-interest",
+   "name": "GammaSwap Open Interest",
+   "category": "Options",
+   "site": "https://app.gammaswap.com/",
+   "github": []
+  },
+  {
+   "slug": "gardens",
+   "name": "Gardens",
+   "category": "Governance Incentives",
+   "site": "https://app.gardens.fund/",
+   "github": []
+  },
+  {
+   "slug": "gasp",
+   "name": "Gasp",
+   "category": "Cross Chain Bridge",
+   "site": "https://gasp.xyz/",
+   "github": []
+  },
+  {
+   "slug": "gate",
+   "name": "Gate",
+   "category": "CEX",
+   "site": "https://gate.com/",
+   "github": []
+  },
+  {
+   "slug": "gate-us",
+   "name": "Gate US",
+   "category": "CEX",
+   "site": "https://gate.com/",
+   "github": []
+  },
+  {
+   "slug": "gauntlet",
+   "name": "Gauntlet",
+   "category": "Risk Curators",
+   "site": "https://gauntlet.xyz/",
+   "github": []
+  },
+  {
+   "slug": "gearbox",
+   "name": "Gearbox",
+   "category": "Lending",
+   "site": "https://gearbox.finance/",
+   "github": [
+    "Gearbox-protocol"
+   ]
+  },
+  {
+   "slug": "gemini",
+   "name": "Gemini",
+   "category": "CEX",
+   "site": "https://gemini.com/",
+   "github": []
+  },
+  {
+   "slug": "genius",
+   "name": "Genius",
+   "category": "Yield",
+   "site": "https://geni.app/",
+   "github": []
+  },
+  {
+   "slug": "geth",
+   "name": "GETH",
+   "category": "Liquid Staking",
+   "site": "https://guarda.com/",
+   "github": []
+  },
+  {
+   "slug": "giveth",
+   "name": "Giveth",
+   "category": "Charity Fundraising",
+   "site": "https://giveth.io/",
+   "github": [
+    "Giveth"
+   ]
+  },
+  {
+   "slug": "gloam",
+   "name": "Gloam",
+   "category": "Privacy",
+   "site": "https://gloam.trade/",
+   "github": []
+  },
+  {
+   "slug": "gluehook",
+   "name": "GlueHook",
+   "category": "Liquidity Automation",
+   "site": "https://gluehook.trade/",
+   "github": [
+    "glue-finance"
+   ]
+  },
+  {
+   "slug": "gnosis-protocol-v1",
+   "name": "Gnosis Protocol v1",
+   "category": "Prediction Market",
+   "site": "https://gnosis.io/",
+   "github": []
+  },
+  {
+   "slug": "goldfinch",
+   "name": "Goldfinch",
+   "category": "Uncollateralized Lending",
+   "site": "https://goldfinch.finance/",
+   "github": [
+    "goldfinch-eng"
+   ]
+  },
+  {
+   "slug": "goldsand-by-inshallah",
+   "name": "Goldsand by InshAllah",
+   "category": "Liquid Staking",
+   "site": "https://goldsand.fi/",
+   "github": [
+    "inshallah-network"
+   ]
+  },
+  {
+   "slug": "gondi-v1",
+   "name": "Gondi V1",
+   "category": "NFT Lending",
+   "site": "https://gondi.xyz/",
+   "github": []
+  },
+  {
+   "slug": "gondi-v2",
+   "name": "Gondi V2",
+   "category": "NFT Lending",
+   "site": "https://gondi.xyz/",
+   "github": []
+  },
+  {
+   "slug": "gondi-v3",
+   "name": "Gondi V3",
+   "category": "NFT Lending",
+   "site": "https://gondi.xyz/",
+   "github": []
+  },
+  {
+   "slug": "gooddollar",
+   "name": "GoodDollar",
+   "category": "Yield",
+   "site": "https://gooddollar.org/",
+   "github": [
+    "GoodDollar"
+   ]
+  },
+  {
+   "slug": "goplus-locker-v2",
+   "name": "GoPlus Locker V2",
+   "category": "Token Locker",
+   "site": "https://gopluslabs.io/",
+   "github": []
+  },
+  {
+   "slug": "goplus-locker-v3",
+   "name": "GoPlus Locker V3",
+   "category": "Token Locker",
+   "site": "https://gopluslabs.io/",
+   "github": []
+  },
+  {
+   "slug": "grace",
+   "name": "Grace",
+   "category": "Lending",
+   "site": "https://grace.loans/",
+   "github": [
+    "GraceProtocol"
+   ]
+  },
+  {
+   "slug": "gravity-bridge",
+   "name": "Gravity Bridge",
+   "category": "Bridge",
+   "site": "https://gravitybridge.net/",
+   "github": [
+    "Gravity-Bridge"
+   ]
+  },
+  {
+   "slug": "gravity-by-galxe-bridge",
+   "name": "Gravity by Galxe Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://gravity.xyz/",
+   "github": []
+  },
+  {
+   "slug": "grove-finance",
+   "name": "Grove Finance",
+   "category": "Onchain Capital Allocator",
+   "site": "https://data.grove.finance/",
+   "github": []
+  },
+  {
+   "slug": "grovecoin",
+   "name": "GroveCoin",
+   "category": "Farm",
+   "site": "https://grovecoin.io/",
+   "github": []
+  },
+  {
+   "slug": "grovex",
+   "name": "GroveX",
+   "category": "CEX",
+   "site": "https://grovex.io/",
+   "github": []
+  },
+  {
+   "slug": "grvt-bridge",
+   "name": "Grvt Bridge",
+   "category": "Bridge",
+   "site": "https://grvt.io/",
+   "github": []
+  },
+  {
+   "slug": "gudchain",
+   "name": "Gudchain",
+   "category": "Farm",
+   "site": "https://gudchain.com/",
+   "github": []
+  },
+  {
+   "slug": "gullnetwork-service",
+   "name": "GullNetwork Service",
+   "category": "Farm",
+   "site": "https://gullnetwork.com/",
+   "github": []
+  },
+  {
+   "slug": "gyroscope-protocol",
+   "name": "Gyroscope Protocol",
+   "category": "Dexs",
+   "site": "https://app.gyro.finance/",
+   "github": []
+  },
+  {
+   "slug": "hakka-finance",
+   "name": "Hakka Finance",
+   "category": "Derivatives",
+   "site": "https://hakka.finance/",
+   "github": [
+    "hakkafinance"
+   ]
+  },
+  {
+   "slug": "hakutora",
+   "name": "Hakutora",
+   "category": "Risk Curators",
+   "site": "https://hakutora.xyz/",
+   "github": []
+  },
+  {
+   "slug": "harbor",
+   "name": "Harbor",
+   "category": "Yield",
+   "site": "https://app.harborfinance.io/",
+   "github": [
+    "baofinance"
+   ]
+  },
+  {
+   "slug": "harmonix-finance",
+   "name": "Harmonix Finance",
+   "category": "Yield",
+   "site": "https://app.harmonix.fi/",
+   "github": [
+    "harmonixfi"
+   ]
+  },
+  {
+   "slug": "harvest-finance",
+   "name": "Harvest Finance",
+   "category": "Yield Aggregator",
+   "site": "https://harvest.finance/",
+   "github": [
+    "harvest-finance",
+    "harvestfi"
+   ]
+  },
+  {
+   "slug": "hashai",
+   "name": "HashAI",
+   "category": "Farm",
+   "site": "https://hashai.co.uk/",
+   "github": []
+  },
+  {
+   "slug": "hashflow",
+   "name": "Hashflow",
+   "category": "DEX Aggregator",
+   "site": "https://hashflow.com/",
+   "github": []
+  },
+  {
+   "slug": "hashkey-exchange",
+   "name": "HashKey Exchange",
+   "category": "CEX",
+   "site": "https://hashkey.com/",
+   "github": []
+  },
+  {
+   "slug": "hashkey-global",
+   "name": "HashKey Global",
+   "category": "CEX",
+   "site": "https://hashkey.com/",
+   "github": []
+  },
+  {
+   "slug": "hedgey",
+   "name": "Hedgey",
+   "category": "Payments",
+   "site": "https://hedgey.finance/",
+   "github": []
+  },
+  {
+   "slug": "hegic",
+   "name": "Hegic",
+   "category": "Options",
+   "site": "https://hegic.co/",
+   "github": [
+    "hegic"
+   ]
+  },
+  {
+   "slug": "helix-finance",
+   "name": "HELIX Finance",
+   "category": "RWA",
+   "site": "https://helixfinance.io/",
+   "github": []
+  },
+  {
+   "slug": "hemi-bridge",
+   "name": "Hemi Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://hemi.xyz/",
+   "github": [
+    "hemilabs"
+   ]
+  },
+  {
+   "slug": "heroes-of-mavia",
+   "name": "Heroes of Mavia",
+   "category": "Gaming",
+   "site": "https://mavia.com/",
+   "github": []
+  },
+  {
+   "slug": "hibt",
+   "name": "Hibt",
+   "category": "CEX",
+   "site": "https://hibt.com/",
+   "github": []
+  },
+  {
+   "slug": "hinkal",
+   "name": "Hinkal",
+   "category": "Privacy",
+   "site": "https://hinkal.pro/",
+   "github": []
+  },
+  {
+   "slug": "hollow",
+   "name": "Hollow",
+   "category": "Reserve Currency",
+   "site": "https://hollow.cash/",
+   "github": []
+  },
+  {
+   "slug": "hotcoin",
+   "name": "Hotcoin",
+   "category": "CEX",
+   "site": "https://hotcoin.com/",
+   "github": []
+  },
+  {
+   "slug": "houdini-swap",
+   "name": "Houdini Swap",
+   "category": "DEX Aggregator",
+   "site": "https://houdiniswap.com/",
+   "github": []
+  },
+  {
+   "slug": "hourglass",
+   "name": "Hourglass",
+   "category": "Yield",
+   "site": "https://hourglass.com/",
+   "github": [
+    "pitch-foundation"
+   ]
+  },
+  {
+   "slug": "htx",
+   "name": "HTX",
+   "category": "CEX",
+   "site": "https://htx.com/",
+   "github": []
+  },
+  {
+   "slug": "hub-capital",
+   "name": "Hub Capital",
+   "category": "Risk Curators",
+   "site": "https://app.lagoon.finance/",
+   "github": []
+  },
+  {
+   "slug": "huma",
+   "name": "Huma",
+   "category": "RWA",
+   "site": "https://app.huma.finance/",
+   "github": [
+    "00labs"
+   ]
+  },
+  {
+   "slug": "hyperbeat-usd",
+   "name": "Hyperbeat USD",
+   "category": "Lending",
+   "site": "https://app.hyperbeat.org/",
+   "github": []
+  },
+  {
+   "slug": "hyperithm",
+   "name": "Hyperithm",
+   "category": "Risk Curators",
+   "site": "https://hyperithm.com/",
+   "github": []
+  },
+  {
+   "slug": "hyperlane",
+   "name": "Hyperlane",
+   "category": "Cross Chain Bridge",
+   "site": "https://hyperlane.xyz/",
+   "github": []
+  },
+  {
+   "slug": "hyperwave",
+   "name": "HyperWave",
+   "category": "Yield",
+   "site": "https://app.hyperwavefi.xyz/",
+   "github": []
+  },
+  {
+   "slug": "ichi",
+   "name": "ICHI",
+   "category": "Liquidity Manager",
+   "site": "https://ichi.org/",
+   "github": [
+    "ichifarm"
+   ]
+  },
+  {
+   "slug": "idle",
+   "name": "Idle",
+   "category": "Yield Aggregator",
+   "site": "https://idle.finance/",
+   "github": []
+  },
+  {
+   "slug": "illuminate",
+   "name": "Illuminate",
+   "category": "Lending",
+   "site": "https://app.illuminate.finance/",
+   "github": []
+  },
+  {
+   "slug": "illuvium",
+   "name": "Illuvium",
+   "category": "Gaming",
+   "site": "https://illuvium.io/",
+   "github": []
+  },
+  {
+   "slug": "immutable-zkevm",
+   "name": "Immutable zkEVM",
+   "category": "Chain",
+   "site": "https://immutable.com/",
+   "github": []
+  },
+  {
+   "slug": "immutablex",
+   "name": "ImmutableX",
+   "category": "NFT Marketplace",
+   "site": "https://imx.community/",
+   "github": [
+    "immutable"
+   ]
+  },
+  {
+   "slug": "impermax-v2",
+   "name": "Impermax V2",
+   "category": "Lending",
+   "site": "https://impermax.finance/",
+   "github": []
+  },
+  {
+   "slug": "index-coop",
+   "name": "Index Coop",
+   "category": "Indexes",
+   "site": "https://indexcoop.com/",
+   "github": [
+    "SetProtocol"
+   ]
+  },
+  {
+   "slug": "indodax",
+   "name": "Indodax",
+   "category": "CEX",
+   "site": "https://indodax.com/",
+   "github": []
+  },
+  {
+   "slug": "infinifi",
+   "name": "infiniFi",
+   "category": "Yield",
+   "site": "https://infinifi.xyz/",
+   "github": [
+    "InfiniFi-Labs"
+   ]
+  },
+  {
+   "slug": "infinite-trading-protocol",
+   "name": "Infinite Trading Protocol",
+   "category": "AI Agents",
+   "site": "https://infinitetrading.io/",
+   "github": [
+    "InfiniteTradingProtocol"
+   ]
+  },
+  {
+   "slug": "injective-bridge",
+   "name": "Injective Bridge",
+   "category": "Bridge",
+   "site": "https://injective.com/",
+   "github": []
+  },
+  {
+   "slug": "ink-bridge",
+   "name": "Ink Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://inkonchain.com/",
+   "github": []
+  },
+  {
+   "slug": "integral",
+   "name": "Integral",
+   "category": "Dexs",
+   "site": "https://integral.link/",
+   "github": [
+    "IntegralHQ"
+   ]
+  },
+  {
+   "slug": "international-meme-fund-v1",
+   "name": "International Meme Fund V1",
+   "category": "CDP",
+   "site": "https://imf.bz/",
+   "github": []
+  },
+  {
+   "slug": "international-meme-fund-v2",
+   "name": "International Meme Fund V2",
+   "category": "Onchain Capital Allocator",
+   "site": "https://imf.bz/",
+   "github": []
+  },
+  {
+   "slug": "interport-finance",
+   "name": "Interport Finance",
+   "category": "Cross Chain Bridge",
+   "site": "https://interport.fi/",
+   "github": []
+  },
+  {
+   "slug": "invariant-group",
+   "name": "Invariant Group",
+   "category": "Risk Curators",
+   "site": "https://invariant.group/",
+   "github": []
+  },
+  {
+   "slug": "inverse-finance-firm",
+   "name": "Inverse Finance FiRM",
+   "category": "CDP",
+   "site": "https://inverse.finance/",
+   "github": []
+  },
+  {
+   "slug": "inverse-finance-frontier",
+   "name": "Inverse Finance Frontier",
+   "category": "CDP",
+   "site": "https://inverse.finance/",
+   "github": []
+  },
+  {
+   "slug": "ion-protocol",
+   "name": "Ion Protocol",
+   "category": "Lending",
+   "site": "https://ionprotocol.io/",
+   "github": []
+  },
+  {
+   "slug": "iotube",
+   "name": "ioTube",
+   "category": "Bridge",
+   "site": "https://iotube.org/",
+   "github": []
+  },
+  {
+   "slug": "ipor-derivatives",
+   "name": "IPOR Derivatives",
+   "category": "Derivatives",
+   "site": "https://app.ipor.io/",
+   "github": []
+  },
+  {
+   "slug": "ipor-fusion",
+   "name": "IPOR Fusion",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.ipor.io/",
+   "github": []
+  },
+  {
+   "slug": "iq",
+   "name": "IQ",
+   "category": "Services",
+   "site": "https://iq.wiki/",
+   "github": []
+  },
+  {
+   "slug": "ispolink",
+   "name": "Ispolink",
+   "category": "Gaming",
+   "site": "https://ispolink.com/",
+   "github": [
+    "ispolink"
+   ]
+  },
+  {
+   "slug": "ixs",
+   "name": "IXS",
+   "category": "Dexs",
+   "site": "https://ixs.finance/",
+   "github": []
+  },
+  {
+   "slug": "iziswap",
+   "name": "iZiSwap",
+   "category": "Dexs",
+   "site": "https://izumi.finance/",
+   "github": []
+  },
+  {
+   "slug": "jackco",
+   "name": "JackCo",
+   "category": "Yield Lottery",
+   "site": "https://jackco.net/",
+   "github": []
+  },
+  {
+   "slug": "jigsaw",
+   "name": "Jigsaw",
+   "category": "CDP",
+   "site": "https://app.jigsaw.finance/",
+   "github": []
+  },
+  {
+   "slug": "jones-dao",
+   "name": "Jones DAO",
+   "category": "Yield Aggregator",
+   "site": "https://jonesdao.io/",
+   "github": []
+  },
+  {
+   "slug": "jpeg-trading",
+   "name": "JPEG Trading",
+   "category": "Risk Curators",
+   "site": "https://jpeg-trading.com/",
+   "github": []
+  },
+  {
+   "slug": "jpy-defi",
+   "name": "JPY DeFi",
+   "category": "CDP",
+   "site": "https://app.jpydf.com/",
+   "github": []
+  },
+  {
+   "slug": "juicebox-v1",
+   "name": "Juicebox V1",
+   "category": "Launchpad",
+   "site": "https://juicebox.money/",
+   "github": []
+  },
+  {
+   "slug": "juicebox-v2",
+   "name": "Juicebox V2",
+   "category": "Launchpad",
+   "site": "https://juicebox.money/",
+   "github": []
+  },
+  {
+   "slug": "juicebox-v3",
+   "name": "Juicebox V3",
+   "category": "Launchpad",
+   "site": "https://juicebox.money/",
+   "github": []
+  },
+  {
+   "slug": "justmoney",
+   "name": "JustMoney",
+   "category": "Dexs",
+   "site": "https://about.just.money/",
+   "github": []
+  },
+  {
+   "slug": "k2",
+   "name": "K2",
+   "category": "Chain",
+   "site": "https://opengdp.network/",
+   "github": []
+  },
+  {
+   "slug": "k3-capital",
+   "name": "K3 Capital",
+   "category": "Risk Curators",
+   "site": "https://k3.capital/",
+   "github": []
+  },
+  {
+   "slug": "k9-finance-dao",
+   "name": "K9 Finance DAO",
+   "category": "Liquid Staking",
+   "site": "https://k9finance.com/",
+   "github": [
+    "K9-Finance-DAO"
+   ]
+  },
+  {
+   "slug": "kaio",
+   "name": "KAIO",
+   "category": "RWA",
+   "site": "https://kaio.xyz/",
+   "github": []
+  },
+  {
+   "slug": "kamui-finance",
+   "name": "Kamui Finance",
+   "category": "RWA",
+   "site": "https://kamui.finance/",
+   "github": []
+  },
+  {
+   "slug": "katana-pre-launch",
+   "name": "Katana Pre-Launch",
+   "category": "Farm",
+   "site": "https://app.katana.network/",
+   "github": []
+  },
+  {
+   "slug": "keellabs",
+   "name": "KeelLabs",
+   "category": "Liquidity Manager",
+   "site": "https://keellabs.app/",
+   "github": [
+    "KeelLabsYield"
+   ]
+  },
+  {
+   "slug": "keep-network",
+   "name": "KEEP Network",
+   "category": "Cross Chain Bridge",
+   "site": "https://app.threshold.network/",
+   "github": [
+    "keep-network"
+   ]
+  },
+  {
+   "slug": "keep3r-network",
+   "name": "Keep3r Network",
+   "category": "Derivatives",
+   "site": "https://keep3r.network/",
+   "github": [
+    "keep3r-network"
+   ]
+  },
+  {
+   "slug": "kelp",
+   "name": "Kelp",
+   "category": "Liquid Restaking",
+   "site": "https://kerneldao.com/",
+   "github": []
+  },
+  {
+   "slug": "kernel-protocol",
+   "name": "Kernel Protocol",
+   "category": "Liquid Restaking",
+   "site": "https://kernelprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "keyring",
+   "name": "Keyring",
+   "category": "Risk Curators",
+   "site": "https://app.euler.finance/",
+   "github": []
+  },
+  {
+   "slug": "keyrock",
+   "name": "Keyrock",
+   "category": "Risk Curators",
+   "site": "https://keyrock.com/",
+   "github": []
+  },
+  {
+   "slug": "king-protocol",
+   "name": "King Protocol",
+   "category": "Liquid Restaking",
+   "site": "https://kingprotocol.org/",
+   "github": [
+    "King-Protocol"
+   ]
+  },
+  {
+   "slug": "kinza-finance",
+   "name": "Kinza Finance",
+   "category": "Lending",
+   "site": "https://app.kinza.finance/",
+   "github": [
+    "Kinza-Finance"
+   ]
+  },
+  {
+   "slug": "kleros",
+   "name": "Kleros",
+   "category": "Services",
+   "site": "https://kleros.io/",
+   "github": [
+    "kleros"
+   ]
+  },
+  {
+   "slug": "knightrade",
+   "name": "Knightrade",
+   "category": "Onchain Capital Allocator",
+   "site": "https://knightrade.io/",
+   "github": []
+  },
+  {
+   "slug": "korbit",
+   "name": "Korbit",
+   "category": "CEX",
+   "site": "https://korbit.co.kr/",
+   "github": []
+  },
+  {
+   "slug": "kpk",
+   "name": "KPK",
+   "category": "Risk Curators",
+   "site": "https://kpk.io/",
+   "github": [
+    "karpatkey"
+   ]
+  },
+  {
+   "slug": "kroma",
+   "name": "Kroma",
+   "category": "Chain",
+   "site": "https://kroma.network/",
+   "github": []
+  },
+  {
+   "slug": "kromatika",
+   "name": "Kromatika",
+   "category": "Dexs",
+   "site": "https://app.kromatika.finance/",
+   "github": [
+    "Kromatika-Finance"
+   ]
+  },
+  {
+   "slug": "krystal-auto-farm-vault",
+   "name": "Krystal Auto-Farm Vault",
+   "category": "AI Agents",
+   "site": "https://krystal.app/",
+   "github": []
+  },
+  {
+   "slug": "krystal-community-vault",
+   "name": "Krystal Community Vault",
+   "category": "Liquidity Manager",
+   "site": "https://krystal.app/",
+   "github": []
+  },
+  {
+   "slug": "kucoin",
+   "name": "KuCoin",
+   "category": "CEX",
+   "site": "https://kucoin.com/",
+   "github": []
+  },
+  {
+   "slug": "kuma-protocol",
+   "name": "KUMA Protocol",
+   "category": "RWA",
+   "site": "https://kuma.bond/",
+   "github": []
+  },
+  {
+   "slug": "kyberswap-classic",
+   "name": "KyberSwap Classic",
+   "category": "Dexs",
+   "site": "https://kyberswap.com/",
+   "github": []
+  },
+  {
+   "slug": "kyberswap-elastic",
+   "name": "KyberSwap Elastic",
+   "category": "Dexs",
+   "site": "https://kyberswap.com/",
+   "github": []
+  },
+  {
+   "slug": "lagoon",
+   "name": "Lagoon",
+   "category": "Onchain Capital Allocator",
+   "site": "https://lagoon.finance/",
+   "github": [
+    "hopperlabsxyz"
+   ]
+  },
+  {
+   "slug": "latch",
+   "name": "Latch",
+   "category": "Yield",
+   "site": "https://savings.latch.io/",
+   "github": []
+  },
+  {
+   "slug": "latoken",
+   "name": "Latoken",
+   "category": "CEX",
+   "site": "https://latoken.com/",
+   "github": []
+  },
+  {
+   "slug": "layer2-finance",
+   "name": "Layer2 Finance",
+   "category": "Yield",
+   "site": "https://layer2.finance/",
+   "github": []
+  },
+  {
+   "slug": "layerzero-v2",
+   "name": "LayerZero V2",
+   "category": "Bridge",
+   "site": "https://layerzero.network/",
+   "github": []
+  },
+  {
+   "slug": "lazy",
+   "name": "Lazy",
+   "category": "Yield",
+   "site": "https://getlazy.xyz/",
+   "github": []
+  },
+  {
+   "slug": "lbank",
+   "name": "LBank",
+   "category": "CEX",
+   "site": "https://lbank.com/",
+   "github": []
+  },
+  {
+   "slug": "leaguedao",
+   "name": "LeagueDAO",
+   "category": "Reserve Currency",
+   "site": "https://leaguedao.com/",
+   "github": []
+  },
+  {
+   "slug": "ledgity-yield",
+   "name": "Ledgity Yield",
+   "category": "Yield",
+   "site": "https://ledgity.finance/",
+   "github": [
+    "LedgityLabs"
+   ]
+  },
+  {
+   "slug": "legion",
+   "name": "Legion",
+   "category": "Launchpad",
+   "site": "https://legion.cc/",
+   "github": []
+  },
+  {
+   "slug": "lens-chain",
+   "name": "Lens Chain",
+   "category": "Canonical Bridge",
+   "site": "https://lens.xyz/",
+   "github": []
+  },
+  {
+   "slug": "level",
+   "name": "Level",
+   "category": "CDP",
+   "site": "https://level.money/",
+   "github": []
+  },
+  {
+   "slug": "levex",
+   "name": "LeveX",
+   "category": "CEX",
+   "site": "https://levex.com/",
+   "github": []
+  },
+  {
+   "slug": "levva",
+   "name": "Levva",
+   "category": "Liquidity Manager",
+   "site": "https://levva.fi/",
+   "github": [
+    "levvafi"
+   ]
+  },
+  {
+   "slug": "lido",
+   "name": "Lido",
+   "category": "Liquid Staking",
+   "site": "https://lido.fi/",
+   "github": [
+    "lidofinance"
+   ]
+  },
+  {
+   "slug": "lido-impact-staking",
+   "name": "Lido Impact Staking",
+   "category": "Liquid Staking",
+   "site": "https://impactstake.com/",
+   "github": []
+  },
+  {
+   "slug": "lien",
+   "name": "Lien",
+   "category": "Options",
+   "site": "https://lien.finance/",
+   "github": [
+    "LienFinance"
+   ]
+  },
+  {
+   "slug": "lighter-bridge",
+   "name": "Lighter Bridge",
+   "category": "Bridge",
+   "site": "https://app.lighter.xyz/",
+   "github": []
+  },
+  {
+   "slug": "likwid",
+   "name": "Likwid",
+   "category": "Derivatives",
+   "site": "https://likwid.fi/",
+   "github": [
+    "likwid-fi"
+   ]
+  },
+  {
+   "slug": "linea-bridge",
+   "name": "Linea Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.linea.build/",
+   "github": []
+  },
+  {
+   "slug": "linqai",
+   "name": "LinqAI",
+   "category": "Farm",
+   "site": "https://linqai.com/",
+   "github": []
+  },
+  {
+   "slug": "liquid-collective",
+   "name": "Liquid Collective",
+   "category": "Liquid Staking",
+   "site": "https://liquidcollective.io/",
+   "github": []
+  },
+  {
+   "slug": "liquity-v1",
+   "name": "Liquity V1",
+   "category": "CDP",
+   "site": "https://liquity.org/",
+   "github": []
+  },
+  {
+   "slug": "liquity-v2",
+   "name": "Liquity V2",
+   "category": "CDP",
+   "site": "https://liquity.org/",
+   "github": []
+  },
+  {
+   "slug": "lisk-bridge",
+   "name": "Lisk Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://lisk.com/",
+   "github": [
+    "LiskHQ"
+   ]
+  },
+  {
+   "slug": "lista-dex",
+   "name": "Lista DEX",
+   "category": "Dexs",
+   "site": "https://lista.org/",
+   "github": []
+  },
+  {
+   "slug": "lista-lending",
+   "name": "Lista Lending",
+   "category": "Lending",
+   "site": "https://lista.org/",
+   "github": []
+  },
+  {
+   "slug": "lista-rwa",
+   "name": "Lista RWA",
+   "category": "RWA",
+   "site": "https://lista.org/",
+   "github": []
+  },
+  {
+   "slug": "llama-airforce",
+   "name": "Llama Airforce",
+   "category": "Yield",
+   "site": "https://llama.airforce/",
+   "github": []
+  },
+  {
+   "slug": "llamalend",
+   "name": "Llamalend",
+   "category": "NFT Lending",
+   "site": "https://curve.finance/",
+   "github": []
+  },
+  {
+   "slug": "llamapay",
+   "name": "LlamaPay",
+   "category": "Payments",
+   "site": "https://llamapay.io/",
+   "github": [
+    "LlamaPay"
+   ]
+  },
+  {
+   "slug": "llamarisk",
+   "name": "LlamaRisk",
+   "category": "Risk Curators",
+   "site": "https://llamarisk.com/",
+   "github": []
+  },
+  {
+   "slug": "lode-markets",
+   "name": "Lode Markets",
+   "category": "Liquidity Manager",
+   "site": "https://lode.markets/",
+   "github": []
+  },
+  {
+   "slug": "lombard-lbtc",
+   "name": "Lombard LBTC",
+   "category": "Restaked BTC",
+   "site": "https://lombard.finance/",
+   "github": []
+  },
+  {
+   "slug": "lombard-vaults",
+   "name": "Lombard Vaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://lombard.finance/",
+   "github": []
+  },
+  {
+   "slug": "looksrare",
+   "name": "LooksRare",
+   "category": "NFT Marketplace",
+   "site": "https://looksrare.org/",
+   "github": [
+    "LooksRare"
+   ]
+  },
+  {
+   "slug": "lsdx-farm",
+   "name": "LSDx Farm",
+   "category": "Farm",
+   "site": "https://lsdx.xyz/",
+   "github": []
+  },
+  {
+   "slug": "ltv-protocol",
+   "name": "LTV Protocol",
+   "category": "Leveraged Farming",
+   "site": "https://ltv.finance/",
+   "github": [
+    "ltvprotocol"
+   ]
+  },
+  {
+   "slug": "lucid-labs",
+   "name": "Lucid Labs",
+   "category": "Bridge",
+   "site": "https://lucidlabs.fi/",
+   "github": [
+    "LucidLabsFi"
+   ]
+  },
+  {
+   "slug": "lunos",
+   "name": "Lunos",
+   "category": "Insurance",
+   "site": "https://lunos.xyz/",
+   "github": []
+  },
+  {
+   "slug": "lusd-chickenbonds",
+   "name": "LUSD ChickenBonds",
+   "category": "Yield Aggregator",
+   "site": "https://chickenbonds.org/",
+   "github": []
+  },
+  {
+   "slug": "lynx",
+   "name": "Lynx",
+   "category": "Derivatives",
+   "site": "https://app.lynx.finance/",
+   "github": []
+  },
+  {
+   "slug": "m0",
+   "name": "M0",
+   "category": "Stablecoin Issuer",
+   "site": "https://m0.org/",
+   "github": []
+  },
+  {
+   "slug": "m11-credit",
+   "name": "M11 Credit",
+   "category": "Risk Curators",
+   "site": "https://m11credit.com/",
+   "github": []
+  },
+  {
+   "slug": "magic-eden",
+   "name": "Magic Eden",
+   "category": "NFT Marketplace",
+   "site": "https://magiceden.io/",
+   "github": []
+  },
+  {
+   "slug": "magic-square",
+   "name": "Magic Square",
+   "category": "Farm",
+   "site": "https://magicsquare.io/",
+   "github": []
+  },
+  {
+   "slug": "mahadao-arth",
+   "name": "MahaDAO Arth",
+   "category": "CDP",
+   "site": "https://mahadao.com/",
+   "github": []
+  },
+  {
+   "slug": "mahalend",
+   "name": "MahaLend",
+   "category": "Lending",
+   "site": "https://maha.xyz/",
+   "github": []
+  },
+  {
+   "slug": "makina",
+   "name": "Makina",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.makina.finance/",
+   "github": [
+    "MakinaHQ"
+   ]
+  },
+  {
+   "slug": "manta-pacific",
+   "name": "Manta Pacific",
+   "category": "Canonical Bridge",
+   "site": "https://pacific-bridge.manta.network/",
+   "github": []
+  },
+  {
+   "slug": "mantle-bridge",
+   "name": "Mantle Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://app.mantle.xyz/",
+   "github": []
+  },
+  {
+   "slug": "mantle-restaking",
+   "name": "Mantle Restaking",
+   "category": "Liquid Restaking",
+   "site": "https://methprotocol.xyz/",
+   "github": []
+  },
+  {
+   "slug": "mantra-dao",
+   "name": "MANTRA DAO",
+   "category": "Lending",
+   "site": "https://mantrachain.io/",
+   "github": [
+    "MantraDAO"
+   ]
+  },
+  {
+   "slug": "maple",
+   "name": "Maple",
+   "category": "Lending",
+   "site": "https://maple.finance/",
+   "github": []
+  },
+  {
+   "slug": "mars-poolin",
+   "name": "Mars Poolin",
+   "category": "Yield",
+   "site": "https://mars.poolin.fi/",
+   "github": [
+    "MarsFi"
+   ]
+  },
+  {
+   "slug": "maverick-v1",
+   "name": "Maverick V1",
+   "category": "Dexs",
+   "site": "https://mav.xyz/",
+   "github": []
+  },
+  {
+   "slug": "maverick-v2",
+   "name": "Maverick V2",
+   "category": "Dexs",
+   "site": "https://mav.xyz/",
+   "github": []
+  },
+  {
+   "slug": "maxshot",
+   "name": "MaxShot",
+   "category": "Onchain Capital Allocator",
+   "site": "https://maxshot.ai/",
+   "github": []
+  },
+  {
+   "slug": "maya-protocol",
+   "name": "Maya Protocol",
+   "category": "Cross Chain Bridge",
+   "site": "https://mayaprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "mayan-bridge",
+   "name": "Mayan Bridge",
+   "category": "Bridge",
+   "site": "https://mayan.finance/",
+   "github": []
+  },
+  {
+   "slug": "mcdex",
+   "name": "MCDEX",
+   "category": "Dexs",
+   "site": "https://mux.network/",
+   "github": []
+  },
+  {
+   "slug": "meeds-finance",
+   "name": "Meeds Finance",
+   "category": "Farm",
+   "site": "https://meeds.io/",
+   "github": []
+  },
+  {
+   "slug": "megaeth-bridge",
+   "name": "MegaETH Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://megaeth.com/",
+   "github": []
+  },
+  {
+   "slug": "mellow-core",
+   "name": "Mellow Core",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.mellow.finance/",
+   "github": []
+  },
+  {
+   "slug": "mellow-restaking",
+   "name": "Mellow Restaking",
+   "category": "Liquid Restaking",
+   "site": "https://mellow.finance/",
+   "github": []
+  },
+  {
+   "slug": "mellow-yield",
+   "name": "Mellow Yield",
+   "category": "Yield Aggregator",
+   "site": "https://mellow.finance/",
+   "github": []
+  },
+  {
+   "slug": "memento-dfm",
+   "name": "Memento DFM",
+   "category": "Indexes",
+   "site": "https://mementoblockchain.com/",
+   "github": []
+  },
+  {
+   "slug": "mento-v2",
+   "name": "Mento V2",
+   "category": "Algo-Stables",
+   "site": "https://app.mento.org/",
+   "github": []
+  },
+  {
+   "slug": "merit-circle",
+   "name": "Merit Circle",
+   "category": "Launchpad",
+   "site": "https://onbeam.com/",
+   "github": []
+  },
+  {
+   "slug": "merkl",
+   "name": "Merkl",
+   "category": "Yield",
+   "site": "https://app.merkl.xyz/",
+   "github": []
+  },
+  {
+   "slug": "merlins-seal",
+   "name": "Merlins Seal",
+   "category": "Bridge",
+   "site": "https://merlinchain.io/",
+   "github": []
+  },
+  {
+   "slug": "mero",
+   "name": "Mero",
+   "category": "Yield",
+   "site": "https://mero.finance/",
+   "github": [
+    "merofinance"
+   ]
+  },
+  {
+   "slug": "mesher",
+   "name": "Mesher",
+   "category": "Lending",
+   "site": "https://center.mesher.io/",
+   "github": []
+  },
+  {
+   "slug": "meson",
+   "name": "Meson",
+   "category": "Cross Chain Bridge",
+   "site": "https://meson.fi/",
+   "github": [
+    "MesonFi"
+   ]
+  },
+  {
+   "slug": "messina-bridge",
+   "name": "Messina Bridge",
+   "category": "Cross Chain Bridge",
+   "site": "https://messina.one/",
+   "github": []
+  },
+  {
+   "slug": "meta-pool-eth",
+   "name": "Meta Pool ETH",
+   "category": "Liquid Staking",
+   "site": "https://metapool.app/",
+   "github": []
+  },
+  {
+   "slug": "metalswap",
+   "name": "MetalSwap",
+   "category": "Derivatives",
+   "site": "https://app.metalswap.finance/",
+   "github": [
+    "DEFI-Foundation"
+   ]
+  },
+  {
+   "slug": "metavisor",
+   "name": "Metavisor",
+   "category": "Liquidity Manager",
+   "site": "https://metavisor.app/",
+   "github": []
+  },
+  {
+   "slug": "meter-passport",
+   "name": "Meter Passport",
+   "category": "Bridge",
+   "site": "https://passport.meter.io/",
+   "github": []
+  },
+  {
+   "slug": "meth-protocol",
+   "name": "mETH Protocol",
+   "category": "Liquid Staking",
+   "site": "https://methprotocol.xyz/",
+   "github": []
+  },
+  {
+   "slug": "metis-bridge",
+   "name": "Metis Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.metis.io/",
+   "github": []
+  },
+  {
+   "slug": "metric-v1",
+   "name": "Metric V1",
+   "category": "Dexs",
+   "site": "https://metric.xyz/",
+   "github": []
+  },
+  {
+   "slug": "metronome-synth",
+   "name": "Metronome Synth",
+   "category": "Synthetics",
+   "site": "https://metronome.io/",
+   "github": []
+  },
+  {
+   "slug": "metronome-v1",
+   "name": "Metronome V1",
+   "category": "Yield",
+   "site": "https://metronome.io/",
+   "github": []
+  },
+  {
+   "slug": "mexc",
+   "name": "MEXC",
+   "category": "CEX",
+   "site": "https://mexc.com/",
+   "github": []
+  },
+  {
+   "slug": "mezo-bridge",
+   "name": "Mezo Bridge",
+   "category": "Bridge",
+   "site": "https://mezo.org/",
+   "github": [
+    "thesis"
+   ]
+  },
+  {
+   "slug": "mezzanine",
+   "name": "Mezzanine",
+   "category": "Yield",
+   "site": "https://mezz.finance/",
+   "github": []
+  },
+  {
+   "slug": "mim-swap",
+   "name": "MIM Swap",
+   "category": "Dexs",
+   "site": "https://app.abracadabra.money/",
+   "github": []
+  },
+  {
+   "slug": "mind-network",
+   "name": "Mind Network",
+   "category": "AI Agents",
+   "site": "https://mindnetwork.xyz/",
+   "github": [
+    "mind-network"
+   ]
+  },
+  {
+   "slug": "mint-club-v2",
+   "name": "Mint Club V2",
+   "category": "Launchpad",
+   "site": "https://mint.club/",
+   "github": []
+  },
+  {
+   "slug": "mitosis",
+   "name": "Mitosis",
+   "category": "Onchain Capital Allocator",
+   "site": "https://mitosis.org/",
+   "github": [
+    "mitosis-org"
+   ]
+  },
+  {
+   "slug": "mmo-finance",
+   "name": "MMO Finance",
+   "category": "NFT Lending",
+   "site": "https://mmo.finance/",
+   "github": []
+  },
+  {
+   "slug": "mode-bridge",
+   "name": "Mode Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://app.mode.network/",
+   "github": []
+  },
+  {
+   "slug": "mokee",
+   "name": "MOKEE",
+   "category": "Token Locker",
+   "site": "https://mokee.app/",
+   "github": []
+  },
+  {
+   "slug": "mon-protocol",
+   "name": "MON Protocol",
+   "category": "Gaming",
+   "site": "https://monprotocol.ai/",
+   "github": []
+  },
+  {
+   "slug": "moneyfi-v1",
+   "name": "MoneyFi V1",
+   "category": "Yield Aggregator",
+   "site": "https://app.moneyfi.fund/",
+   "github": []
+  },
+  {
+   "slug": "monolith-market",
+   "name": "Monolith Market",
+   "category": "CDP",
+   "site": "https://monolith.market/",
+   "github": [
+    "MonolithMarket"
+   ]
+  },
+  {
+   "slug": "monox",
+   "name": "MonoX",
+   "category": "Dexs",
+   "site": "https://monox.finance/",
+   "github": []
+  },
+  {
+   "slug": "moonwell-lending",
+   "name": "Moonwell Lending",
+   "category": "Lending",
+   "site": "https://moonwell.fi/",
+   "github": []
+  },
+  {
+   "slug": "more-vaults",
+   "name": "MORE Vaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://more.markets/",
+   "github": []
+  },
+  {
+   "slug": "morph-bridge",
+   "name": "Morph Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.morphl2.io/",
+   "github": []
+  },
+  {
+   "slug": "morpheusai",
+   "name": "MorpheusAI",
+   "category": "AI Agents",
+   "site": "https://mor.org/",
+   "github": [
+    "MorpheusAIs"
+   ]
+  },
+  {
+   "slug": "morpho-blue",
+   "name": "Morpho Blue",
+   "category": "Lending",
+   "site": "https://app.morpho.org/",
+   "github": []
+  },
+  {
+   "slug": "morpho-midnight",
+   "name": "Morpho Midnight",
+   "category": "Lending",
+   "site": "https://app.morpho.org/",
+   "github": []
+  },
+  {
+   "slug": "mountain-protocol",
+   "name": "Mountain Protocol",
+   "category": "RWA",
+   "site": "https://mountainprotocol.com/",
+   "github": [
+    "mountainprotocol"
+   ]
+  },
+  {
+   "slug": "mstable-cdp",
+   "name": "mStable CDP",
+   "category": "CDP",
+   "site": "https://mstable.org/",
+   "github": []
+  },
+  {
+   "slug": "mstable-v2",
+   "name": "mStable V2",
+   "category": "CDP",
+   "site": "https://mstable.org/",
+   "github": []
+  },
+  {
+   "slug": "mt-pelerin",
+   "name": "Mt Pelerin",
+   "category": "Risk Curators",
+   "site": "https://mtpelerin.com/",
+   "github": []
+  },
+  {
+   "slug": "muffin",
+   "name": "Muffin",
+   "category": "Dexs",
+   "site": "https://muffin.fi/",
+   "github": [
+    "muffinfi"
+   ]
+  },
+  {
+   "slug": "multibit-protocol",
+   "name": "MultiBit Protocol",
+   "category": "Bridge",
+   "site": "https://multibit.exchange/",
+   "github": [
+    "multibit-repo"
+   ]
+  },
+  {
+   "slug": "multichainz",
+   "name": "MultichainZ",
+   "category": "Lending",
+   "site": "https://dapp.multichainz.com/",
+   "github": []
+  },
+  {
+   "slug": "mvl-staking",
+   "name": "MVL Staking",
+   "category": "Yield",
+   "site": "https://mvlchain.io/",
+   "github": []
+  },
+  {
+   "slug": "nami",
+   "name": "Nami",
+   "category": "Dexs",
+   "site": "https://nami.fi/",
+   "github": [
+    "namifi"
+   ]
+  },
+  {
+   "slug": "napier",
+   "name": "Napier",
+   "category": "Yield",
+   "site": "https://app.napier.finance/",
+   "github": []
+  },
+  {
+   "slug": "narausd",
+   "name": "NaraUSD",
+   "category": "RWA",
+   "site": "https://nara.io/",
+   "github": []
+  },
+  {
+   "slug": "native-credit-pool",
+   "name": "Native Credit Pool",
+   "category": "Lending",
+   "site": "https://native.org/",
+   "github": []
+  },
+  {
+   "slug": "native-swap",
+   "name": "Native Swap",
+   "category": "Dexs",
+   "site": "https://native.org/",
+   "github": []
+  },
+  {
+   "slug": "navi-curator",
+   "name": "NAVI Curator",
+   "category": "Risk Curators",
+   "site": "https://naviprotocol.io/",
+   "github": []
+  },
+  {
+   "slug": "nawa-protocol",
+   "name": "Nawa Protocol",
+   "category": "RWA",
+   "site": "https://nawa.finance/",
+   "github": [
+    "NawaTeam"
+   ]
+  },
+  {
+   "slug": "nbx",
+   "name": "NBX",
+   "category": "CEX",
+   "site": "https://nbx.com/",
+   "github": []
+  },
+  {
+   "slug": "near-bridge",
+   "name": "NEAR Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://near.org/",
+   "github": []
+  },
+  {
+   "slug": "near-intents",
+   "name": "NEAR Intents",
+   "category": "Bridge",
+   "site": "https://near.com/",
+   "github": []
+  },
+  {
+   "slug": "neemo-finance",
+   "name": "Neemo Finance",
+   "category": "Liquid Restaking",
+   "site": "https://neemo.finance/",
+   "github": []
+  },
+  {
+   "slug": "nemo-trading",
+   "name": "NEMO Trading",
+   "category": "Risk Curators",
+   "site": "https://nemo.trading/",
+   "github": []
+  },
+  {
+   "slug": "neo-tokyo",
+   "name": "Neo Tokyo",
+   "category": "Gaming",
+   "site": "https://neotokyo.codes/",
+   "github": []
+  },
+  {
+   "slug": "neopin-liquid",
+   "name": "NEOPIN Liquid",
+   "category": "Liquid Staking",
+   "site": "https://app.neopin.io/",
+   "github": []
+  },
+  {
+   "slug": "neopin-pool",
+   "name": "NEOPIN Pool",
+   "category": "Dexs",
+   "site": "https://app.neopin.io/",
+   "github": []
+  },
+  {
+   "slug": "neptune-mutual",
+   "name": "Neptune Mutual",
+   "category": "Insurance",
+   "site": "https://neptunemutual.com/",
+   "github": [
+    "neptune-mutual-blue"
+   ]
+  },
+  {
+   "slug": "nervebridge",
+   "name": "NerveBridge",
+   "category": "Bridge",
+   "site": "https://nerve.network/",
+   "github": []
+  },
+  {
+   "slug": "nest-protocol-staking",
+   "name": "Nest Protocol Staking",
+   "category": "Oracle",
+   "site": "https://nestprotocol.org/",
+   "github": []
+  },
+  {
+   "slug": "nested",
+   "name": "Nested",
+   "category": "Indexes",
+   "site": "https://nested.fi/",
+   "github": []
+  },
+  {
+   "slug": "nestfi",
+   "name": "NestFi",
+   "category": "Derivatives",
+   "site": "https://nestprotocol.org/",
+   "github": []
+  },
+  {
+   "slug": "neuralai",
+   "name": "NeuralAI",
+   "category": "Farm",
+   "site": "https://goneural.ai/",
+   "github": []
+  },
+  {
+   "slug": "neutral-trade",
+   "name": "Neutral Trade",
+   "category": "Onchain Capital Allocator",
+   "site": "https://neutral.trade/",
+   "github": [
+    "neutral-trade"
+   ]
+  },
+  {
+   "slug": "neuy",
+   "name": "NEUY",
+   "category": "Services",
+   "site": "https://finance.neuy.io/",
+   "github": []
+  },
+  {
+   "slug": "nexo",
+   "name": "Nexo",
+   "category": "CEX",
+   "site": "https://nexo.com/",
+   "github": []
+  },
+  {
+   "slug": "nexus-mutual-insurance",
+   "name": "Nexus Mutual Insurance",
+   "category": "Insurance",
+   "site": "https://nexusmutual.io/",
+   "github": []
+  },
+  {
+   "slug": "nexus-mutual-rwi-vault",
+   "name": "Nexus Mutual RWI Vault",
+   "category": "Yield",
+   "site": "https://app.nexusmutual.io/",
+   "github": []
+  },
+  {
+   "slug": "nf3-ape",
+   "name": "NF3 APE",
+   "category": "Liquid Staking",
+   "site": "https://parallel.fi/",
+   "github": []
+  },
+  {
+   "slug": "nft20",
+   "name": "NFT20",
+   "category": "NFT Marketplace",
+   "site": "https://nft20.io/",
+   "github": [
+    "verynifty"
+   ]
+  },
+  {
+   "slug": "nftfi",
+   "name": "NFTfi",
+   "category": "NFT Lending",
+   "site": "https://nftfi.com/",
+   "github": []
+  },
+  {
+   "slug": "nftx",
+   "name": "NFTX",
+   "category": "NFT Marketplace",
+   "site": "https://nftx.io/",
+   "github": [
+    "NFTX-project"
+   ]
+  },
+  {
+   "slug": "nocturne",
+   "name": "Nocturne",
+   "category": "Privacy",
+   "site": "https://nocturne.xyz/",
+   "github": []
+  },
+  {
+   "slug": "nomad",
+   "name": "Nomad",
+   "category": "Bridge",
+   "site": "https://nomad.xyz/",
+   "github": [
+    "nomad-xyz"
+   ]
+  },
+  {
+   "slug": "nonce-capital",
+   "name": "Nonce Capital",
+   "category": "Risk Curators",
+   "site": "https://nonce-capital.xyz/",
+   "github": []
+  },
+  {
+   "slug": "nonkyc",
+   "name": "NonKYC",
+   "category": "CEX",
+   "site": "https://nonkyc.io/",
+   "github": []
+  },
+  {
+   "slug": "noon",
+   "name": "Noon",
+   "category": "Yield",
+   "site": "https://app.noon.capital/",
+   "github": []
+  },
+  {
+   "slug": "notional-exponent",
+   "name": "Notional Exponent",
+   "category": "Leveraged Farming",
+   "site": "https://notional.finance/",
+   "github": []
+  },
+  {
+   "slug": "notional-v3",
+   "name": "Notional V3",
+   "category": "Lending",
+   "site": "https://notional.finance/",
+   "github": []
+  },
+  {
+   "slug": "nullmask",
+   "name": "Nullmask",
+   "category": "Privacy",
+   "site": "https://nullmask.io/",
+   "github": [
+    "nullmask-services"
+   ]
+  },
+  {
+   "slug": "numerai-staking",
+   "name": "Numerai Staking",
+   "category": "Staking Pool",
+   "site": "https://numer.ai/",
+   "github": []
+  },
+  {
+   "slug": "nuva",
+   "name": "NUVA",
+   "category": "Yield",
+   "site": "https://nuva.finance/",
+   "github": []
+  },
+  {
+   "slug": "obol",
+   "name": "Obol",
+   "category": "Staking Pool",
+   "site": "https://obol.org/",
+   "github": []
+  },
+  {
+   "slug": "ocean-point",
+   "name": "Ocean Point",
+   "category": "Farm",
+   "site": "https://app.oceanpoint.fi/",
+   "github": []
+  },
+  {
+   "slug": "odyssey-digital-am",
+   "name": "Odyssey Digital AM",
+   "category": "Risk Curators",
+   "site": "https://odysseydigitalam.com/",
+   "github": []
+  },
+  {
+   "slug": "odyssey-finance",
+   "name": "Odyssey Finance",
+   "category": "Yield Aggregator",
+   "site": "https://app.odyssey.finance/",
+   "github": []
+  },
+  {
+   "slug": "oh-finance",
+   "name": "Oh Finance",
+   "category": "Yield",
+   "site": "https://oh.finance/",
+   "github": [
+    "OhFinance"
+   ]
+  },
+  {
+   "slug": "okcoin",
+   "name": "Okcoin",
+   "category": "CEX",
+   "site": "https://okcoin.com/",
+   "github": []
+  },
+  {
+   "slug": "okx",
+   "name": "OKX",
+   "category": "CEX",
+   "site": "https://okx.com/",
+   "github": []
+  },
+  {
+   "slug": "olympus-dao",
+   "name": "Olympus DAO",
+   "category": "Reserve Currency",
+   "site": "https://olympusdao.finance/",
+   "github": []
+  },
+  {
+   "slug": "omnibazaar",
+   "name": "OmniBazaar",
+   "category": "DEX Aggregator",
+   "site": "https://app.omnibazaar.com/",
+   "github": []
+  },
+  {
+   "slug": "omnibtc",
+   "name": "OmniBTC",
+   "category": "Lending",
+   "site": "https://omnibtc.finance/",
+   "github": [
+    "OmniBTC"
+   ]
+  },
+  {
+   "slug": "onyx-protocol",
+   "name": "Onyx Protocol",
+   "category": "Lending",
+   "site": "https://app.onyx.org/",
+   "github": []
+  },
+  {
+   "slug": "open-ticketing-ecosystem",
+   "name": "OPEN Ticketing Ecosystem",
+   "category": "Farm",
+   "site": "https://onopen.xyz/",
+   "github": []
+  },
+  {
+   "slug": "opengdp-shared-security",
+   "name": "OpenGDP Shared Security",
+   "category": "Restaking",
+   "site": "https://opengdp.network/",
+   "github": []
+  },
+  {
+   "slug": "opengpu",
+   "name": "OpenGPU",
+   "category": "Staking Pool",
+   "site": "https://opengpu.network/",
+   "github": []
+  },
+  {
+   "slug": "openledger",
+   "name": "OpenLedger",
+   "category": "Decentralized AI",
+   "site": "https://openledger.xyz/",
+   "github": [
+    "openledger-dev"
+   ]
+  },
+  {
+   "slug": "openleverage",
+   "name": "OpenLeverage",
+   "category": "Dexs",
+   "site": "https://openleverage.finance/",
+   "github": [
+    "OpenLeverageDev"
+   ]
+  },
+  {
+   "slug": "openzk",
+   "name": "OpenZK",
+   "category": "Canonical Bridge",
+   "site": "https://openzk.net/",
+   "github": []
+  },
+  {
+   "slug": "opium",
+   "name": "Opium",
+   "category": "Options",
+   "site": "https://app.opium.finance/",
+   "github": [
+    "OpiumProtocol"
+   ]
+  },
+  {
+   "slug": "optimism-bridge",
+   "name": "Optimism Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://app.optimism.io/",
+   "github": []
+  },
+  {
+   "slug": "opyn-convexity",
+   "name": "Opyn Convexity",
+   "category": "Options",
+   "site": "https://opyn.co/",
+   "github": []
+  },
+  {
+   "slug": "opyn-gamma",
+   "name": "Opyn Gamma",
+   "category": "Options",
+   "site": "https://opyn.co/",
+   "github": []
+  },
+  {
+   "slug": "ora-protocol",
+   "name": "Ora Protocol",
+   "category": "Farm",
+   "site": "https://ora.io/",
+   "github": []
+  },
+  {
+   "slug": "oraichain",
+   "name": "OraiChain",
+   "category": "Yield",
+   "site": "https://orai.io/",
+   "github": [
+    "oraichain"
+   ]
+  },
+  {
+   "slug": "orangex",
+   "name": "OrangeX",
+   "category": "CEX",
+   "site": "https://orangex.com/",
+   "github": []
+  },
+  {
+   "slug": "orbit-bridge",
+   "name": "Orbit Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.orbitchain.io/",
+   "github": [
+    "orbit-chain"
+   ]
+  },
+  {
+   "slug": "orbs",
+   "name": "Orbs",
+   "category": "Farm",
+   "site": "https://orbs.com/",
+   "github": [
+    "orbs-network"
+   ]
+  },
+  {
+   "slug": "orderly-bridge",
+   "name": "Orderly Bridge",
+   "category": "Bridge",
+   "site": "https://orderly.network/",
+   "github": []
+  },
+  {
+   "slug": "orderly-chain",
+   "name": "Orderly Chain",
+   "category": "Canonical Bridge",
+   "site": "https://orderly.network/",
+   "github": []
+  },
+  {
+   "slug": "origin-arm",
+   "name": "Origin ARM",
+   "category": "Yield",
+   "site": "https://originprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "origin-dollar",
+   "name": "Origin Dollar",
+   "category": "Yield Aggregator",
+   "site": "https://originprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "origin-ether",
+   "name": "Origin Ether",
+   "category": "Liquid Staking",
+   "site": "https://originprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "orio",
+   "name": "ORIO",
+   "category": "Yield",
+   "site": "https://orio.io/",
+   "github": []
+  },
+  {
+   "slug": "osl-exchange",
+   "name": "OSL Exchange",
+   "category": "CEX",
+   "site": "https://osl.com/",
+   "github": []
+  },
+  {
+   "slug": "ourbit",
+   "name": "Ourbit",
+   "category": "CEX",
+   "site": "https://ourbit.com/",
+   "github": []
+  },
+  {
+   "slug": "ouroboros-capital",
+   "name": "Ouroboros Capital",
+   "category": "Risk Curators",
+   "site": "https://yuzu.money/",
+   "github": []
+  },
+  {
+   "slug": "overlayer",
+   "name": "Overlayer",
+   "category": "Yield",
+   "site": "https://overlayer.fi/",
+   "github": [
+    "Overlayerfi"
+   ]
+  },
+  {
+   "slug": "overtime",
+   "name": "Overtime",
+   "category": "Prediction Market",
+   "site": "https://overtimemarkets.xyz/",
+   "github": [
+    "thales-markets"
+   ]
+  },
+  {
+   "slug": "ovr",
+   "name": "OVR",
+   "category": "Services",
+   "site": "https://overthereality.ai/",
+   "github": [
+    "OVR-Platform"
+   ]
+  },
+  {
+   "slug": "p2pb2b",
+   "name": "P2PB2B",
+   "category": "CEX",
+   "site": "https://p2pb2b.com/",
+   "github": []
+  },
+  {
+   "slug": "p2pmoney",
+   "name": "P2Pmoney",
+   "category": "OTC Marketplace",
+   "site": "https://p2pmoney.xyz/",
+   "github": []
+  },
+  {
+   "slug": "paal-ai",
+   "name": "PAAL AI",
+   "category": "Telegram Bot",
+   "site": "https://paal.ai/",
+   "github": []
+  },
+  {
+   "slug": "pancakeswap-amm",
+   "name": "PancakeSwap AMM",
+   "category": "Dexs",
+   "site": "https://pancakeswap.finance/",
+   "github": []
+  },
+  {
+   "slug": "pancakeswap-amm-v3",
+   "name": "PancakeSwap AMM V3",
+   "category": "Dexs",
+   "site": "https://pancakeswap.finance/",
+   "github": []
+  },
+  {
+   "slug": "pancakeswap-stableswap",
+   "name": "PancakeSwap StableSwap",
+   "category": "Dexs",
+   "site": "https://pancakeswap.finance/",
+   "github": []
+  },
+  {
+   "slug": "panoptic-v2",
+   "name": "Panoptic V2",
+   "category": "Options",
+   "site": "https://app.panoptic.xyz/",
+   "github": []
+  },
+  {
+   "slug": "panther-protocol",
+   "name": "Panther Protocol",
+   "category": "Services",
+   "site": "https://pantherprotocol.io/",
+   "github": []
+  },
+  {
+   "slug": "paradex-bridge",
+   "name": "Paradex Bridge",
+   "category": "Bridge",
+   "site": "https://app.paradex.trade/",
+   "github": []
+  },
+  {
+   "slug": "parallel-protocol-v2",
+   "name": "Parallel Protocol V2",
+   "category": "CDP",
+   "site": "https://mimo.capital/",
+   "github": []
+  },
+  {
+   "slug": "parallel-protocol-v3",
+   "name": "Parallel Protocol V3",
+   "category": "CDP",
+   "site": "https://parallel.best/",
+   "github": []
+  },
+  {
+   "slug": "paraspace-lending-v1",
+   "name": "ParaSpace Lending V1",
+   "category": "Lending",
+   "site": "https://parallel.fi/",
+   "github": []
+  },
+  {
+   "slug": "pareto-credit",
+   "name": "Pareto Credit",
+   "category": "Uncollateralized Lending",
+   "site": "https://pareto.credit/",
+   "github": []
+  },
+  {
+   "slug": "pay-protocol",
+   "name": "Pay Protocol",
+   "category": "Payments",
+   "site": "https://payprotocol.network/",
+   "github": []
+  },
+  {
+   "slug": "peapods-finance",
+   "name": "Peapods Finance",
+   "category": "Yield",
+   "site": "https://peapods.finance/",
+   "github": []
+  },
+  {
+   "slug": "pell-network",
+   "name": "Pell Network",
+   "category": "Restaking",
+   "site": "https://pell.network/",
+   "github": []
+  },
+  {
+   "slug": "pendle-loop",
+   "name": "Pendle Loop",
+   "category": "Leveraged Farming",
+   "site": "https://app.pendle.finance/",
+   "github": []
+  },
+  {
+   "slug": "pendle-v2",
+   "name": "Pendle V2",
+   "category": "Yield",
+   "site": "https://pendle.finance/",
+   "github": []
+  },
+  {
+   "slug": "penpie",
+   "name": "Penpie",
+   "category": "Yield",
+   "site": "https://pendle.magpiexyz.io/",
+   "github": []
+  },
+  {
+   "slug": "pepeteam-bridge",
+   "name": "PepeTeam Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.pepe.team/",
+   "github": []
+  },
+  {
+   "slug": "pepu-bridge",
+   "name": "Pepu Bridge",
+   "category": "Bridge",
+   "site": "https://pepubridge.com/",
+   "github": []
+  },
+  {
+   "slug": "phemex",
+   "name": "Phemex",
+   "category": "CEX",
+   "site": "https://phemex.com/",
+   "github": []
+  },
+  {
+   "slug": "phoenix-protocol",
+   "name": "Phoenix Protocol",
+   "category": "Yield Aggregator",
+   "site": "https://phusd.behodler.io/",
+   "github": []
+  },
+  {
+   "slug": "piku-finance",
+   "name": "Piku Finance",
+   "category": "Basis Trading",
+   "site": "https://piku.co/",
+   "github": [
+    "piku-co"
+   ]
+  },
+  {
+   "slug": "pine-protocol",
+   "name": "Pine Protocol",
+   "category": "NFT Lending",
+   "site": "https://pine.loans/",
+   "github": []
+  },
+  {
+   "slug": "pinksale",
+   "name": "PinkSale",
+   "category": "Launchpad",
+   "site": "https://pinksale.finance/",
+   "github": []
+  },
+  {
+   "slug": "pionex",
+   "name": "Pionex",
+   "category": "CEX",
+   "site": "https://pionex.com/",
+   "github": []
+  },
+  {
+   "slug": "pirex",
+   "name": "Pirex",
+   "category": "Yield",
+   "site": "https://pirex.io/",
+   "github": []
+  },
+  {
+   "slug": "polkamarkets",
+   "name": "Polkamarkets",
+   "category": "Prediction Market",
+   "site": "https://polkamarkets.com/",
+   "github": [
+    "Polkamarkets"
+   ]
+  },
+  {
+   "slug": "polkastarter",
+   "name": "Polkastarter",
+   "category": "Launchpad",
+   "site": "https://polkastarter.com/",
+   "github": [
+    "polkastarter"
+   ]
+  },
+  {
+   "slug": "poloniex",
+   "name": "Poloniex",
+   "category": "CEX",
+   "site": "https://poloniex.com/",
+   "github": []
+  },
+  {
+   "slug": "polygon-bridge",
+   "name": "Polygon Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://polygon.technology/",
+   "github": []
+  },
+  {
+   "slug": "polygon-zkevm-bridge",
+   "name": "Polygon zkEVM Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://portal.polygon.technology/",
+   "github": []
+  },
+  {
+   "slug": "polynomial-bridge",
+   "name": "Polynomial Bridge",
+   "category": "Bridge",
+   "site": "https://polynomial.fi/",
+   "github": []
+  },
+  {
+   "slug": "poolside",
+   "name": "Poolside",
+   "category": "Dexs",
+   "site": "https://poolside.party/",
+   "github": []
+  },
+  {
+   "slug": "pooltogether-v3",
+   "name": "PoolTogether V3",
+   "category": "Yield Lottery",
+   "site": "https://pooltogether.com/",
+   "github": []
+  },
+  {
+   "slug": "pooltogether-v4",
+   "name": "PoolTogether V4",
+   "category": "Yield Lottery",
+   "site": "https://pooltogether.com/",
+   "github": []
+  },
+  {
+   "slug": "pooltogether-v5",
+   "name": "PoolTogether V5",
+   "category": "Yield Lottery",
+   "site": "https://pooltogether.com/",
+   "github": []
+  },
+  {
+   "slug": "portal",
+   "name": "Portal",
+   "category": "Bridge",
+   "site": "https://portalbridge.com/",
+   "github": [
+    "wormhole-foundation"
+   ]
+  },
+  {
+   "slug": "powerpool",
+   "name": "PowerPool",
+   "category": "Indexes",
+   "site": "https://powerpool.finance/",
+   "github": [
+    "powerpool-finance"
+   ]
+  },
+  {
+   "slug": "prdt",
+   "name": "PRDT",
+   "category": "Prediction Market",
+   "site": "https://prdt.finance/",
+   "github": []
+  },
+  {
+   "slug": "presto",
+   "name": "Presto",
+   "category": "Risk Curators",
+   "site": "https://prestolabs.io/",
+   "github": [
+    "prestolabs"
+   ]
+  },
+  {
+   "slug": "prime-staked-eth",
+   "name": "Prime Staked ETH",
+   "category": "Liquid Restaking",
+   "site": "https://app.primestaked.com/",
+   "github": []
+  },
+  {
+   "slug": "primex-finance",
+   "name": "Primex Finance",
+   "category": "Derivatives",
+   "site": "https://primex.finance/",
+   "github": [
+    "primex-finance"
+   ]
+  },
+  {
+   "slug": "privacy-cash",
+   "name": "Privacy Cash",
+   "category": "Privacy",
+   "site": "https://privacycash.org/",
+   "github": []
+  },
+  {
+   "slug": "privacy-pools-v1",
+   "name": "Privacy Pools V1",
+   "category": "Privacy",
+   "site": "https://privacypools.com/",
+   "github": []
+  },
+  {
+   "slug": "privacy-pools-v2",
+   "name": "Privacy Pools V2",
+   "category": "Privacy",
+   "site": "https://privacypools.com/",
+   "github": []
+  },
+  {
+   "slug": "probit-global",
+   "name": "ProBit Global",
+   "category": "CEX",
+   "site": "https://probit.com/",
+   "github": []
+  },
+  {
+   "slug": "proof-of-humanity",
+   "name": "Proof of Humanity",
+   "category": "Services",
+   "site": "https://proofofhumanity.id/",
+   "github": [
+    "Proof-Of-Humanity"
+   ]
+  },
+  {
+   "slug": "puffer-stake",
+   "name": "Puffer Stake",
+   "category": "Liquid Restaking",
+   "site": "https://puffer.fi/",
+   "github": []
+  },
+  {
+   "slug": "puffer-unifi",
+   "name": "Puffer UniFi",
+   "category": "Yield",
+   "site": "https://puffer.fi/",
+   "github": []
+  },
+  {
+   "slug": "puffer-vaults",
+   "name": "Puffer Vaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.puffer.fi/",
+   "github": []
+  },
+  {
+   "slug": "pulsechain-bridge",
+   "name": "PulseChain Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.pulsechain.com/",
+   "github": []
+  },
+  {
+   "slug": "pumpbtc",
+   "name": "PumpBTC",
+   "category": "Bridge",
+   "site": "https://pumpbtc.xyz/",
+   "github": [
+    "pumpbtc"
+   ]
+  },
+  {
+   "slug": "punks-terminal",
+   "name": "Punks Terminal",
+   "category": "NFT Marketplace",
+   "site": "https://punks.lightyear.build/",
+   "github": []
+  },
+  {
+   "slug": "purefi",
+   "name": "PureFi",
+   "category": "Yield",
+   "site": "https://dashboard.purefi.io/",
+   "github": [
+    "purefiprotocol"
+   ]
+  },
+  {
+   "slug": "pwn",
+   "name": "PWN",
+   "category": "Lending",
+   "site": "https://pwn.xyz/",
+   "github": [
+    "PWNDAO",
+    "PWNFinance"
+   ]
+  },
+  {
+   "slug": "qidao",
+   "name": "QiDao",
+   "category": "CDP",
+   "site": "https://app.mai.finance/",
+   "github": [
+    "0xlaozi"
+   ]
+  },
+  {
+   "slug": "qie-bridge",
+   "name": "QIE Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.qie.digital/",
+   "github": []
+  },
+  {
+   "slug": "qiro-finance",
+   "name": "Qiro Finance",
+   "category": "RWA",
+   "site": "https://qiro.fi/",
+   "github": []
+  },
+  {
+   "slug": "quasar-vaults",
+   "name": "Quasar Vaults",
+   "category": "Yield",
+   "site": "https://app.quasar.fi/",
+   "github": [
+    "quasar-finance"
+   ]
+  },
+  {
+   "slug": "radiant-v2",
+   "name": "Radiant V2",
+   "category": "Lending",
+   "site": "https://radiant.capital/",
+   "github": []
+  },
+  {
+   "slug": "railgun",
+   "name": "Railgun",
+   "category": "Privacy",
+   "site": "https://railgun.org/",
+   "github": [
+    "Railgun-Community",
+    "Railgun-Privacy"
+   ]
+  },
+  {
+   "slug": "rainbow-bridge",
+   "name": "Rainbow Bridge",
+   "category": "Bridge",
+   "site": "https://rainbowbridge.app/",
+   "github": []
+  },
+  {
+   "slug": "raindex",
+   "name": "Raindex",
+   "category": "Dexs",
+   "site": "https://rainlang.xyz/",
+   "github": [
+    "rainlanguage"
+   ]
+  },
+  {
+   "slug": "rbx",
+   "name": "RBX",
+   "category": "Dexs",
+   "site": "https://rbxdefi.com/",
+   "github": []
+  },
+  {
+   "slug": "re",
+   "name": "Re",
+   "category": "RWA",
+   "site": "https://app.re.xyz/",
+   "github": []
+  },
+  {
+   "slug": "re7-labs",
+   "name": "Re7 Labs",
+   "category": "Risk Curators",
+   "site": "https://re7labs.xyz/",
+   "github": []
+  },
+  {
+   "slug": "redacted-protocol",
+   "name": "Redacted Protocol",
+   "category": "Yield",
+   "site": "https://dinero.xyz/",
+   "github": []
+  },
+  {
+   "slug": "reddex",
+   "name": "reddex",
+   "category": "Dexs",
+   "site": "https://reddex.io/",
+   "github": []
+  },
+  {
+   "slug": "redstone",
+   "name": "Redstone",
+   "category": "Canonical Bridge",
+   "site": "https://redstone.xyz/",
+   "github": []
+  },
+  {
+   "slug": "redstone-oracles",
+   "name": "RedStone Oracles",
+   "category": "Oracle",
+   "site": "https://redstone.finance/",
+   "github": []
+  },
+  {
+   "slug": "reflexer",
+   "name": "Reflexer",
+   "category": "CDP",
+   "site": "https://reflexer.finance/",
+   "github": [
+    "reflexer-labs"
+   ]
+  },
+  {
+   "slug": "reformdao",
+   "name": "ReformDAO",
+   "category": "Farm",
+   "site": "https://reformdao.com/",
+   "github": []
+  },
+  {
+   "slug": "renzo",
+   "name": "Renzo",
+   "category": "Liquid Restaking",
+   "site": "https://app.renzoprotocol.com/",
+   "github": [
+    "Renzo-Protocol"
+   ]
+  },
+  {
+   "slug": "reserve-protocol",
+   "name": "Reserve Protocol",
+   "category": "Indexes",
+   "site": "https://reserve.org/",
+   "github": [
+    "reserve-protocol"
+   ]
+  },
+  {
+   "slug": "reservoir-protocol",
+   "name": "Reservoir Protocol",
+   "category": "CDP",
+   "site": "https://app.reservoir.xyz/",
+   "github": []
+  },
+  {
+   "slug": "resolv-usr",
+   "name": "Resolv USR",
+   "category": "Basis Trading",
+   "site": "https://app.resolv.xyz/",
+   "github": []
+  },
+  {
+   "slug": "resonate-finance",
+   "name": "Resonate Finance",
+   "category": "Yield",
+   "site": "https://resonate.finance/",
+   "github": []
+  },
+  {
+   "slug": "resupply",
+   "name": "Resupply",
+   "category": "Lending",
+   "site": "https://resupply.fi/",
+   "github": [
+    "resupplyfi"
+   ]
+  },
+  {
+   "slug": "return-finance",
+   "name": "Return Finance",
+   "category": "Yield Aggregator",
+   "site": "https://return.finance/",
+   "github": []
+  },
+  {
+   "slug": "revert-compoundor",
+   "name": "Revert Compoundor",
+   "category": "Liquidity Automation",
+   "site": "https://revert.finance/",
+   "github": []
+  },
+  {
+   "slug": "revert-lend",
+   "name": "Revert Lend",
+   "category": "Lending",
+   "site": "https://revert.finance/",
+   "github": []
+  },
+  {
+   "slug": "revest-finance",
+   "name": "Revest Finance",
+   "category": "NFT Lending",
+   "site": "https://revest.finance/",
+   "github": [
+    "Revest-Finance"
+   ]
+  },
+  {
+   "slug": "reya-bridge",
+   "name": "Reya Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://app.reya.xyz/",
+   "github": []
+  },
+  {
+   "slug": "rezerve-lending",
+   "name": "Rezerve Lending",
+   "category": "Lending",
+   "site": "https://app.euler.finance/",
+   "github": []
+  },
+  {
+   "slug": "rho-x",
+   "name": "Rho X",
+   "category": "Interest Rate Derivatives",
+   "site": "https://x.rho.trading/",
+   "github": []
+  },
+  {
+   "slug": "rho-x-lp-vault",
+   "name": "Rho X LP Vault",
+   "category": "Yield",
+   "site": "https://rho.trading/",
+   "github": []
+  },
+  {
+   "slug": "rigoblock",
+   "name": "Rigoblock",
+   "category": "Onchain Capital Allocator",
+   "site": "https://rigoblock.com/",
+   "github": [
+    "RigoBlock"
+   ]
+  },
+  {
+   "slug": "ring-few",
+   "name": "Ring Few",
+   "category": "Bridge",
+   "site": "https://ring.exchange/",
+   "github": []
+  },
+  {
+   "slug": "ring-swap",
+   "name": "Ring Swap",
+   "category": "Dexs",
+   "site": "https://ring.exchange/",
+   "github": []
+  },
+  {
+   "slug": "rise-bridge",
+   "name": "RISE Bridge",
+   "category": "Bridge",
+   "site": "https://risechain.com/",
+   "github": []
+  },
+  {
+   "slug": "risk-harbor",
+   "name": "Risk Harbor",
+   "category": "Insurance",
+   "site": "https://riskharbor.com/",
+   "github": []
+  },
+  {
+   "slug": "river-omni-cdp",
+   "name": "River Omni-CDP",
+   "category": "CeDeFi",
+   "site": "https://app.riverai.inc/",
+   "github": []
+  },
+  {
+   "slug": "rivus-dao",
+   "name": "Rivus DAO",
+   "category": "Liquid Staking",
+   "site": "https://stake.rivusdao.xyz/",
+   "github": []
+  },
+  {
+   "slug": "robinhood",
+   "name": "Robinhood",
+   "category": "CEX",
+   "site": "https://robinhood.com/",
+   "github": [
+    "robinhood"
+   ]
+  },
+  {
+   "slug": "robinhood-chain-bridge",
+   "name": "Robinhood Chain Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://robinhood.com/",
+   "github": []
+  },
+  {
+   "slug": "robo-advisor-for-yield",
+   "name": "Robo-Advisor for Yield",
+   "category": "Yield",
+   "site": "https://staked.us/",
+   "github": []
+  },
+  {
+   "slug": "rockawayx",
+   "name": "RockawayX",
+   "category": "Risk Curators",
+   "site": "https://rockawayx.com/",
+   "github": []
+  },
+  {
+   "slug": "rocket-pool",
+   "name": "Rocket Pool",
+   "category": "Liquid Staking",
+   "site": "https://rocketpool.net/",
+   "github": [
+    "rocket-pool"
+   ]
+  },
+  {
+   "slug": "rocksolid-network",
+   "name": "RockSolid Network",
+   "category": "Yield",
+   "site": "https://rocksolid.network/",
+   "github": []
+  },
+  {
+   "slug": "ronin-bridge",
+   "name": "Ronin Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://app.roninchain.com/",
+   "github": []
+  },
+  {
+   "slug": "rosen-bridge",
+   "name": "Rosen Bridge",
+   "category": "Bridge",
+   "site": "https://rosen.tech/",
+   "github": []
+  },
+  {
+   "slug": "royco-v1",
+   "name": "Royco V1",
+   "category": "Yield",
+   "site": "https://royco.org/",
+   "github": []
+  },
+  {
+   "slug": "royco-v2",
+   "name": "Royco V2",
+   "category": "Yield",
+   "site": "https://royco.org/",
+   "github": []
+  },
+  {
+   "slug": "rsk-bridge",
+   "name": "RSK Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://rootstock.io/",
+   "github": []
+  },
+  {
+   "slug": "rss3-bridge",
+   "name": "RSS3 Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://explorer.rss3.io/",
+   "github": []
+  },
+  {
+   "slug": "rubicon",
+   "name": "Rubicon",
+   "category": "Dexs",
+   "site": "https://app.rubicon.finance/",
+   "github": [
+    "RubiconDeFi"
+   ]
+  },
+  {
+   "slug": "rubin-trade",
+   "name": "Rubin Trade",
+   "category": "Derivatives",
+   "site": "https://rubin.trade/",
+   "github": []
+  },
+  {
+   "slug": "rysk-premium",
+   "name": "Rysk Premium",
+   "category": "Yield",
+   "site": "https://app.rysk.finance/",
+   "github": []
+  },
+  {
+   "slug": "rysk-v12",
+   "name": "Rysk V12",
+   "category": "Options Vault",
+   "site": "https://app.rysk.finance/",
+   "github": []
+  },
+  {
+   "slug": "sablier-flow",
+   "name": "Sablier Flow",
+   "category": "Payments",
+   "site": "https://app.sablier.com/",
+   "github": []
+  },
+  {
+   "slug": "sablier-legacy",
+   "name": "Sablier Legacy",
+   "category": "Payments",
+   "site": "https://legacy-recipient.sablier.com/",
+   "github": []
+  },
+  {
+   "slug": "sablier-lockup",
+   "name": "Sablier Lockup",
+   "category": "Payments",
+   "site": "https://sablier.com/",
+   "github": []
+  },
+  {
+   "slug": "safe",
+   "name": "Safe",
+   "category": "Services",
+   "site": "https://safe.global/",
+   "github": [
+    "safe-global"
+   ]
+  },
+  {
+   "slug": "saffron-staking",
+   "name": "Saffron Staking",
+   "category": "Yield",
+   "site": "https://saffron.finance/",
+   "github": []
+  },
+  {
+   "slug": "saffron-vaults",
+   "name": "Saffron Vaults",
+   "category": "Yield",
+   "site": "https://saffron.finance/",
+   "github": []
+  },
+  {
+   "slug": "sandclock",
+   "name": "SandClock",
+   "category": "Yield",
+   "site": "https://sandclock.org/",
+   "github": []
+  },
+  {
+   "slug": "sashimiswap",
+   "name": "SashimiSwap",
+   "category": "Dexs",
+   "site": "https://sashimi.cool/",
+   "github": [
+    "SashimiProject"
+   ]
+  },
+  {
+   "slug": "satlayer",
+   "name": "SatLayer",
+   "category": "Anchor BTC",
+   "site": "https://satlayer.xyz/",
+   "github": [
+    "satlayer"
+   ]
+  },
+  {
+   "slug": "sato",
+   "name": "SATO",
+   "category": "Dexs",
+   "site": "https://sat0.org/",
+   "github": []
+  },
+  {
+   "slug": "saturn",
+   "name": "Saturn",
+   "category": "Stablecoin Wrapper",
+   "site": "https://app.saturn.credit/",
+   "github": []
+  },
+  {
+   "slug": "sclite",
+   "name": "SCLiTE",
+   "category": "CEX",
+   "site": "https://sclite.io/",
+   "github": []
+  },
+  {
+   "slug": "scroll-bridge",
+   "name": "Scroll Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://portal.scroll.io/",
+   "github": []
+  },
+  {
+   "slug": "secondswap",
+   "name": "SecondSwap",
+   "category": "OTC Marketplace",
+   "site": "https://secondswap.io/",
+   "github": []
+  },
+  {
+   "slug": "sector-finance",
+   "name": "Sector Finance",
+   "category": "Yield",
+   "site": "https://sector.finance/",
+   "github": []
+  },
+  {
+   "slug": "secured-finance-lending",
+   "name": "Secured Finance Lending",
+   "category": "Lending",
+   "site": "https://secured.finance/",
+   "github": []
+  },
+  {
+   "slug": "secured-finance-vaults",
+   "name": "Secured Finance Vaults",
+   "category": "Yield Aggregator",
+   "site": "https://vaults.secured.finance/",
+   "github": []
+  },
+  {
+   "slug": "seer",
+   "name": "Seer",
+   "category": "Prediction Market",
+   "site": "https://seer.pm/",
+   "github": []
+  },
+  {
+   "slug": "sensay",
+   "name": "Sensay",
+   "category": "Farm",
+   "site": "https://snsy.ai/",
+   "github": []
+  },
+  {
+   "slug": "sentora-curator",
+   "name": "Sentora Curator",
+   "category": "Risk Curators",
+   "site": "https://sentora.com/",
+   "github": []
+  },
+  {
+   "slug": "sera",
+   "name": "Sera",
+   "category": "Dexs",
+   "site": "https://sera.cx/",
+   "github": [
+    "sera-cx"
+   ]
+  },
+  {
+   "slug": "shape-bridge",
+   "name": "Shape Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://shape.network/",
+   "github": []
+  },
+  {
+   "slug": "shapeshift",
+   "name": "ShapeShift",
+   "category": "Dexs",
+   "site": "https://shapeshift.com/",
+   "github": [
+    "shapeshift"
+   ]
+  },
+  {
+   "slug": "shardingdao",
+   "name": "ShardingDAO",
+   "category": "Staking Pool",
+   "site": "https://shardingdao.com/",
+   "github": []
+  },
+  {
+   "slug": "sharpbyte-capital",
+   "name": "SharpByte Capital",
+   "category": "Risk Curators",
+   "site": "https://sharpbyte.xyz/",
+   "github": []
+  },
+  {
+   "slug": "sharpe-magnum",
+   "name": "Sharpe Magnum",
+   "category": "Yield",
+   "site": "https://sharpe.ai/",
+   "github": []
+  },
+  {
+   "slug": "sherlock",
+   "name": "Sherlock",
+   "category": "Insurance",
+   "site": "https://sherlock.xyz/",
+   "github": [
+    "sherlock-protocol"
+   ]
+  },
+  {
+   "slug": "sherpa",
+   "name": "Sherpa",
+   "category": "Onchain Capital Allocator",
+   "site": "https://earn.sherpa.trade/",
+   "github": [
+    "hedgemonyxyz"
+   ]
+  },
+  {
+   "slug": "shibaswap-v1",
+   "name": "ShibaSwap V1",
+   "category": "Dexs",
+   "site": "https://shibaswap.com/",
+   "github": []
+  },
+  {
+   "slug": "shibaswap-v2",
+   "name": "ShibaSwap V2",
+   "category": "Dexs",
+   "site": "https://shibaswap.com/",
+   "github": []
+  },
+  {
+   "slug": "shift-defi",
+   "name": "Shift DeFi",
+   "category": "Yield",
+   "site": "https://shiftdefi.com/",
+   "github": []
+  },
+  {
+   "slug": "shift-protocol",
+   "name": "Shift Protocol",
+   "category": "Onchain Capital Allocator",
+   "site": "https://shiftprotocol.xyz/",
+   "github": []
+  },
+  {
+   "slug": "sideshift",
+   "name": "SideShift",
+   "category": "Cross Chain Bridge",
+   "site": "https://sideshift.ai/",
+   "github": [
+    "sideshift"
+   ]
+  },
+  {
+   "slug": "sierra-protocol",
+   "name": "Sierra Protocol",
+   "category": "Yield",
+   "site": "https://sierra.money/",
+   "github": []
+  },
+  {
+   "slug": "silo-v1",
+   "name": "Silo V1",
+   "category": "Lending",
+   "site": "https://app.silo.finance/",
+   "github": []
+  },
+  {
+   "slug": "silo-v2",
+   "name": "Silo V2",
+   "category": "Lending",
+   "site": "https://app.silo.finance/",
+   "github": []
+  },
+  {
+   "slug": "silo-v3",
+   "name": "Silo V3",
+   "category": "Lending",
+   "site": "https://app.silo.finance/",
+   "github": []
+  },
+  {
+   "slug": "singularity-finance",
+   "name": "Singularity Finance",
+   "category": "Yield",
+   "site": "https://singularityfinance.ai/",
+   "github": []
+  },
+  {
+   "slug": "singularitydao",
+   "name": "SingularityDAO",
+   "category": "Yield",
+   "site": "https://singularitydao.ai/",
+   "github": [
+    "Singularity-DAO"
+   ]
+  },
+  {
+   "slug": "singularv",
+   "name": "SingularV",
+   "category": "Risk Curators",
+   "site": "https://app.morpho.org/",
+   "github": []
+  },
+  {
+   "slug": "sir",
+   "name": "SIR",
+   "category": "Derivatives",
+   "site": "https://sir.trading/",
+   "github": [
+    "SIR-trading"
+   ]
+  },
+  {
+   "slug": "skale-network-bridge",
+   "name": "SKALE Network Bridge",
+   "category": "Bridge",
+   "site": "https://portal.skale.space/",
+   "github": []
+  },
+  {
+   "slug": "skate-amm",
+   "name": "Skate AMM",
+   "category": "Dexs",
+   "site": "https://amm.skatechain.org/",
+   "github": []
+  },
+  {
+   "slug": "sky-lending",
+   "name": "Sky Lending",
+   "category": "CDP",
+   "site": "https://app.sky.money/",
+   "github": []
+  },
+  {
+   "slug": "sky-money",
+   "name": "Sky Money",
+   "category": "Risk Curators",
+   "site": "https://app.sky.money/",
+   "github": []
+  },
+  {
+   "slug": "sky-rwa",
+   "name": "Sky RWA",
+   "category": "RWA",
+   "site": "https://sky.money/",
+   "github": []
+  },
+  {
+   "slug": "smardex-amm",
+   "name": "SMARDEX AMM",
+   "category": "Dexs",
+   "site": "https://smardex.io/",
+   "github": []
+  },
+  {
+   "slug": "smardex-p2p-lending",
+   "name": "SMARDEX P2P Lending",
+   "category": "Lending",
+   "site": "https://smardex.io/",
+   "github": []
+  },
+  {
+   "slug": "smardex-usdn",
+   "name": "SMARDEX USDN",
+   "category": "Basis Trading",
+   "site": "https://smardex.io/",
+   "github": []
+  },
+  {
+   "slug": "smartcredit",
+   "name": "SmartCredit",
+   "category": "Lending",
+   "site": "https://smartcredit.io/",
+   "github": []
+  },
+  {
+   "slug": "smoothy",
+   "name": "Smoothy",
+   "category": "Dexs",
+   "site": "https://smoothy.finance/",
+   "github": []
+  },
+  {
+   "slug": "sodax",
+   "name": "SODAX",
+   "category": "Bridge",
+   "site": "https://sodax.com/",
+   "github": []
+  },
+  {
+   "slug": "sodex-bridge",
+   "name": "SoDEX Bridge",
+   "category": "Bridge",
+   "site": "https://ssi.sosovalue.com/",
+   "github": []
+  },
+  {
+   "slug": "solid-yield",
+   "name": "Solid Yield",
+   "category": "Yield",
+   "site": "https://solid.xyz/",
+   "github": []
+  },
+  {
+   "slug": "solidly-v2",
+   "name": "Solidly V2",
+   "category": "Dexs",
+   "site": "https://solidly.com/",
+   "github": []
+  },
+  {
+   "slug": "solidly-v3",
+   "name": "Solidly V3",
+   "category": "Dexs",
+   "site": "https://solidly.com/",
+   "github": []
+  },
+  {
+   "slug": "solv-basis-trading",
+   "name": "Solv Basis Trading",
+   "category": "Basis Trading",
+   "site": "https://solv.finance/",
+   "github": []
+  },
+  {
+   "slug": "solv-strategies",
+   "name": "Solv Strategies",
+   "category": "Onchain Capital Allocator",
+   "site": "https://solv.finance/",
+   "github": []
+  },
+  {
+   "slug": "solv-vesting",
+   "name": "Solv Vesting",
+   "category": "RWA",
+   "site": "https://solv.finance/",
+   "github": []
+  },
+  {
+   "slug": "solvbtc",
+   "name": "SolvBTC",
+   "category": "Bridge",
+   "site": "https://app.solv.finance/",
+   "github": []
+  },
+  {
+   "slug": "solvbtc-lsts",
+   "name": "SolvBTC LSTs",
+   "category": "Restaked BTC",
+   "site": "https://solv.finance/",
+   "github": []
+  },
+  {
+   "slug": "sommelier",
+   "name": "Sommelier",
+   "category": "Onchain Capital Allocator",
+   "site": "https://somm.finance/",
+   "github": []
+  },
+  {
+   "slug": "soneium-bridge",
+   "name": "Soneium Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://superbridge.app/",
+   "github": []
+  },
+  {
+   "slug": "sonic-gateway",
+   "name": "Sonic Gateway",
+   "category": "Canonical Bridge",
+   "site": "https://gateway.soniclabs.com/",
+   "github": []
+  },
+  {
+   "slug": "soon",
+   "name": "Soon",
+   "category": "Chain",
+   "site": "https://soo.network/",
+   "github": []
+  },
+  {
+   "slug": "sophon-farm",
+   "name": "Sophon Farm",
+   "category": "Farm",
+   "site": "https://farm.sophon.xyz/",
+   "github": []
+  },
+  {
+   "slug": "sorare-bridge",
+   "name": "Sorare Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://sorare.com/",
+   "github": []
+  },
+  {
+   "slug": "sosovalue-indexes",
+   "name": "SoSoValue Indexes",
+   "category": "Indexes",
+   "site": "https://ssi.sosovalue.com/",
+   "github": []
+  },
+  {
+   "slug": "sovryn-bridge",
+   "name": "Sovryn Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://alpha.sovryn.app/",
+   "github": []
+  },
+  {
+   "slug": "spark-liquidity-layer",
+   "name": "Spark Liquidity Layer",
+   "category": "Onchain Capital Allocator",
+   "site": "https://spark.finance/",
+   "github": []
+  },
+  {
+   "slug": "spark-savings",
+   "name": "Spark Savings",
+   "category": "Yield",
+   "site": "https://spark.finance/",
+   "github": []
+  },
+  {
+   "slug": "sparklend",
+   "name": "SparkLend",
+   "category": "Lending",
+   "site": "https://spark.finance/",
+   "github": []
+  },
+  {
+   "slug": "spectra-metavaults",
+   "name": "Spectra MetaVaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.spectra.finance/",
+   "github": []
+  },
+  {
+   "slug": "spectra-metavaults-outside-v2",
+   "name": "Spectra MetaVaults Outside V2",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.spectra.finance/",
+   "github": []
+  },
+  {
+   "slug": "spectra-v1",
+   "name": "Spectra V1",
+   "category": "Yield Aggregator",
+   "site": "https://spectra.finance/",
+   "github": []
+  },
+  {
+   "slug": "spectra-v2",
+   "name": "Spectra V2",
+   "category": "Yield",
+   "site": "https://app.spectra.finance/",
+   "github": []
+  },
+  {
+   "slug": "spiral-stake",
+   "name": "Spiral Stake",
+   "category": "Yield Aggregator",
+   "site": "https://spiralstake.xyz/",
+   "github": [
+    "spiral-stake"
+   ]
+  },
+  {
+   "slug": "spot-cash",
+   "name": "SPOT Cash",
+   "category": "Algo-Stables",
+   "site": "https://spot.cash/",
+   "github": [
+    "ampleforth"
+   ]
+  },
+  {
+   "slug": "spreads-finance-yield",
+   "name": "Spreads Finance Yield",
+   "category": "Yield",
+   "site": "https://spreads.fi/",
+   "github": []
+  },
+  {
+   "slug": "squadswap-thanos",
+   "name": "SquadSwap Thanos",
+   "category": "Dexs",
+   "site": "https://squadswap.com/",
+   "github": []
+  },
+  {
+   "slug": "ssv-network",
+   "name": "SSV Network",
+   "category": "Staking Pool",
+   "site": "https://ssv.network/",
+   "github": []
+  },
+  {
+   "slug": "stablecoin-for-impact",
+   "name": "Stablecoin for Impact",
+   "category": "Charity Fundraising",
+   "site": "https://impactstake.com/",
+   "github": []
+  },
+  {
+   "slug": "stablecomp",
+   "name": "Stablecomp",
+   "category": "Yield Aggregator",
+   "site": "https://stablecomp.com/",
+   "github": [
+    "Stablecomp"
+   ]
+  },
+  {
+   "slug": "stablehodl",
+   "name": "StableHodl",
+   "category": "Yield",
+   "site": "https://stablehodl.com/",
+   "github": []
+  },
+  {
+   "slug": "stabull-finance",
+   "name": "Stabull Finance",
+   "category": "Dexs",
+   "site": "https://stabull.finance/",
+   "github": [
+    "stabull"
+   ]
+  },
+  {
+   "slug": "stader",
+   "name": "Stader",
+   "category": "Liquid Staking",
+   "site": "https://staderlabs.com/",
+   "github": [
+    "stader-labs"
+   ]
+  },
+  {
+   "slug": "stafi",
+   "name": "Stafi",
+   "category": "Liquid Staking",
+   "site": "https://stafi.io/",
+   "github": [
+    "stafiprotocol"
+   ]
+  },
+  {
+   "slug": "stake-dao-curator",
+   "name": "Stake DAO Curator",
+   "category": "Risk Curators",
+   "site": "https://lending.stakedao.org/",
+   "github": []
+  },
+  {
+   "slug": "stake-dao-yield",
+   "name": "Stake DAO Yield",
+   "category": "Yield",
+   "site": "https://stakedao.org/",
+   "github": []
+  },
+  {
+   "slug": "stakeease",
+   "name": "StakeEase",
+   "category": "Indexes",
+   "site": "https://stakeease.com/",
+   "github": []
+  },
+  {
+   "slug": "stakestone-berachain-vault",
+   "name": "StakeStone Berachain Vault",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.stakestone.io/",
+   "github": []
+  },
+  {
+   "slug": "stakestone-sbtc",
+   "name": "StakeStone SBTC",
+   "category": "Indexes",
+   "site": "https://stakestone.io/",
+   "github": []
+  },
+  {
+   "slug": "stakestone-stone",
+   "name": "StakeStone STONE",
+   "category": "Liquid Staking",
+   "site": "https://stakestone.io/",
+   "github": []
+  },
+  {
+   "slug": "stakewise-v3",
+   "name": "StakeWise V3",
+   "category": "Liquid Staking",
+   "site": "https://stakewise.io/",
+   "github": []
+  },
+  {
+   "slug": "staking-rewards-sreth",
+   "name": "Staking Rewards srETH",
+   "category": "Indexes",
+   "site": "https://stakingrewards.com/",
+   "github": []
+  },
+  {
+   "slug": "stakingverse",
+   "name": "Stakingverse",
+   "category": "Liquid Staking",
+   "site": "https://stakingverse.io/",
+   "github": [
+    "Stakingverse"
+   ]
+  },
+  {
+   "slug": "stargate-v1",
+   "name": "Stargate V1",
+   "category": "Cross Chain Bridge",
+   "site": "https://stargate.finance/",
+   "github": []
+  },
+  {
+   "slug": "stargate-v2",
+   "name": "Stargate V2",
+   "category": "Cross Chain Bridge",
+   "site": "https://stargate.finance/",
+   "github": []
+  },
+  {
+   "slug": "starknet-bridge",
+   "name": "Starknet Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://starkgate.starknet.io/",
+   "github": []
+  },
+  {
+   "slug": "steakhouse-financial",
+   "name": "Steakhouse Financial",
+   "category": "Risk Curators",
+   "site": "https://steakhouse.financial/",
+   "github": []
+  },
+  {
+   "slug": "steer-protocol",
+   "name": "Steer Protocol",
+   "category": "Liquidity Manager",
+   "site": "https://app.steer.finance/",
+   "github": []
+  },
+  {
+   "slug": "steth-exchange",
+   "name": "stETH Exchange",
+   "category": "Dexs",
+   "site": "https://steth.exchange/",
+   "github": []
+  },
+  {
+   "slug": "stone-vault",
+   "name": "Stone Vault",
+   "category": "Yield Aggregator",
+   "site": "https://stva.io/",
+   "github": [
+    "StoneVault"
+   ]
+  },
+  {
+   "slug": "stonebtc",
+   "name": "STONEBTC",
+   "category": "Yield Aggregator",
+   "site": "https://app.stakestone.io/",
+   "github": []
+  },
+  {
+   "slug": "stoneusd",
+   "name": "STONEUSD",
+   "category": "CeDeFi",
+   "site": "https://stakestone.io/",
+   "github": []
+  },
+  {
+   "slug": "stonkbrokers-desks",
+   "name": "StonkBrokers Desks",
+   "category": "NftFi",
+   "site": "https://stonkbrokers.io/",
+   "github": []
+  },
+  {
+   "slug": "strata-markets",
+   "name": "Strata Markets",
+   "category": "Yield",
+   "site": "https://strata.markets/",
+   "github": []
+  },
+  {
+   "slug": "strata-season-0",
+   "name": "Strata Season 0",
+   "category": "Farm",
+   "site": "https://strata.markets/",
+   "github": []
+  },
+  {
+   "slug": "strato-bridge",
+   "name": "STRATO Bridge",
+   "category": "Bridge",
+   "site": "https://strato.nexus/",
+   "github": []
+  },
+  {
+   "slug": "streamflow",
+   "name": "Streamflow",
+   "category": "Payments",
+   "site": "https://streamflow.finance/",
+   "github": [
+    "streamflow-finance"
+   ]
+  },
+  {
+   "slug": "strike-finance-perpetuals",
+   "name": "Strike Finance Perpetuals",
+   "category": "Derivatives",
+   "site": "https://strikefinance.org/",
+   "github": []
+  },
+  {
+   "slug": "stryke-ssov",
+   "name": "Stryke SSOV",
+   "category": "Options",
+   "site": "https://stryke.xyz/",
+   "github": []
+  },
+  {
+   "slug": "sturdy-v2",
+   "name": "Sturdy V2",
+   "category": "Lending",
+   "site": "https://v2.sturdy.finance/",
+   "github": []
+  },
+  {
+   "slug": "stusdt",
+   "name": "stUSDT",
+   "category": "RWA",
+   "site": "https://stusdt.io/",
+   "github": []
+  },
+  {
+   "slug": "subfrost",
+   "name": "SUBFROST",
+   "category": "Decentralized BTC",
+   "site": "https://app.subfrost.io/",
+   "github": []
+  },
+  {
+   "slug": "sudoswap-v1",
+   "name": "Sudoswap V1",
+   "category": "NFT Marketplace",
+   "site": "https://sudoswap.xyz/",
+   "github": []
+  },
+  {
+   "slug": "sudoswap-v2",
+   "name": "Sudoswap V2",
+   "category": "NFT Marketplace",
+   "site": "https://sudoswap.xyz/",
+   "github": []
+  },
+  {
+   "slug": "suibridge",
+   "name": "SuiBridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.sui.io/",
+   "github": []
+  },
+  {
+   "slug": "sunx-bridge",
+   "name": "SunX Bridge",
+   "category": "Bridge",
+   "site": "https://sunx.io/",
+   "github": []
+  },
+  {
+   "slug": "superfarm",
+   "name": "SuperFarm",
+   "category": "Services",
+   "site": "https://superverse.co/",
+   "github": [
+    "SuperFarmDAO"
+   ]
+  },
+  {
+   "slug": "superfluid",
+   "name": "Superfluid",
+   "category": "Payments",
+   "site": "https://superfluid.org/",
+   "github": [
+    "superfluid-finance"
+   ]
+  },
+  {
+   "slug": "superform",
+   "name": "Superform",
+   "category": "Yield Aggregator",
+   "site": "https://app.superform.xyz/",
+   "github": [
+    "superform-xyz"
+   ]
+  },
+  {
+   "slug": "superhedge",
+   "name": "SuperHedge",
+   "category": "Yield",
+   "site": "https://superhedge.com/",
+   "github": [
+    "superhedge-finance"
+   ]
+  },
+  {
+   "slug": "supernova-amm",
+   "name": "Supernova AMM",
+   "category": "Dexs",
+   "site": "https://supernova.xyz/",
+   "github": []
+  },
+  {
+   "slug": "supernova-cl",
+   "name": "Supernova CL",
+   "category": "Dexs",
+   "site": "https://supernova.xyz/",
+   "github": []
+  },
+  {
+   "slug": "superrare",
+   "name": "SuperRare",
+   "category": "NFT Marketplace",
+   "site": "https://superrare.com/",
+   "github": []
+  },
+  {
+   "slug": "superreturn",
+   "name": "SuperReturn",
+   "category": "Onchain Capital Allocator",
+   "site": "https://superreturn.ai/",
+   "github": []
+  },
+  {
+   "slug": "supersweth-vault",
+   "name": "SuperSweth Vault",
+   "category": "Farm",
+   "site": "https://swellnetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "supra-bridge",
+   "name": "Supra Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://supra.com/",
+   "github": []
+  },
+  {
+   "slug": "surf-liquid",
+   "name": "Surf Liquid",
+   "category": "Yield",
+   "site": "https://surfliquid.com/",
+   "github": []
+  },
+  {
+   "slug": "sushi-bentobox",
+   "name": "Sushi BentoBox",
+   "category": "Yield",
+   "site": "https://sushi.com/",
+   "github": []
+  },
+  {
+   "slug": "sushiswap",
+   "name": "SushiSwap",
+   "category": "Dexs",
+   "site": "https://sushi.com/",
+   "github": []
+  },
+  {
+   "slug": "sushiswap-v3",
+   "name": "SushiSwap V3",
+   "category": "Dexs",
+   "site": "https://sushi.com/",
+   "github": []
+  },
+  {
+   "slug": "sushiswap-v4",
+   "name": "SushiSwap V4",
+   "category": "Dexs",
+   "site": "https://sushi.com/",
+   "github": []
+  },
+  {
+   "slug": "swaap-earn",
+   "name": "Swaap Earn",
+   "category": "Yield",
+   "site": "https://swaap.finance/",
+   "github": []
+  },
+  {
+   "slug": "swaap-maker-v2",
+   "name": "Swaap Maker V2",
+   "category": "Dexs",
+   "site": "https://swaap.finance/",
+   "github": []
+  },
+  {
+   "slug": "swan-dao",
+   "name": "Swan DAO",
+   "category": "CDP",
+   "site": "https://swanusd.com/",
+   "github": []
+  },
+  {
+   "slug": "swapr-v2",
+   "name": "Swapr V2",
+   "category": "Dexs",
+   "site": "https://swapr.eth.link/",
+   "github": []
+  },
+  {
+   "slug": "swarm-markets",
+   "name": "Swarm Markets",
+   "category": "Dexs",
+   "site": "https://swarm.com/",
+   "github": [
+    "SwarmMarkets"
+   ]
+  },
+  {
+   "slug": "sweep",
+   "name": "Sweep",
+   "category": "RWA",
+   "site": "https://sweepr.finance/",
+   "github": [
+    "SweeprFi"
+   ]
+  },
+  {
+   "slug": "sweep-n-flip",
+   "name": "Sweep n Flip",
+   "category": "NFT Marketplace",
+   "site": "https://sweepnflip.io/",
+   "github": []
+  },
+  {
+   "slug": "swell-btc-lrt",
+   "name": "Swell BTC LRT",
+   "category": "Yield Aggregator",
+   "site": "https://app.swellnetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "swell-earn",
+   "name": "Swell Earn",
+   "category": "Yield Aggregator",
+   "site": "https://app.swellnetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "swell-l2-farm",
+   "name": "Swell L2 Farm",
+   "category": "Farm",
+   "site": "https://swellnetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "swell-liquid-restaking",
+   "name": "Swell Liquid Restaking",
+   "category": "Liquid Restaking",
+   "site": "https://app.swellnetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "swell-liquid-staking",
+   "name": "Swell Liquid Staking",
+   "category": "Liquid Staking",
+   "site": "https://app.swellnetwork.io/",
+   "github": []
+  },
+  {
+   "slug": "swft",
+   "name": "SWFT",
+   "category": "Bridge",
+   "site": "https://defi.swft.pro/",
+   "github": []
+  },
+  {
+   "slug": "swinghook",
+   "name": "SwingHook",
+   "category": "Dexs",
+   "site": "https://swinghook.eth.limo/",
+   "github": [
+    "Hooknomics"
+   ]
+  },
+  {
+   "slug": "swissborg",
+   "name": "SwissBorg",
+   "category": "CEX",
+   "site": "https://swissborg.com/",
+   "github": []
+  },
+  {
+   "slug": "sx-rollup-bridge",
+   "name": "SX Rollup Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://sx.bet/",
+   "github": []
+  },
+  {
+   "slug": "sygma",
+   "name": "Sygma",
+   "category": "Bridge",
+   "site": "https://buildwithsygma.com/",
+   "github": []
+  },
+  {
+   "slug": "symbiosis",
+   "name": "Symbiosis",
+   "category": "Cross Chain Bridge",
+   "site": "https://symbiosis.finance/",
+   "github": [
+    "symbiosis-finance"
+   ]
+  },
+  {
+   "slug": "symbiotic",
+   "name": "Symbiotic",
+   "category": "Collateral Markets",
+   "site": "https://symbiotic.fi/",
+   "github": [
+    "symbioticfi"
+   ]
+  },
+  {
+   "slug": "synapse-cross-chain-bridge",
+   "name": "Synapse Cross Chain Bridge",
+   "category": "Cross Chain Bridge",
+   "site": "https://synapseprotocol.com/",
+   "github": []
+  },
+  {
+   "slug": "sync-network",
+   "name": "SYNC Network",
+   "category": "NFT Lending",
+   "site": "https://syncbond.com/",
+   "github": [
+    "C-O-F-E"
+   ]
+  },
+  {
+   "slug": "synfutures-v1",
+   "name": "SynFutures V1",
+   "category": "Derivatives",
+   "site": "https://synfutures.com/",
+   "github": []
+  },
+  {
+   "slug": "syno-finance",
+   "name": "SYNO Finance",
+   "category": "Lending",
+   "site": "https://syno.finance/",
+   "github": [
+    "SynonymFinance"
+   ]
+  },
+  {
+   "slug": "synthetix-v3",
+   "name": "Synthetix V3",
+   "category": "Derivatives",
+   "site": "https://synthetix.io/",
+   "github": []
+  },
+  {
+   "slug": "synthetix-v4",
+   "name": "Synthetix V4",
+   "category": "Derivatives",
+   "site": "https://synthetix.io/",
+   "github": []
+  },
+  {
+   "slug": "syntropia",
+   "name": "Syntropia",
+   "category": "Yield Aggregator",
+   "site": "https://syntropia.ai/",
+   "github": []
+  },
+  {
+   "slug": "t3rn-bridge",
+   "name": "t3rn Bridge",
+   "category": "Bridge",
+   "site": "https://t3rn.io/",
+   "github": []
+  },
+  {
+   "slug": "tacit",
+   "name": "Tacit",
+   "category": "Privacy",
+   "site": "https://tacit.finance/",
+   "github": [
+    "src-company"
+   ]
+  },
+  {
+   "slug": "taiko-bridge",
+   "name": "Taiko Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://bridge.taiko.xyz/",
+   "github": []
+  },
+  {
+   "slug": "tamaswap",
+   "name": "TamaSwap",
+   "category": "Dexs",
+   "site": "https://0x000000b6c9f43311303ae28d995de7fe9b266cd4.1.w3link.io/",
+   "github": []
+  },
+  {
+   "slug": "tangent-finance",
+   "name": "Tangent Finance",
+   "category": "Lending",
+   "site": "https://app.tangent.finance/",
+   "github": []
+  },
+  {
+   "slug": "tangible-ustb",
+   "name": "Tangible USTB",
+   "category": "RWA",
+   "site": "https://tangible.store/",
+   "github": []
+  },
+  {
+   "slug": "tanken-capital",
+   "name": "Tanken Capital",
+   "category": "Risk Curators",
+   "site": "https://tankencapital.notion.site/",
+   "github": []
+  },
+  {
+   "slug": "tarot",
+   "name": "Tarot",
+   "category": "Lending",
+   "site": "https://tarot.to/",
+   "github": [
+    "tarot-finance"
+   ]
+  },
+  {
+   "slug": "tau-labs",
+   "name": "TAU Labs",
+   "category": "Risk Curators",
+   "site": "https://628labs.xyz/",
+   "github": []
+  },
+  {
+   "slug": "tbtc",
+   "name": "tBTC",
+   "category": "Decentralized BTC",
+   "site": "https://threshold.network/",
+   "github": []
+  },
+  {
+   "slug": "teahouse-managed",
+   "name": "Teahouse Managed",
+   "category": "Yield Aggregator",
+   "site": "https://vault.teahouse.finance/",
+   "github": []
+  },
+  {
+   "slug": "team-finance",
+   "name": "Team Finance",
+   "category": "Token Locker",
+   "site": "https://team.finance/",
+   "github": [
+    "team-finance"
+   ]
+  },
+  {
+   "slug": "teleswap",
+   "name": "TeleSwap",
+   "category": "Bridge",
+   "site": "https://teleswap.xyz/",
+   "github": []
+  },
+  {
+   "slug": "telos-consilium",
+   "name": "Telos Consilium",
+   "category": "Risk Curators",
+   "site": "https://telosc.com/",
+   "github": []
+  },
+  {
+   "slug": "templar-dao",
+   "name": "Templar DAO",
+   "category": "Reserve Currency",
+   "site": "https://templar.finance/",
+   "github": [
+    "TemplarDAO"
+   ]
+  },
+  {
+   "slug": "templar-lending",
+   "name": "Templar Lending",
+   "category": "Lending",
+   "site": "https://templarfi.org/",
+   "github": []
+  },
+  {
+   "slug": "templedao",
+   "name": "TempleDAO",
+   "category": "Reserve Currency",
+   "site": "https://templedao.link/",
+   "github": []
+  },
+  {
+   "slug": "templedao-trade",
+   "name": "TempleDAO Trade",
+   "category": "Dexs",
+   "site": "https://templedao.link/",
+   "github": []
+  },
+  {
+   "slug": "termfinance-lend",
+   "name": "TermFinance Lend",
+   "category": "Lending",
+   "site": "https://term.finance/",
+   "github": []
+  },
+  {
+   "slug": "termfinance-parity",
+   "name": "TermFinance Parity",
+   "category": "Risk Curators",
+   "site": "https://term.finance/",
+   "github": []
+  },
+  {
+   "slug": "termfinance-vaults",
+   "name": "TermFinance Vaults",
+   "category": "Yield",
+   "site": "https://term.finance/",
+   "github": []
+  },
+  {
+   "slug": "termmax",
+   "name": "TermMax",
+   "category": "Lending",
+   "site": "https://ts.finance/",
+   "github": [
+    "term-structure"
+   ]
+  },
+  {
+   "slug": "textile-fx",
+   "name": "Textile FX",
+   "category": "Dexs",
+   "site": "https://app.textilecredit.com/",
+   "github": []
+  },
+  {
+   "slug": "tg-casino",
+   "name": "TG Casino",
+   "category": "Luck Games",
+   "site": "https://token.tg.casino/",
+   "github": []
+  },
+  {
+   "slug": "the-graph",
+   "name": "The Graph",
+   "category": "Developer Tools",
+   "site": "https://thegraph.com/",
+   "github": [
+    "graphprotocol"
+   ]
+  },
+  {
+   "slug": "the-idols",
+   "name": "The Idols",
+   "category": "Reserve Currency",
+   "site": "https://theidols.io/",
+   "github": []
+  },
+  {
+   "slug": "the-interfold",
+   "name": "The Interfold",
+   "category": "Privacy",
+   "site": "https://theinterfold.com/",
+   "github": []
+  },
+  {
+   "slug": "the-open-dao-sos",
+   "name": "The Open DAO SOS",
+   "category": "Services",
+   "site": "https://theopendao.com/",
+   "github": []
+  },
+  {
+   "slug": "the-sandbox",
+   "name": "The Sandbox",
+   "category": "Gaming",
+   "site": "https://sandbox.game/",
+   "github": [
+    "thesandboxgame"
+   ]
+  },
+  {
+   "slug": "theo-network-thbill",
+   "name": "Theo Network thBill",
+   "category": "RWA",
+   "site": "https://app.theo.xyz/",
+   "github": []
+  },
+  {
+   "slug": "theo-network-thusd",
+   "name": "Theo Network thUSD",
+   "category": "RWA",
+   "site": "https://app.theo.xyz/",
+   "github": []
+  },
+  {
+   "slug": "theo-straddle-vaults",
+   "name": "Theo Straddle Vaults",
+   "category": "Basis Trading",
+   "site": "https://app.theo.xyz/",
+   "github": []
+  },
+  {
+   "slug": "theoriq-alphavault-eth",
+   "name": "Theoriq AlphaVault ETH",
+   "category": "Onchain Capital Allocator",
+   "site": "https://theoriq.ai/",
+   "github": []
+  },
+  {
+   "slug": "theoriq-gold-vault",
+   "name": "Theoriq Gold Vault",
+   "category": "Onchain Capital Allocator",
+   "site": "https://theoriq.ai/",
+   "github": []
+  },
+  {
+   "slug": "thetanuts-finance",
+   "name": "Thetanuts Finance",
+   "category": "Options",
+   "site": "https://thetanuts.finance/",
+   "github": []
+  },
+  {
+   "slug": "tholgar-yield",
+   "name": "Tholgar Yield",
+   "category": "Yield",
+   "site": "https://tholgar.xyz/",
+   "github": []
+  },
+  {
+   "slug": "thorchain-dex",
+   "name": "THORChain DEX",
+   "category": "Dexs",
+   "site": "https://thorchain.org/",
+   "github": []
+  },
+  {
+   "slug": "thorswap",
+   "name": "THORSwap",
+   "category": "DEX Aggregator",
+   "site": "https://thorswap.finance/",
+   "github": []
+  },
+  {
+   "slug": "threshold-thusd",
+   "name": "Threshold thUSD",
+   "category": "CDP",
+   "site": "https://app.thresholdusd.org/",
+   "github": []
+  },
+  {
+   "slug": "timeless-finance",
+   "name": "Timeless Finance",
+   "category": "Yield",
+   "site": "https://timelessfi.com/",
+   "github": []
+  },
+  {
+   "slug": "timewarp",
+   "name": "Timewarp",
+   "category": "Yield",
+   "site": "https://chrono.tech/",
+   "github": []
+  },
+  {
+   "slug": "tokamak-network-staking",
+   "name": "Tokamak Network Staking",
+   "category": "Staking Pool",
+   "site": "https://toki.tokamak.network/",
+   "github": []
+  },
+  {
+   "slug": "tokenfi",
+   "name": "TokenFi",
+   "category": "Farm",
+   "site": "https://tokenfi.com/",
+   "github": []
+  },
+  {
+   "slug": "tokeniza",
+   "name": "Tokeniza",
+   "category": "RWA",
+   "site": "https://tokeniza.com.br/",
+   "github": []
+  },
+  {
+   "slug": "tokenlon-amm",
+   "name": "Tokenlon AMM",
+   "category": "Dexs",
+   "site": "https://tokenlon.im/",
+   "github": []
+  },
+  {
+   "slug": "tokenpocket",
+   "name": "TokenPocket",
+   "category": "Staking Pool",
+   "site": "https://dapp.tokenpocket.pro/",
+   "github": [
+    "TP-Lab",
+    "tokenbankteam"
+   ]
+  },
+  {
+   "slug": "tokensfarm",
+   "name": "TokensFarm",
+   "category": "Yield",
+   "site": "https://tokensfarm.com/",
+   "github": [
+    "Tokensfarm"
+   ]
+  },
+  {
+   "slug": "tokenworks",
+   "name": "TokenWorks",
+   "category": "NFT Automated Strategies",
+   "site": "https://nftstrategy.fun/",
+   "github": []
+  },
+  {
+   "slug": "tokeshare",
+   "name": "Tokeshare",
+   "category": "RWA",
+   "site": "https://tokeshare.co/",
+   "github": []
+  },
+  {
+   "slug": "toobit",
+   "name": "Toobit",
+   "category": "CEX",
+   "site": "https://toobit.com/",
+   "github": []
+  },
+  {
+   "slug": "topaz-amm",
+   "name": "Topaz AMM",
+   "category": "Dexs",
+   "site": "https://topazdex.com/",
+   "github": []
+  },
+  {
+   "slug": "topaz-cl",
+   "name": "Topaz CL",
+   "category": "Dexs",
+   "site": "https://topazdex.com/",
+   "github": []
+  },
+  {
+   "slug": "tori-finance",
+   "name": "Tori Finance",
+   "category": "Basis Trading",
+   "site": "https://tori.finance/",
+   "github": []
+  },
+  {
+   "slug": "tornado-cash",
+   "name": "Tornado Cash",
+   "category": "Privacy",
+   "site": "https://tornadocash.eth.limo/",
+   "github": [
+    "tornadocash"
+   ]
+  },
+  {
+   "slug": "toros",
+   "name": "Toros",
+   "category": "Yield",
+   "site": "https://toros.finance/",
+   "github": []
+  },
+  {
+   "slug": "tothemoon",
+   "name": "Tothemoon",
+   "category": "CEX",
+   "site": "https://tothemoon.com/",
+   "github": []
+  },
+  {
+   "slug": "tprotocol-v1",
+   "name": "TProtocol V1",
+   "category": "RWA",
+   "site": "https://legacy.tprotocol.io/",
+   "github": []
+  },
+  {
+   "slug": "tprotocol-v2",
+   "name": "TProtocol V2",
+   "category": "RWA",
+   "site": "https://tprotocol.io/",
+   "github": []
+  },
+  {
+   "slug": "tradeogre",
+   "name": "TradeOgre",
+   "category": "CEX",
+   "site": "https://tradeogre.com/",
+   "github": []
+  },
+  {
+   "slug": "tradingstrategy",
+   "name": "TradingStrategy",
+   "category": "Onchain Capital Allocator",
+   "site": "https://tradingstrategy.ai/",
+   "github": [
+    "tradingstrategy-ai"
+   ]
+  },
+  {
+   "slug": "tranchess-ether",
+   "name": "Tranchess Ether",
+   "category": "Liquid Staking",
+   "site": "https://tranchess.com/",
+   "github": []
+  },
+  {
+   "slug": "tranchess-yield",
+   "name": "Tranchess Yield",
+   "category": "Yield",
+   "site": "https://tranchess.com/",
+   "github": []
+  },
+  {
+   "slug": "travessia-credit",
+   "name": "Travessia Credit",
+   "category": "RWA",
+   "site": "https://travessiacredit.com/",
+   "github": [
+    "RedVeil"
+   ]
+  },
+  {
+   "slug": "treasure-bridge",
+   "name": "Treasure Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://treasure.lol/",
+   "github": []
+  },
+  {
+   "slug": "treehouse-protocol",
+   "name": "Treehouse Protocol",
+   "category": "DOR",
+   "site": "https://treehouse.finance/",
+   "github": []
+  },
+  {
+   "slug": "trevee-earn",
+   "name": "Trevee Earn",
+   "category": "Yield Aggregator",
+   "site": "https://rings.money/",
+   "github": [
+    "Rings-Protocol"
+   ]
+  },
+  {
+   "slug": "tristero-margin",
+   "name": "Tristero Margin",
+   "category": "Derivatives",
+   "site": "https://tristero.com/",
+   "github": []
+  },
+  {
+   "slug": "trufin-legacy-vaults",
+   "name": "TruFin Legacy Vaults",
+   "category": "Liquid Staking",
+   "site": "https://app.truyields.com/",
+   "github": []
+  },
+  {
+   "slug": "trustake",
+   "name": "TruStake",
+   "category": "Liquid Staking",
+   "site": "https://app.truyields.com/",
+   "github": []
+  },
+  {
+   "slug": "trustswap",
+   "name": "TrustSwap",
+   "category": "Token Locker",
+   "site": "https://trustswap.com/",
+   "github": []
+  },
+  {
+   "slug": "tulipa-capital",
+   "name": "Tulipa Capital",
+   "category": "Risk Curators",
+   "site": "https://tulipa.capital/",
+   "github": []
+  },
+  {
+   "slug": "turtle-club",
+   "name": "Turtle Club",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.turtle.xyz/",
+   "github": [
+    "Turtle-DAO"
+   ]
+  },
+  {
+   "slug": "twyne",
+   "name": "Twyne",
+   "category": "Lending",
+   "site": "https://twyne.xyz/",
+   "github": [
+    "0xTwyne"
+   ]
+  },
+  {
+   "slug": "tymio",
+   "name": "TYMIO",
+   "category": "Options",
+   "site": "https://tymio.com/",
+   "github": []
+  },
+  {
+   "slug": "ufarm-digital-v1",
+   "name": "UFarm Digital V1",
+   "category": "Onchain Capital Allocator",
+   "site": "https://ufarm.digital/",
+   "github": []
+  },
+  {
+   "slug": "ufarm-digital-v2",
+   "name": "UFarm Digital V2",
+   "category": "Onchain Capital Allocator",
+   "site": "https://ufarm.digital/",
+   "github": []
+  },
+  {
+   "slug": "ultrayield-curator",
+   "name": "UltraYield Curator",
+   "category": "Risk Curators",
+   "site": "https://ultrayield.app/",
+   "github": []
+  },
+  {
+   "slug": "ultrayield-vaults",
+   "name": "UltraYield Vaults",
+   "category": "Onchain Capital Allocator",
+   "site": "https://ultrayield.app/",
+   "github": []
+  },
+  {
+   "slug": "ulysses",
+   "name": "Ulysses",
+   "category": "Bridge",
+   "site": "https://app.maiadao.io/",
+   "github": []
+  },
+  {
+   "slug": "uncx-network-v2",
+   "name": "UNCX Network V2",
+   "category": "Token Locker",
+   "site": "https://uncx.network/",
+   "github": []
+  },
+  {
+   "slug": "uncx-network-v3",
+   "name": "UNCX Network V3",
+   "category": "Token Locker",
+   "site": "https://uncx.network/",
+   "github": []
+  },
+  {
+   "slug": "uncx-network-v4",
+   "name": "UNCX Network V4",
+   "category": "Token Locker",
+   "site": "https://uncx.network/",
+   "github": []
+  },
+  {
+   "slug": "unichain-bridge",
+   "name": "Unichain Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://unichain.org/",
+   "github": []
+  },
+  {
+   "slug": "unicrypt-vesting-v2",
+   "name": "Unicrypt Vesting V2",
+   "category": "Token Locker",
+   "site": "https://uncx.network/",
+   "github": []
+  },
+  {
+   "slug": "unifi",
+   "name": "UniFi",
+   "category": "Dexs",
+   "site": "https://unifiprotocol.com/",
+   "github": [
+    "unifiprotocol"
+   ]
+  },
+  {
+   "slug": "unilend-v1",
+   "name": "Unilend V1",
+   "category": "Lending",
+   "site": "https://unilend.finance/",
+   "github": []
+  },
+  {
+   "slug": "union-protocol",
+   "name": "Union Protocol",
+   "category": "Uncollateralized Lending",
+   "site": "https://union.finance/",
+   "github": [
+    "unioncredit"
+   ]
+  },
+  {
+   "slug": "unipower",
+   "name": "UniPower",
+   "category": "Yield",
+   "site": "https://unipower.network/",
+   "github": []
+  },
+  {
+   "slug": "uniswap-v1",
+   "name": "Uniswap V1",
+   "category": "Dexs",
+   "site": "https://app.uniswap.org/",
+   "github": []
+  },
+  {
+   "slug": "uniswap-v2",
+   "name": "Uniswap V2",
+   "category": "Dexs",
+   "site": "https://app.uniswap.org/",
+   "github": []
+  },
+  {
+   "slug": "uniswap-v3",
+   "name": "Uniswap V3",
+   "category": "Dexs",
+   "site": "https://app.uniswap.org/",
+   "github": []
+  },
+  {
+   "slug": "uniswap-v4",
+   "name": "Uniswap V4",
+   "category": "Dexs",
+   "site": "https://app.uniswap.org/",
+   "github": []
+  },
+  {
+   "slug": "unit",
+   "name": "Unit",
+   "category": "Bridge",
+   "site": "https://hyperunit.xyz/",
+   "github": []
+  },
+  {
+   "slug": "unitus",
+   "name": "Unitus",
+   "category": "Lending",
+   "site": "https://unitus.finance/",
+   "github": []
+  },
+  {
+   "slug": "univoucher",
+   "name": "UniVoucher",
+   "category": "Payments",
+   "site": "https://univoucher.com/",
+   "github": []
+  },
+  {
+   "slug": "unsheth",
+   "name": "unshETH",
+   "category": "Indexes",
+   "site": "https://unsheth.xyz/",
+   "github": []
+  },
+  {
+   "slug": "upshift",
+   "name": "Upshift",
+   "category": "Onchain Capital Allocator",
+   "site": "https://app.upshift.finance/",
+   "github": []
+  },
+  {
+   "slug": "usd8",
+   "name": "USD8",
+   "category": "Insurance",
+   "site": "https://usd8.fi/",
+   "github": [
+    "Usd8-fi"
+   ]
+  },
+  {
+   "slug": "usdcx",
+   "name": "USDCx",
+   "category": "Stablecoin Wrapper",
+   "site": "https://circle.com/",
+   "github": []
+  },
+  {
+   "slug": "usdd",
+   "name": "USDD",
+   "category": "CDP",
+   "site": "https://usdd.io/",
+   "github": []
+  },
+  {
+   "slug": "usdt0",
+   "name": "USDT0",
+   "category": "Bridge",
+   "site": "https://usdt0.to/",
+   "github": []
+  },
+  {
+   "slug": "usual-eth0",
+   "name": "Usual ETH0",
+   "category": "Synthetics",
+   "site": "https://usual.money/",
+   "github": []
+  },
+  {
+   "slug": "usual-eur0",
+   "name": "Usual EUR0",
+   "category": "RWA",
+   "site": "https://usual.money/",
+   "github": []
+  },
+  {
+   "slug": "usual-usd0",
+   "name": "Usual USD0",
+   "category": "RWA",
+   "site": "https://usual.money/",
+   "github": []
+  },
+  {
+   "slug": "vailox",
+   "name": "Vailox",
+   "category": "OTC Marketplace",
+   "site": "https://app.vailox.com/",
+   "github": [
+    "vailox"
+   ]
+  },
+  {
+   "slug": "valr",
+   "name": "VALR",
+   "category": "CEX",
+   "site": "https://valr.com/",
+   "github": []
+  },
+  {
+   "slug": "vara-bridge",
+   "name": "Vara Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.vara.network/",
+   "github": [
+    "gear-tech"
+   ]
+  },
+  {
+   "slug": "varlamore-capital",
+   "name": "Varlamore Capital",
+   "category": "Risk Curators",
+   "site": "https://varlamore.capital/",
+   "github": []
+  },
+  {
+   "slug": "vault-bridge",
+   "name": "Vault Bridge",
+   "category": "Risk Curators",
+   "site": "https://agglayer.dev/",
+   "github": []
+  },
+  {
+   "slug": "vaultcraft",
+   "name": "VaultCraft",
+   "category": "Yield",
+   "site": "https://vaultcraft.io/",
+   "github": [
+    "Popcorn-Limited"
+   ]
+  },
+  {
+   "slug": "vectis-finance",
+   "name": "Vectis Finance",
+   "category": "Yield",
+   "site": "https://vectis.finance/",
+   "github": []
+  },
+  {
+   "slug": "vector-reserve",
+   "name": "Vector Reserve",
+   "category": "Indexes",
+   "site": "https://vectorreserve.com/",
+   "github": []
+  },
+  {
+   "slug": "veda",
+   "name": "Veda",
+   "category": "Onchain Capital Allocator",
+   "site": "https://veda.tech/",
+   "github": [
+    "Veda-Labs"
+   ]
+  },
+  {
+   "slug": "velora",
+   "name": "Velora",
+   "category": "DEX Aggregator",
+   "site": "https://app.velora.xyz/",
+   "github": [
+    "paraswap"
+   ]
+  },
+  {
+   "slug": "velvet-v3",
+   "name": "Velvet V3",
+   "category": "Yield",
+   "site": "https://dapp.velvet.capital/",
+   "github": []
+  },
+  {
+   "slug": "veno-finance",
+   "name": "Veno Finance",
+   "category": "Liquid Staking",
+   "site": "https://veno.finance/",
+   "github": []
+  },
+  {
+   "slug": "venombridge",
+   "name": "VenomBridge",
+   "category": "Bridge",
+   "site": "https://venombridge.com/",
+   "github": []
+  },
+  {
+   "slug": "venus-core-pool",
+   "name": "Venus Core Pool",
+   "category": "Lending",
+   "site": "https://app.venus.io/",
+   "github": []
+  },
+  {
+   "slug": "venus-isolated-pools",
+   "name": "Venus Isolated Pools",
+   "category": "Lending",
+   "site": "https://app.venus.io/",
+   "github": []
+  },
+  {
+   "slug": "verified-network",
+   "name": "Verified Network",
+   "category": "RWA",
+   "site": "https://verified.network/",
+   "github": []
+  },
+  {
+   "slug": "verse",
+   "name": "Verse",
+   "category": "Dexs",
+   "site": "https://verse.bitcoin.com/",
+   "github": []
+  },
+  {
+   "slug": "vesper-v1",
+   "name": "Vesper V1",
+   "category": "Yield Aggregator",
+   "site": "https://vesper.finance/",
+   "github": []
+  },
+  {
+   "slug": "vesper-v2",
+   "name": "Vesper V2",
+   "category": "Yield Aggregator",
+   "site": "https://vesper.finance/",
+   "github": []
+  },
+  {
+   "slug": "vest-markets",
+   "name": "Vest Markets",
+   "category": "Derivatives",
+   "site": "https://alpha.vestmarkets.com/",
+   "github": []
+  },
+  {
+   "slug": "vetro",
+   "name": "VETRO",
+   "category": "CDP",
+   "site": "https://vetro.org/",
+   "github": [
+    "vetro-protocol"
+   ]
+  },
+  {
+   "slug": "vidya",
+   "name": "Vidya",
+   "category": "Gaming",
+   "site": "https://vidya.game/",
+   "github": []
+  },
+  {
+   "slug": "vii-finance",
+   "name": "VII Finance",
+   "category": "Leveraged Farming",
+   "site": "https://vii.finance/",
+   "github": [
+    "VII-Finance"
+   ]
+  },
+  {
+   "slug": "volmex",
+   "name": "Volmex",
+   "category": "Yield",
+   "site": "https://volmex.finance/",
+   "github": [
+    "volmexfinance"
+   ]
+  },
+  {
+   "slug": "volta-club",
+   "name": "Volta Club",
+   "category": "Reserve Currency",
+   "site": "https://volta.club/",
+   "github": [
+    "Volta-Club"
+   ]
+  },
+  {
+   "slug": "voyager",
+   "name": "Voyager",
+   "category": "CEX",
+   "site": "https://investvoyager.com/",
+   "github": []
+  },
+  {
+   "slug": "wagmi",
+   "name": "WAGMI",
+   "category": "Dexs",
+   "site": "https://wagmi.com/",
+   "github": [
+    "wagmi-dev"
+   ]
+  },
+  {
+   "slug": "wan-bridge",
+   "name": "Wan Bridge",
+   "category": "Bridge",
+   "site": "https://bridge.wanchain.org/",
+   "github": []
+  },
+  {
+   "slug": "wasabi-perps",
+   "name": "Wasabi Perps",
+   "category": "Derivatives",
+   "site": "https://app.wasabi.xyz/",
+   "github": []
+  },
+  {
+   "slug": "waterline",
+   "name": "Waterline",
+   "category": "Risk Curators",
+   "site": "https://waterline.build/",
+   "github": []
+  },
+  {
+   "slug": "wavesbridge",
+   "name": "WavesBridge",
+   "category": "Bridge",
+   "site": "https://wavesbridge.io/",
+   "github": [
+    "WavesBridge"
+   ]
+  },
+  {
+   "slug": "webot",
+   "name": "Webot",
+   "category": "CEX",
+   "site": "https://webot.com/",
+   "github": []
+  },
+  {
+   "slug": "websea",
+   "name": "Websea",
+   "category": "CEX",
+   "site": "https://websea.com/",
+   "github": []
+  },
+  {
+   "slug": "wedefin",
+   "name": "WeDeFin",
+   "category": "Indexes",
+   "site": "https://app.wedefin.com/",
+   "github": []
+  },
+  {
+   "slug": "weex",
+   "name": "WEEX",
+   "category": "CEX",
+   "site": "https://weex.com/",
+   "github": []
+  },
+  {
+   "slug": "wepiggy",
+   "name": "WePiggy",
+   "category": "Lending",
+   "site": "https://wepiggy.com/",
+   "github": [
+    "WePiggy"
+   ]
+  },
+  {
+   "slug": "whales-market",
+   "name": "Whales Market",
+   "category": "OTC Marketplace",
+   "site": "https://whales.market/",
+   "github": []
+  },
+  {
+   "slug": "wildcat-protocol",
+   "name": "Wildcat Protocol",
+   "category": "Uncollateralized Lending",
+   "site": "https://wildcat.finance/",
+   "github": [
+    "wildcat-finance"
+   ]
+  },
+  {
+   "slug": "wing-finance",
+   "name": "Wing Finance",
+   "category": "Lending",
+   "site": "https://wing.finance/",
+   "github": []
+  },
+  {
+   "slug": "wise-token",
+   "name": "Wise Token",
+   "category": "Yield",
+   "site": "https://app.wisetoken.com/",
+   "github": [
+    "wise-foundation"
+   ]
+  },
+  {
+   "slug": "wombat-exchange",
+   "name": "Wombat Exchange",
+   "category": "Dexs",
+   "site": "https://wombat.exchange/",
+   "github": [
+    "wombat-exchange"
+   ]
+  },
+  {
+   "slug": "woo-x",
+   "name": "WOO X",
+   "category": "CEX",
+   "site": "https://x.woo.org/",
+   "github": []
+  },
+  {
+   "slug": "woofi-swap",
+   "name": "WOOFi Swap",
+   "category": "Dexs",
+   "site": "https://woofi.com/",
+   "github": []
+  },
+  {
+   "slug": "world-chain-bridge",
+   "name": "World Chain Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://world.org/",
+   "github": []
+  },
+  {
+   "slug": "wowswap",
+   "name": "WOWswap",
+   "category": "Dexs",
+   "site": "https://wowswap.io/",
+   "github": [
+    "wowswap-io"
+   ]
+  },
+  {
+   "slug": "wrapped",
+   "name": "Wrapped",
+   "category": "Bridge",
+   "site": "https://wrapped.com/",
+   "github": []
+  },
+  {
+   "slug": "wstgbp",
+   "name": "wstGBP",
+   "category": "RWA",
+   "site": "https://wstgbp.com/",
+   "github": [
+    "Arb-Capital"
+   ]
+  },
+  {
+   "slug": "wswap",
+   "name": "Wswap",
+   "category": "Dexs",
+   "site": "https://app.w-swap.com/",
+   "github": []
+  },
+  {
+   "slug": "x2y2",
+   "name": "X2Y2",
+   "category": "NFT Lending",
+   "site": "https://x2y2.io/",
+   "github": []
+  },
+  {
+   "slug": "xave-finance",
+   "name": "Xave Finance",
+   "category": "Dexs",
+   "site": "https://xave.co/",
+   "github": []
+  },
+  {
+   "slug": "xax-v1",
+   "name": "XAX V1",
+   "category": "Yield",
+   "site": "https://app.xax.trading/",
+   "github": []
+  },
+  {
+   "slug": "xax-v2",
+   "name": "XAX V2",
+   "category": "Yield",
+   "site": "https://app.xax.trading/",
+   "github": []
+  },
+  {
+   "slug": "xcarnival",
+   "name": "XCarnival",
+   "category": "NFT Lending",
+   "site": "https://xcarnival.fi/",
+   "github": []
+  },
+  {
+   "slug": "xdai-stake-bridge",
+   "name": "xDAI Stake Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://gnosis.io/",
+   "github": []
+  },
+  {
+   "slug": "xgld",
+   "name": "XGLD",
+   "category": "Stablecoin Wrapper",
+   "site": "https://evm.unitas.so/",
+   "github": []
+  },
+  {
+   "slug": "xy-finance",
+   "name": "XY Finance",
+   "category": "Cross Chain Bridge",
+   "site": "https://xy.finance/",
+   "github": []
+  },
+  {
+   "slug": "y10k-capital",
+   "name": "Y10K Capital",
+   "category": "Risk Curators",
+   "site": "https://y10k.capital/",
+   "github": []
+  },
+  {
+   "slug": "yala",
+   "name": "Yala",
+   "category": "CDP",
+   "site": "https://yala.org/",
+   "github": [
+    "yalaorg"
+   ]
+  },
+  {
+   "slug": "yamato-protocol",
+   "name": "Yamato Protocol",
+   "category": "CDP",
+   "site": "https://app.yamato.fi/",
+   "github": [
+    "DeFiGeek-Community"
+   ]
+  },
+  {
+   "slug": "yearn-curating",
+   "name": "Yearn Curating",
+   "category": "Risk Curators",
+   "site": "https://yearn.fi/",
+   "github": []
+  },
+  {
+   "slug": "yearn-ether",
+   "name": "Yearn Ether",
+   "category": "Indexes",
+   "site": "https://yeth.yearn.fi/",
+   "github": []
+  },
+  {
+   "slug": "yearn-finance",
+   "name": "Yearn Finance",
+   "category": "Yield Aggregator",
+   "site": "https://yearn.fi/",
+   "github": []
+  },
+  {
+   "slug": "yelay-v1",
+   "name": "Yelay V1",
+   "category": "Yield Aggregator",
+   "site": "https://yelay.io/",
+   "github": []
+  },
+  {
+   "slug": "yelay-v2",
+   "name": "Yelay V2",
+   "category": "Yield Aggregator",
+   "site": "https://yelay.io/",
+   "github": []
+  },
+  {
+   "slug": "yelay-v3",
+   "name": "Yelay V3",
+   "category": "Yield Aggregator",
+   "site": "https://yelay.io/",
+   "github": []
+  },
+  {
+   "slug": "yellow",
+   "name": "Yellow",
+   "category": "Dexs",
+   "site": "https://yellow.org/",
+   "github": []
+  },
+  {
+   "slug": "yield-basis",
+   "name": "Yield Basis",
+   "category": "Leveraged Farming",
+   "site": "https://yieldbasis.com/",
+   "github": []
+  },
+  {
+   "slug": "yield-protocol",
+   "name": "Yield Protocol",
+   "category": "Lending",
+   "site": "https://yo.xyz/",
+   "github": [
+    "yieldprotocol"
+   ]
+  },
+  {
+   "slug": "yieldfi",
+   "name": "YieldFi",
+   "category": "Yield Aggregator",
+   "site": "https://yield.fi/",
+   "github": [
+    "YieldFiLabs"
+   ]
+  },
+  {
+   "slug": "yieldflow-yield-farming",
+   "name": "YieldFlow Yield Farming",
+   "category": "Liquidity Manager",
+   "site": "https://yieldflow.com/",
+   "github": []
+  },
+  {
+   "slug": "yieldnest",
+   "name": "YieldNest",
+   "category": "Onchain Capital Allocator",
+   "site": "https://yieldnest.finance/",
+   "github": [
+    "yieldnest"
+   ]
+  },
+  {
+   "slug": "yieldoor",
+   "name": "Yieldoor",
+   "category": "Leveraged Farming",
+   "site": "https://app.yieldoor.com/",
+   "github": []
+  },
+  {
+   "slug": "yld",
+   "name": "YLD",
+   "category": "Derivatives",
+   "site": "https://yldfi.co/",
+   "github": [
+    "yldfi"
+   ]
+  },
+  {
+   "slug": "yldr",
+   "name": "YLDR",
+   "category": "Lending",
+   "site": "https://yldr.com/",
+   "github": []
+  },
+  {
+   "slug": "yo-protocol",
+   "name": "YO Protocol",
+   "category": "Yield Aggregator",
+   "site": "https://app.yo.xyz/",
+   "github": [
+    "yoprotocol"
+   ]
+  },
+  {
+   "slug": "yup",
+   "name": "Yup",
+   "category": "Services",
+   "site": "https://yup.io/",
+   "github": [
+    "Yup-io"
+   ]
+  },
+  {
+   "slug": "yuzu-money",
+   "name": "Yuzu Money",
+   "category": "Yield",
+   "site": "https://app.yuzu.money/",
+   "github": []
+  },
+  {
+   "slug": "zama",
+   "name": "Zama",
+   "category": "Privacy",
+   "site": "https://zama.org/",
+   "github": [
+    "zama-ai"
+   ]
+  },
+  {
+   "slug": "zeebu",
+   "name": "Zeebu",
+   "category": "Farm",
+   "site": "https://zeebu.com/",
+   "github": [
+    "TechnologyZeebu"
+   ]
+  },
+  {
+   "slug": "zenland",
+   "name": "Zenland",
+   "category": "Services",
+   "site": "https://zen.land/",
+   "github": [
+    "zenland-dao"
+   ]
+  },
+  {
+   "slug": "zensats",
+   "name": "ZenSats",
+   "category": "Yield",
+   "site": "https://zensats.app/",
+   "github": []
+  },
+  {
+   "slug": "zerc20",
+   "name": "zERC20",
+   "category": "Privacy",
+   "site": "https://zerc20.io/",
+   "github": []
+  },
+  {
+   "slug": "zero-network",
+   "name": "Zero Network",
+   "category": "Canonical Bridge",
+   "site": "https://zero.network/",
+   "github": []
+  },
+  {
+   "slug": "zero1-labs",
+   "name": "Zero1 Labs",
+   "category": "Developer Tools",
+   "site": "https://z1labs.ai/",
+   "github": []
+  },
+  {
+   "slug": "zerobase-cedefi",
+   "name": "ZEROBASE CeDeFi",
+   "category": "Basis Trading",
+   "site": "https://app.zerobase.pro/",
+   "github": []
+  },
+  {
+   "slug": "zerolend-lending",
+   "name": "ZeroLend Lending",
+   "category": "Lending",
+   "site": "https://zerolend.xyz/",
+   "github": []
+  },
+  {
+   "slug": "zerolend-vaults",
+   "name": "ZeroLend Vaults",
+   "category": "Risk Curators",
+   "site": "https://zerolend.xyz/",
+   "github": []
+  },
+  {
+   "slug": "zharta",
+   "name": "Zharta",
+   "category": "NFT Lending",
+   "site": "https://zharta.io/",
+   "github": []
+  },
+  {
+   "slug": "zharta-finance",
+   "name": "Zharta Finance",
+   "category": "Risk Curators",
+   "site": "https://zharta.io/",
+   "github": []
+  },
+  {
+   "slug": "zircuit",
+   "name": "Zircuit",
+   "category": "Canonical Bridge",
+   "site": "https://zircuit.com/",
+   "github": []
+  },
+  {
+   "slug": "zircuit-finance",
+   "name": "Zircuit Finance",
+   "category": "Yield",
+   "site": "https://finance.zircuit.com/",
+   "github": []
+  },
+  {
+   "slug": "zircuit-staking",
+   "name": "Zircuit Staking",
+   "category": "Farm",
+   "site": "https://app.zircuit.com/",
+   "github": []
+  },
+  {
+   "slug": "zivoe",
+   "name": "Zivoe",
+   "category": "RWA",
+   "site": "https://zivoe.com/",
+   "github": [
+    "Zivoe"
+   ]
+  },
+  {
+   "slug": "zkapi",
+   "name": "zkAPI",
+   "category": "Privacy",
+   "site": "https://zkapi.openanonymity.ai/",
+   "github": []
+  },
+  {
+   "slug": "zkcandy-bridge",
+   "name": "ZKcandy Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://zkcandy.io/",
+   "github": []
+  },
+  {
+   "slug": "zklink-nova",
+   "name": "zkLink Nova",
+   "category": "Chain",
+   "site": "https://zklink.io/",
+   "github": []
+  },
+  {
+   "slug": "zksync-lite-bridge",
+   "name": "zkSync Lite Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://lite.zksync.io/",
+   "github": []
+  },
+  {
+   "slug": "zoomex",
+   "name": "Zoomex",
+   "category": "CEX",
+   "site": "https://zoomex.com/",
+   "github": []
+  },
+  {
+   "slug": "zora-bridge",
+   "name": "Zora Bridge",
+   "category": "Canonical Bridge",
+   "site": "https://zora.co/",
+   "github": []
+  },
+  {
+   "slug": "zoth-zeusd",
+   "name": "Zoth ZeUSD",
+   "category": "CDP",
+   "site": "https://app.zoth.io/",
+   "github": []
+  },
+  {
+   "slug": "ztln-p",
+   "name": "ZTLN-P",
+   "category": "RWA",
+   "site": "https://zoth.io/",
+   "github": []
+  },
+  {
+   "slug": "zyfai",
+   "name": "ZyFAI",
+   "category": "AI Agents",
+   "site": "https://zyf.ai/",
+   "github": []
+  }
+ ]
+}

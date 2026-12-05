@@ -1,0 +1,18 @@
+data: {"choices": [{"index": 0, "delta": {"content": "{\"tool\":\"reply\",\"args\":{\"text\":\"say \\"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "\"hi\\"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "\" and caf\\u00"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "e9\\"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "nrocket \\ud83d"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "\\ude"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {"content": "80 done\"}}"}}], "model": "fixture-model"}
+
+data: {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}], "model": "fixture-model"}
+
+data: [DONE]
+

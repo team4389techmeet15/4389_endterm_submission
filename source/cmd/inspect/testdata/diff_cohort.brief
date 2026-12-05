@@ -1,0 +1,14 @@
+a=privacy_mode=hosted_strict turns=10 b=privacy_mode=local_standard turns=2
+counts class:harness=1->0 class:model=3->1 class:none=4->1 class:policy=1->0 class:provider=1->0 signal_turns=6->1 turns=10->2
+cache breaks:budget_notice=1->0 breaks:tainted_prior=1->0 cached_token_requests=0->0 measured_requests=20->3 reuse_ratio=0.973->0.969
+latency ttft_ms=3/3->-/- model_ms=10/20->0/15 rpc_ms=0/10->0/0 sim_ms=0/0->0/0 detector_ms=0/0->0/0 ingress_ms=4/4->4/4 tokens=216/625->0/348
+appeared code=invalid_arguments tool=get_balance field=- turns=1 calls=1 tag=model
+appeared code=lookup_unavailable tool=lookup field=- turns=1 calls=1 tag=tool
+disappeared code=BUDGET_ENDED tool=- field=- turns=1 calls=1 tag=model
+disappeared code=budget_ended tool=get_balance field=- turns=1 calls=1 tag=loop
+disappeared code=config_unverified tool=- field=- turns=1 calls=1 tag=harness
+disappeared code=explain_only tool=draft_payment field=- turns=1 calls=1 tag=policy
+disappeared code=invalid_arguments tool=draft_payment field=amount turns=1 calls=1 tag=model
+disappeared code=provider_unavailable tool=- field=- turns=1 calls=1 tag=provider
+disappeared code=repeated_call tool=get_balance field=- turns=1 calls=1 tag=loop
+disappeared code=retried tool=- field=- turns=1 calls=1 tag=provider

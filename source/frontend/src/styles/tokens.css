@@ -1,0 +1,173 @@
+/* Design tokens. Light is the default; dark follows prefers-color-scheme.
+   Text pairs meet WCAG AA 4.5:1 and focus rings and control borders meet 3:1 in both themes. */
+:root {
+  color-scheme: light dark;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Type scale (px), after the macOS text styles. */
+  --text-caption: 11px;
+  --text-footnote: 12px;
+  --text-body: 13px;
+  --text-reading: 14px;
+  --text-title3: 15px;
+  --text-title2: 17px;
+  --text-title1: 22px;
+  --text-large: 26px;
+  --leading-tight: 1.25;
+  --leading-ui: 1.4;
+  --leading-reading: 1.6;
+
+  /* Spacing on a 4px grid. */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+
+  --sidebar-width: 248px;
+  --row-height: 28px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 34px;
+  --reading-width: 720px;
+  --page-width: 680px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 100ms;
+  --dur: 160ms;
+
+  /* Surfaces */
+  --bg-window: #ffffff;
+  --bg-sidebar: #f3f3f4;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f3f3f5;
+  --bg-inset: #f7f7f8;
+  --bg-hover: rgb(0 0 0 / 0.045);
+  --bg-active: rgb(0 0 0 / 0.08);
+  --bg-selected: #e3e3e6;
+  --bg-user: #eef0f4;
+  --bg-code: #f3f3f5;
+  --bg-scrim: rgb(20 20 24 / 0.28);
+
+  /* Text */
+  --text-primary: #1c1c1f;
+  --text-secondary: #55555c;
+  --text-tertiary: #6b6b73;
+  --text-on-accent: #ffffff;
+
+  /* Lines */
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --line-control: #8e8e96;
+  --line-subtle: #ededf0;
+
+  /* Accent */
+  --accent: #1f5bd1;
+  --accent-hover: #1a4fb8;
+  --accent-text: #1f5bd1;
+  --accent-soft: #e8effc;
+  --focus: #2f6fe4;
+
+  /* Semantic */
+  --danger: #c0281e;
+  --danger-hover: #a8221a;
+  --danger-text: #b4231a;
+  --danger-soft: #fdeceb;
+  --local-text: #17643f;
+  --local-soft: #e6f4ec;
+  --local-dot: #2f9e5f;
+  --hosted-text: #7a4600;
+  --hosted-soft: #fbf0dc;
+  --hosted-dot: #d48a12;
+  --hosted-line: #ecd3a6;
+  --warning-text: #6e3f00;
+  --warning-soft: #fdf4e3;
+  --warning-line: #f0d9ae;
+  --error-text: #9a1d14;
+  --error-soft: #fdeceb;
+  --error-line: #f3c6c2;
+  --info-text: #1a4aa8;
+  --info-soft: #ebf1fd;
+  --info-line: #c9d8f6;
+  --success-text: #17643f;
+  --success-soft: #e6f4ec;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+  --shadow-pop: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 12px 40px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-window: #1b1b1e;
+    --bg-sidebar: #232327;
+    --bg-elevated: #26262a;
+    --bg-subtle: #26262a;
+    --bg-inset: #202024;
+    --bg-hover: rgb(255 255 255 / 0.055);
+    --bg-active: rgb(255 255 255 / 0.09);
+    --bg-selected: #36363c;
+    --bg-user: #2c2c31;
+    --bg-code: #26262a;
+    --bg-scrim: rgb(0 0 0 / 0.5);
+
+    --text-primary: #ececef;
+    --text-secondary: #a7a7b0;
+    --text-tertiary: #8d8d96;
+
+    --line: #303035;
+    --line-strong: #3c3c42;
+    --line-control: #6c6c75;
+    --line-subtle: #2a2a2e;
+
+    --accent: #3667d6;
+    --accent-hover: #4174e3;
+    --accent-text: #7aa5ff;
+    --accent-soft: #1c2740;
+    --focus: #6a9bff;
+
+    --danger: #c4362b;
+    --danger-hover: #d24236;
+    --danger-text: #ff8a80;
+    --danger-soft: #35191a;
+    --local-text: #7fd6a6;
+    --local-soft: #17301f;
+    --local-dot: #4cc283;
+    --hosted-text: #f3c178;
+    --hosted-soft: #3a2a10;
+    --hosted-dot: #e9a23b;
+    --hosted-line: #5a4220;
+    --warning-text: #f3c983;
+    --warning-soft: #2e2412;
+    --warning-line: #4d3c1c;
+    --error-text: #ffaaa3;
+    --error-soft: #35191a;
+    --error-line: #5a2a28;
+    --info-text: #a9c4ff;
+    --info-soft: #18233a;
+    --info-line: #2a3c62;
+    --success-text: #7fd6a6;
+    --success-soft: #17301f;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.3);
+    --shadow-pop: 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 16px 48px rgb(0 0 0 / 0.55);
+  }
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Verity
+Comment=Natural-language access layer for an Ethereum wallet
+Exec=@EXEC@
+Terminal=false
+Categories=Network;Finance;
+StartupWMClass=accesslayer

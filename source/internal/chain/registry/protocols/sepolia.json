@@ -1,0 +1,73 @@
+{
+  "chain_id": 11155111,
+  "comment": "Written by scripts/record-pinned-addresses.sh from chain reads at verified_at_block. Do not edit by hand.",
+  "verified_at_block": 12236215,
+  "weth": "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
+  "uniswap_v3": {
+    "router02": "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E",
+    "quoter_v2": "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3",
+    "factory": "0x0227628f3F023bb0B980b67D528571c95c6DaC1c",
+    "fee_tiers": [
+      500,
+      3000,
+      100,
+      10000
+    ],
+    "position_manager": "0x1238536071E1c677A632429e3655c799b22cDA52",
+    "pools": [
+      {"address": "0xFeEd501c2B21D315F04946F85fC6416B640240b5", "tokens": ["USDC", "WETH"], "fee": 100},
+      {"address": "0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1", "tokens": ["USDC", "WETH"], "fee": 500},
+      {"address": "0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50", "tokens": ["USDC", "WETH"], "fee": 3000},
+      {"address": "0x6418EEC70f50913ff0d756B48d32Ce7C02b47C47", "tokens": ["USDC", "WETH"], "fee": 10000}
+    ]
+  },
+  "uniswap_v2": {
+    "router02": "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3",
+    "factory": "0xF62c03E08ada871A0bEb309762E260a7a6a880E6",
+    "pairs": [
+      [
+        "WETH",
+        "USDC"
+      ],
+      [
+        "WETH",
+        "LINK"
+      ]
+    ]
+  },
+  "lighter": {
+    "messaging": "0x3c2e94e027194142b47D6A28C644bdFB670133eA"
+  },
+  "flash": {
+    "balancer_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "balancer_fees_collector": "0xce88686553686DA562CE7Cea497CE749DA109f9F",
+    "create2_deployer": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+  },
+  "canonical_bridges": {
+    "base_sepolia": {
+      "l1_standard_bridge": "0xfd0Bf71F60660E2f608ed56e1659C450eB113120",
+      "optimism_portal": "0x49f53e41452C74589E85cA1677426Ba426459e85",
+      "l1_cross_domain_messenger": "0xC34855F4De64F1840e5686e64278da901e261f20"
+    },
+    "op_sepolia": {
+      "l1_standard_bridge": "0xFBb0621E0B23b5478B630BD55a5f21f67730B0F1",
+      "optimism_portal": "0x16Fc5058F25648194471939df75CF27A2fdC48BC",
+      "l1_cross_domain_messenger": "0x58Cc85b8D04EA49cC6DBd3CbFFd00B4B8D6cb3ef"
+    },
+    "arbitrum_sepolia": {
+      "inbox": "0xaAe29B0366299461418F5324a79Afc425BE5ae21",
+      "bridge": "0x38f918D0E9F1b721EDaA41302E399fa1B79333a9"
+    }
+  },
+  "cctp": {
+    "token_messenger": "0x8FE6B999Dc680CcFDD5Bf7EB0974218be2542DAA",
+    "usdc": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"
+  },
+  "ens_universal_resolver": "0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe",
+  "eth_usd_feed": {
+    "address": "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+    "decimals": 8,
+    "description": "ETH / USD",
+    "heartbeat_seconds": 3600
+  }
+}

@@ -1,0 +1,32 @@
+;; Seatbelt profile for the bundled Anvil simulator (from refs/pr/10 anvil.sb).
+;; Deny by default. Anvil may read its program in the helper host app and the
+;; system libraries, write only its state folder, listen on its one
+;; port, and connect only to Access Layer's simulation relay on loopback, which
+;; gives it the pinned chain state to fork from (anvil_reset). It reaches
+;; nothing else.
+;; Parameters: HELPERS (the helper host app's Contents folder), STATE (its
+;; data folder), PORT (its listening port), FORK_PORT (the relay's loopback
+;; port).
+(version 1)
+(deny default)
+(import "system.sb")
+
+(allow process-exec (literal (string-append (param "HELPERS") "/MacOS/anvil")))
+(allow sysctl-read)
+(allow file-read*
+  (subpath (string-append (param "HELPERS") "/MacOS"))
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/System")
+  (subpath "/private/var/db/timezone")
+  (literal "/private/etc/localtime"))
+(allow file-read* file-write* (subpath (param "STATE")))
+(allow file-read* file-write-data
+  (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
+
+;; The bind rules name IPv4 TCP on the service's own port. Seatbelt takes only
+;; "*" or "localhost" as a host, and a "localhost" rule also matches 0.0.0.0,
+;; so the helper host stops a service that listens beyond 127.0.0.1
+;; (openListeners in cmd/helperhost/ports_darwin.go).
+(allow network-bind network-inbound (local tcp4 (string-append "localhost:" (param "PORT"))))
+(allow network-outbound (remote ip (string-append "localhost:" (param "FORK_PORT"))))

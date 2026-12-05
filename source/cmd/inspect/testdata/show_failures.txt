@@ -1,0 +1,25 @@
+turn turn_25bf8e1a2393f1108d37029b3df55932  conversation conv_3e23e8160039594a33894f6564e1b134  #3  answered
+content structural
+model local-model  profile local_json  wire json_fallback  mode local_standard  config cd4e51498506 (verified, 4 tools)
+trigger user  budgets 6 steps, 10 calls, 0 per step  explain only off  stream off  ingress 4 ms  screen 9 ms  probes 0  build fixture
+wall 91 ms  steps 3 model, 2 tool  tokens 330 in, 18 out  cached -  prefix reuse 96.9%  retries 0
+time model 15 ms  rpc 0 ms  ens 0 ms  sim 0 ms  web 0 ms  detector 0 ms
+raw values sent to a remote party: 0
+
+steps (bar scale 0 to 91 ms)
+  n  kind  start  wall  |bar                           | outcome / detail
+  2  tool     28     7  |         ###                  | error   lookup{q:string(1)}  lookup_unavailable (0 bytes)  [tool]
+  4  tool     56     7  |                  ###         | error   get_balance{asset:enum:ETH}  invalid_arguments field -: missing required property "account" (51 bytes)  gate schema invalid_arguments  [model]
+
+policy of stopped calls
+  step 4  get_balance  gate schema  rule invalid_arguments
+    This tool reads your private data and sends values that the app resolved to a service you set up.
+    The call did not run because its arguments did not match the tool's schema.
+
+diagnosis  class model  first failure step 2  recovery moved_on
+  step 2  lookup  lookup_unavailable  tool
+  step 4  get_balance  invalid_arguments  model
+
+egress
+  model  local  attempts 3  600 bytes  ok 3  raw values 0
+mandates  asked 0  approved 0  signed 0

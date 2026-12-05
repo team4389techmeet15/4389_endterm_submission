@@ -1,0 +1,17 @@
+{
+  "chain_id": 421614,
+  "comment": "Circle USDC on this L2 test network. The address moved from internal/app/destination_watch.go; scripts/record-pinned-addresses.sh does not record this chain yet.",
+  "tokens": [
+    {
+      "symbol": "ETH",
+      "name": "Ether",
+      "decimals": 18
+    },
+    {
+      "symbol": "USDC",
+      "name": "USDC",
+      "decimals": 6,
+      "address": "0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d"
+    }
+  ]
+}

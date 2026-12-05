@@ -1,0 +1,9 @@
+turn turn_f1234d75178d892a133a410355a5a990  step 2  content structural
+kind tool  start 35 ms  wall 7 ms  outcome error  code invalid_arguments  signal model
+tool draft_payment  args {amount:number,to:handle:CONTACT}
+result status error  code invalid_arguments  retry fix_arguments  data 43 bytes  field amount  problem not a string
+time rpc 0 ms  ens 0 ms  sim 0 ms  web 0 ms  detector 0 ms
+gate schema  rule invalid_arguments  ran false  known true
+counters model steps 1  tool calls 0  repeats 0  fail streak 0  effect latched false  over cap false  last step false
+  This tool reads your private data and saves a draft for your review.
+  The call did not run because its arguments did not match the tool's schema.

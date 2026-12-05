@@ -1,0 +1,18 @@
+/* DEV ONLY styles for the mock switcher and simulated dialogs. */
+.devp { position: fixed; left: 12px; bottom: 12px; z-index: 9999; font: 11px/1.4 ui-monospace, Menlo, monospace; }
+.devp-pill { background: #5b21b6; color: #fff; border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.devp-box { background: #1f1235; color: #f5f3ff; border-radius: 8px; padding: 10px; display: grid; gap: 8px; width: 220px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.devp-box label { display: grid; gap: 2px; }
+.devp-box select, .devp-box button { font: inherit; }
+.devp-title { margin: 0; font-weight: 700; }
+.devd-scrim { position: fixed; inset: 0; background: rgb(0 0 0 / 0.25); display: grid; place-items: start center; padding-top: 72px; z-index: 9998; }
+.devd { width: 300px; background: #ececec; color: #111; border-radius: 12px; padding: 16px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; box-shadow: 0 20px 50px rgb(0 0 0 / 0.35); outline: 3px dashed #7c3aed; }
+.devd-tag { margin: 0 0 8px; font: 10px/1.2 ui-monospace, Menlo, monospace; color: #6d28d9; text-transform: uppercase; }
+.devd-title { margin: 0 0 4px; font-weight: 700; }
+.devd-msg { margin: 0 0 8px; }
+.devd-detail { margin: 0 0 8px; white-space: pre-wrap; font: 11px/1.4 ui-monospace, Menlo, monospace; }
+.devd-input { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 4px 6px; }
+.devd-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.devd-actions button { padding: 4px 12px; border-radius: 6px; border: 1px solid #b5b5b5; background: #fff; }
+.devd-actions .is-default { background: #1f5bd1; color: #fff; border-color: #1f5bd1; }
+.devd-actions .is-destructive { background: #c0281e; color: #fff; border-color: #c0281e; }

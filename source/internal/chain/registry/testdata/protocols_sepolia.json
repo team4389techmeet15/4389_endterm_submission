@@ -1,0 +1,19 @@
+{
+  "chain_id": 11155111,
+  "comment": "Test fixture for Sepolia. It is not a recorded list.",
+  "verified_at_block": 7,
+  "weth": "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
+  "uniswap_v3": {
+    "router02": "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E",
+    "quoter_v2": "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3",
+    "factory": "0x0227628f3F023bb0B980b67D528571c95c6DaC1c",
+    "fee_tiers": [500, 3000]
+  },
+  "uniswap_v2": {
+    "router02": "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3",
+    "factory": "0xF62c03E08ada871A0bEb309762E260a7a6a880E6",
+    "pairs": [["WETH", "USDC"]]
+  },
+  "ens_universal_resolver": "0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe",
+  "eth_usd_feed": {"address": "0x694AA1769357215DE4FAC081bf1f309aDC325306", "decimals": 8, "description": "ETH / USD", "heartbeat_seconds": 3600}
+}

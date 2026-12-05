@@ -1,0 +1,1 @@
+ALTER TABLE gmx_orders ADD COLUMN scan_from_block INTEGER NOT NULL DEFAULT 0;

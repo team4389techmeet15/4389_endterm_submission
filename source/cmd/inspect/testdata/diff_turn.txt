@@ -1,0 +1,31 @@
+A turn turn_3b066804f6d1d077173cfe4d06002e6a  #1  answered  class none
+B turn turn_25e2b6b106523880e27763084ffa6a07  #11  answered  class model
+
+steps by position (* marks a difference)
+     pos  A                      B
+     1    1 model call           1 model call
+     2    2 tool get_balance ok  2 tool get_balance ok
+  *  3    3 model reply          3 model call
+  *  4    -                      4 tool get_balance ok
+  *  5    -                      5 model call
+  *  6    -                      6 tool get_balance not_run repeated_call [model]
+  *  7    -                      7 model reply
+
+totals that differ (A -> B)
+  wall_ms  63 -> 119
+  model_steps  2 -> 4
+  tool_calls  1 -> 3
+  prompt_tokens  200 -> 600
+  output_tokens  16 -> 25
+  prefix_reused_bytes  5661 -> 29400
+  request_bytes  11499 -> 30198
+  prefix_reuse_ratio  0.9697 -> 0.9736
+  rpc_ms  5 -> 10
+  model_ms  10 -> 20
+
+diagnosis (A -> B)
+  class none -> model
+  first failure step - -> 6
+  recovery - -> moved_on
+  only in A: -
+  only in B: repeated_call@6:get_balance model

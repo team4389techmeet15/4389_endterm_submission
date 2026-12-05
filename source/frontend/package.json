@@ -1,0 +1,28 @@
+{
+  "name": "accesslayer-desktop-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build:mobile": "tsc --noEmit && vite build --mode mobile",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "build": "tsc --noEmit && vite build",
+    "test:parity": "playwright test --project=parity",
+    "test": "node --test test/*.test.mjs && playwright test"
+  },
+  "dependencies": {
+    "entities": "^9.0.0",
+    "marked": "^18.2.1",
+    "preact": "^10.26.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@typescript-eslint/parser": "^8.26.1",
+    "eslint": "^9.22.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

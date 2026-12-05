@@ -1,0 +1,92 @@
+import { expect, test } from "@playwright/test";
+import { gotoApp } from "./helpers";
+
+test("payment card opens the animated receipt and send again only prefills", async ({ page }) => {
+  await page.setViewportSize({ width: 1652, height: 1080 });
+  await gotoApp(page, "transfer-effects", { sinkLock: true });
+  await page.locator('[data-chat="conv_gas"]').click();
+  const mini = page.locator(".txmini");
+  await expect(mini).toContainText("Paid 0.01 ETH");
+  await mini.click();
+  await expect(mini).toHaveClass(/on/);
+  const pane = page.locator("#xpane");
+  await expect(pane).toContainText("Allowance payment");
+  await expect(pane.locator(".tk.done")).toHaveCount(3);
+  await expect(pane.locator(".tk.fin")).toHaveCount(1);
+  await expect(pane.locator(".receipt-total")).toContainText("0.010468 ETH");
+  await expect(pane.locator(".receipt-paper")).toContainText("6,021,490");
+  await expect(pane.locator(".receipt-paper")).not.toContainText("Synthetic local note");
+  expect(await pane.locator(".rp-paper").evaluate((el) => getComputedStyle(el).animationName)).toBe("rpOut");
+  await page.waitForTimeout(2200);
+  await pane.getByRole("button", { name: "Download receipt", exact: true }).click();
+  await expect(page.getByText("Receipt saved", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "/tmp/verity-payment-effects.png" });
+  await pane.getByRole("button", { name: "Details →", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Payment receipt" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Payment receipt" })).toHaveCount(0);
+  await expect(pane).toHaveAttribute("aria-hidden", "false");
+  await expect(pane.getByRole("button", { name: "Details →", exact: true })).toBeFocused();
+  await pane.getByRole("button", { name: "Send again", exact: true }).click();
+  await expect(page.locator("#ta")).toHaveValue(/^Send 0\.01 ETH to 0x/);
+  const calls = await page.evaluate(() => (window as unknown as { __mockCalls: string[] }).__mockCalls);
+  expect(calls.filter((method) => ["SendChat", "ApprovePayment", "PreparePayment"].includes(method))).toEqual([]);
+  await pane.getByRole("button", { name: "Close payment review" }).click();
+  await expect(page.locator(".txmini")).toBeFocused();
+  await page.locator(".payment-tray-open").click();
+  await expect(pane).toHaveAttribute("aria-hidden", "false");
+});
+
+test("a reverted payment has no printed success receipt", async ({ page }) => {
+  await gotoApp(page, "transfer-effects-reverted", { sinkLock: true });
+  await page.locator('[data-chat="conv_gas"]').click();
+  await page.locator(".txmini").click();
+  await expect(page.locator(".payment-failure")).toContainText("Reverted");
+  await expect(page.locator(".rp-box.printing")).toHaveCount(0);
+  await expect(page.locator(".tk.fin")).toHaveCount(0);
+});
+
+test("the narrow payment drawer scrolls its receipt without horizontal overflow", async ({ page }) => {
+  await gotoApp(page, "transfer-effects", { sinkLock: true });
+  await page.locator('[data-chat="conv_gas"]').click();
+  await page.locator(".txmini").click();
+  await page.setViewportSize({ width: 458, height: 1064 });
+  await page.waitForTimeout(500);
+  await expect(page.locator(".receipt-total")).toContainText("0.010468 ETH");
+  expect(await page.locator(".xp-b").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.locator(".receipt-hash").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/tmp/verity-payment-receipt-narrow.png" });
+});
+
+test("review matches the transfer card and a short hold never opens the wallet", async ({ page }) => {
+  await page.setViewportSize({ width: 1652, height: 1080 });
+  await gotoApp(page, "payment", { sinkLock: true, params: { dialogs: "accept", opms: "300" } });
+  await page.locator('[data-chat="conv_gas"]').click();
+  await expect(page.locator(".txmini.ask")).toContainText("Review 0.01 ETH");
+  await expect(page.getByRole("region", { name: "Review transfer", exact: true })).toBeVisible();
+  const card = page.getByRole("region", { name: "Review transfer", exact: true });
+  await expect(card.getByLabel("Amount for payment 1", { exact: true })).toHaveValue("0.01");
+  await expect(card.locator(".rc-row.tot")).toContainText("0.010042 ETH");
+  await expect(page.locator(".payment-row")).toHaveCount(0);
+  expect(await page.locator(".chat-payments").evaluate((el) => getComputedStyle(el).overflowY)).toBe("visible");
+  await page.waitForTimeout(650);
+  await page.screenshot({ path: "/tmp/verity-review-transfer.png" });
+  const confirm = page.getByRole("button", { name: "Continue to wallet", exact: true });
+  await confirm.click();
+  const box = (await confirm.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(150);
+  await page.mouse.move(box.x - 30, box.y - 30);
+  await page.waitForTimeout(1100);
+  await page.mouse.up();
+  await confirm.focus();
+  await page.keyboard.down("Space");
+  await page.waitForTimeout(250);
+  await page.keyboard.up("Space");
+  const calls = () => page.evaluate(() => (window as unknown as { __mockCalls: string[] }).__mockCalls.filter((m) => m === "ApprovePayment"));
+  expect(await calls()).toHaveLength(0);
+  await confirm.press("Space", { delay: 1100 });
+  await expect.poll(calls).toHaveLength(1);
+  await expect(page.getByRole("region", { name: "Payment progress" })).toBeVisible();
+});

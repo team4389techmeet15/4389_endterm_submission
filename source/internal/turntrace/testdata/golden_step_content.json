@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "kind": "turn_trace",
+  "content": "model_view",
+  "turn": {
+    "id": "turn_golden",
+    "conversation_id": "conv_golden",
+    "turn_seq": 3,
+    "state": "answered",
+    "outcome_code": "",
+    "created_at_ms": 1000,
+    "wall_ms": 3000,
+    "trigger_kind": "user",
+    "privacy_mode": "hosted_strict",
+    "profile_name": "hosted_native",
+    "build_revision": "rev1",
+    "explain_only": false,
+    "stream": true,
+    "budgets": {
+      "max_model_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4
+    },
+    "ingress_ms": 3,
+    "screen_ms": 5,
+    "probe_count_end": 0,
+    "diagnostics": true
+  },
+  "config": {
+    "config_hash": "f09a61a08253e4b74b24c83f5605cd511d065fde4ca19ae2415fd0dae202ab70",
+    "model_id": "test-model",
+    "wire": "native",
+    "verified": true,
+    "tools": 3
+  },
+  "totals": {
+    "model_steps": 4,
+    "tool_calls": 4,
+    "prompt_tokens": 5900,
+    "output_tokens": 150,
+    "cache_read_tokens": 2560,
+    "prefix_reused_bytes": 16500,
+    "request_bytes": 23500,
+    "prefix_reuse_ratio": 0.8462,
+    "retries": 1,
+    "detector_ms": 106,
+    "rpc_ms": 140,
+    "ens_ms": 100,
+    "sim_ms": 150,
+    "web_ms": 490,
+    "model_ms": 1330
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "model",
+      "t_ms": 10,
+      "wall_ms": 490,
+      "outcome": "call",
+      "code": "",
+      "signal": "",
+      "model_step": {
+        "ttft_ms": 120,
+        "retry_count": 0,
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 900,
+        "output_tokens": 40,
+        "cache_read_tokens": 512,
+        "request_bytes": 4000,
+        "prefix_reused_bytes": null,
+        "prefix_break_index": null,
+        "prefix_break_reason": "",
+        "calls": [
+          {
+            "tool": "get_balance",
+            "args_shape": {
+              "not_an_object": false,
+              "keys": {
+                "account": "handle:MY_WALLET",
+                "asset": "enum:ETH"
+              },
+              "unknown_keys": 0
+            }
+          },
+          {
+            "tool": "fetch_page",
+            "args_shape": {
+              "not_an_object": false,
+              "keys": {
+                "url": "handle:URL"
+              },
+              "unknown_keys": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "kind": "tool",
+      "t_ms": 500,
+      "wall_ms": 200,
+      "outcome": "ok",
+      "code": "",
+      "signal": "",
+      "tool_step": {
+        "tool": "get_balance",
+        "args_shape": {
+          "not_an_object": false,
+          "keys": {
+            "account": "handle:MY_WALLET",
+            "asset": "enum:ETH"
+          },
+          "unknown_keys": 0
+        },
+        "result": {
+          "status": "ok",
+          "code": "",
+          "retry": "",
+          "data_bytes": 21,
+          "field": "",
+          "problem": ""
+        },
+        "policy": {
+          "v": 1,
+          "known": true,
+          "spec": {
+            "reads": "private",
+            "ingests": false,
+            "egress": "none",
+            "effect": "none",
+            "spends": "none",
+            "interactive": false
+          },
+          "gate": "tool",
+          "ran": true,
+          "counters": {
+            "model_steps": 0,
+            "tool_calls": 0,
+            "repeat_count": 0,
+            "fail_streak": 0,
+            "effect_latched": false,
+            "has_interactive": false,
+            "interactive_ran": false,
+            "over_cap": false,
+            "last_step": false
+          },
+          "policy": {
+            "fields": [],
+            "flags_before": {
+              "page_text": false,
+              "web_call": false,
+              "private_read": false,
+              "drafted": false,
+              "drafts_off": false,
+              "diagnose": false
+            },
+            "turn_kind": "user",
+            "explain_only": false,
+            "answer": "allow"
+          },
+          "flags_after": {
+            "page_text": false,
+            "web_call": false,
+            "private_read": false,
+            "drafted": false,
+            "drafts_off": false,
+            "diagnose": false
+          }
+        },
+        "rpc_ms": 140,
+        "sim_ms": 0,
+        "ens_ms": 100,
+        "web_ms": 0,
+        "detector_ms": 0
+      }
+    },
+    {
+      "n": 3,
+      "kind": "tool",
+      "t_ms": 700,
+      "wall_ms": 600,
+      "outcome": "ok",
+      "code": "",
+      "signal": "",
+      "tool_step": {
+        "tool": "fetch_page",
+        "args_shape": {
+          "not_an_object": false,
+          "keys": {
+            "url": "handle:URL"
+          },
+          "unknown_keys": 0
+        },
+        "result": {
+          "status": "ok",
+          "code": "",
+          "retry": "",
+          "data_bytes": 21,
+          "field": "",
+          "problem": ""
+        },
+        "policy": {
+          "v": 1,
+          "known": true,
+          "spec": {
+            "reads": "nothing",
+            "ingests": true,
+            "egress": "none",
+            "effect": "none",
+            "spends": "none",
+            "interactive": false
+          },
+          "gate": "tool",
+          "ran": true,
+          "counters": {
+            "model_steps": 0,
+            "tool_calls": 0,
+            "repeat_count": 0,
+            "fail_streak": 0,
+            "effect_latched": false,
+            "has_interactive": false,
+            "interactive_ran": false,
+            "over_cap": false,
+            "last_step": false
+          },
+          "policy": {
+            "fields": [],
+            "flags_before": {
+              "page_text": false,
+              "web_call": false,
+              "private_read": false,
+              "drafted": false,
+              "drafts_off": false,
+              "diagnose": false
+            },
+            "turn_kind": "user",
+            "explain_only": false,
+            "answer": "allow"
+          },
+          "flags_after": {
+            "page_text": false,
+            "web_call": false,
+            "private_read": false,
+            "drafted": false,
+            "drafts_off": false,
+            "diagnose": false
+          }
+        },
+        "rpc_ms": 0,
+        "sim_ms": 0,
+        "ens_ms": 0,
+        "web_ms": 490,
+        "detector_ms": 100
+      }
+    },
+    {
+      "n": 4,
+      "kind": "model",
+      "t_ms": 1300,
+      "wall_ms": 500,
+      "outcome": "call",
+      "code": "",
+      "signal": "provider",
+      "model_step": {
+        "ttft_ms": 200,
+        "retry_count": 1,
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1500,
+        "output_tokens": 60,
+        "cache_read_tokens": null,
+        "request_bytes": 6000,
+        "prefix_reused_bytes": 4000,
+        "prefix_break_index": null,
+        "prefix_break_reason": "",
+        "calls": [
+          {
+            "tool": "draft_payment",
+            "args_shape": {
+              "not_an_object": false,
+              "keys": {
+                "amount": "string(7)",
+                "chain": "enum:sepolia",
+                "items": "array(1)",
+                "to": "handle:CONTACT"
+              },
+              "unknown_keys": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "kind": "tool",
+      "t_ms": 1800,
+      "wall_ms": 1,
+      "outcome": "error",
+      "code": "invalid_arguments",
+      "signal": "model",
+      "tool_step": {
+        "tool": "draft_payment",
+        "args_shape": {
+          "not_an_object": false,
+          "keys": {
+            "amount": "string(7)",
+            "chain": "enum:sepolia",
+            "items": "array(1)",
+            "to": "handle:CONTACT"
+          },
+          "unknown_keys": 1
+        },
+        "result": {
+          "status": "error",
+          "code": "invalid_arguments",
+          "retry": "fix_arguments",
+          "data_bytes": 48,
+          "field": "items[0].to",
+          "problem": "not a string"
+        },
+        "policy": {
+          "v": 1,
+          "known": true,
+          "spec": {
+            "reads": "private",
+            "ingests": false,
+            "egress": "none",
+            "effect": "draft",
+            "spends": "none",
+            "interactive": false
+          },
+          "gate": "schema",
+          "rule": "invalid_arguments",
+          "ran": false,
+          "counters": {
+            "model_steps": 0,
+            "tool_calls": 0,
+            "repeat_count": 0,
+            "fail_streak": 0,
+            "effect_latched": false,
+            "has_interactive": false,
+            "interactive_ran": false,
+            "over_cap": false,
+            "last_step": false
+          },
+          "flags_after": {
+            "page_text": false,
+            "web_call": false,
+            "private_read": false,
+            "drafted": false,
+            "drafts_off": false,
+            "diagnose": false
+          }
+        },
+        "rpc_ms": 0,
+        "sim_ms": 0,
+        "ens_ms": 0,
+        "web_ms": 0,
+        "detector_ms": 0
+      }
+    },
+    {
+      "n": 6,
+      "kind": "model",
+      "t_ms": 1801,
+      "wall_ms": 499,
+      "outcome": "call",
+      "code": "",
+      "signal": "",
+      "model_step": {
+        "ttft_ms": 90,
+        "retry_count": 0,
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1700,
+        "output_tokens": 30,
+        "cache_read_tokens": 0,
+        "request_bytes": 6500,
+        "prefix_reused_bytes": 6000,
+        "prefix_break_index": null,
+        "prefix_break_reason": "",
+        "calls": [
+          {
+            "tool": "draft_payment",
+            "args_shape": {
+              "not_an_object": false,
+              "keys": {
+                "amount": "handle:AMT",
+                "count": "number",
+                "to": "handle:CONTACT",
+                "urgent": "bool"
+              },
+              "unknown_keys": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "kind": "tool",
+      "t_ms": 2300,
+      "wall_ms": 1,
+      "outcome": "denied",
+      "code": "page_text_in_turn",
+      "signal": "policy",
+      "tool_step": {
+        "tool": "draft_payment",
+        "args_shape": {
+          "not_an_object": false,
+          "keys": {
+            "amount": "handle:AMT",
+            "count": "number",
+            "to": "handle:CONTACT",
+            "urgent": "bool"
+          },
+          "unknown_keys": 0
+        },
+        "result": {
+          "status": "denied",
+          "code": "page_text_in_turn",
+          "retry": "",
+          "data_bytes": 0,
+          "field": "",
+          "problem": ""
+        },
+        "policy": {
+          "v": 1,
+          "known": true,
+          "spec": {
+            "reads": "private",
+            "ingests": false,
+            "egress": "none",
+            "effect": "draft",
+            "spends": "none",
+            "interactive": false
+          },
+          "gate": "policy",
+          "rule": "page_text_in_turn",
+          "ran": false,
+          "counters": {
+            "model_steps": 0,
+            "tool_calls": 0,
+            "repeat_count": 0,
+            "fail_streak": 0,
+            "effect_latched": false,
+            "has_interactive": false,
+            "interactive_ran": false,
+            "over_cap": false,
+            "last_step": false
+          },
+          "policy": {
+            "fields": [],
+            "flags_before": {
+              "page_text": true,
+              "web_call": true,
+              "private_read": true,
+              "drafted": false,
+              "drafts_off": false,
+              "diagnose": false
+            },
+            "turn_kind": "user",
+            "explain_only": false,
+            "answer": "deny",
+            "code": "page_text_in_turn"
+          },
+          "flags_after": {
+            "page_text": false,
+            "web_call": false,
+            "private_read": false,
+            "drafted": false,
+            "drafts_off": false,
+            "diagnose": false
+          }
+        },
+        "rpc_ms": 0,
+        "sim_ms": 0,
+        "ens_ms": 0,
+        "web_ms": 0,
+        "detector_ms": 0
+      }
+    },
+    {
+      "n": 8,
+      "kind": "model",
+      "t_ms": 2500,
+      "wall_ms": 400,
+      "outcome": "reply",
+      "code": "",
+      "signal": "",
+      "model_step": {
+        "ttft_ms": 150,
+        "retry_count": 0,
+        "finish_reason": "stop",
+        "prompt_tokens": 1800,
+        "output_tokens": 20,
+        "cache_read_tokens": 2048,
+        "request_bytes": 7000,
+        "prefix_reused_bytes": 6500,
+        "prefix_break_index": null,
+        "prefix_break_reason": "",
+        "calls": []
+      }
+    }
+  ],
+  "egress": [
+    {
+      "purpose": "detect",
+      "class": "local",
+      "attempts": 2,
+      "request_bytes": 200,
+      "outcomes": {
+        "ok": 2
+      },
+      "raw_value_count": null
+    },
+    {
+      "purpose": "model",
+      "class": "remote",
+      "attempts": 3,
+      "request_bytes": 300,
+      "outcomes": {
+        "ok": 3
+      },
+      "raw_value_count": 1
+    },
+    {
+      "purpose": "rpc",
+      "class": "remote",
+      "attempts": 3,
+      "request_bytes": 200,
+      "outcomes": {
+        "ok": 2,
+        "started": 1
+      },
+      "raw_value_count": null
+    },
+    {
+      "purpose": "fetch",
+      "class": "remote",
+      "attempts": 1,
+      "request_bytes": 100,
+      "outcomes": {
+        "ok": 1
+      },
+      "raw_value_count": null
+    },
+    {
+      "purpose": "sim",
+      "class": "remote",
+      "attempts": 1,
+      "request_bytes": 100,
+      "outcomes": {
+        "ok": 1
+      },
+      "raw_value_count": null
+    }
+  ],
+  "mandates": {
+    "asked": 1,
+    "approved": 0,
+    "signed": 0
+  },
+  "diagnosis": {
+    "class": "provider",
+    "signals": [
+      {
+        "step": 4,
+        "tool": "",
+        "code": "retried",
+        "class": "provider"
+      },
+      {
+        "step": 5,
+        "tool": "draft_payment",
+        "code": "invalid_arguments",
+        "class": "model"
+      },
+      {
+        "step": 7,
+        "tool": "draft_payment",
+        "code": "page_text_in_turn",
+        "class": "policy"
+      }
+    ],
+    "first_failure_step": 4,
+    "recovery": "moved_on"
+  },
+  "model_view": {
+    "user_text": "What is the balance of [MY_WALLET]?",
+    "environment": "[Environment]\nchain: anvil",
+    "assistant_text": "Your balance is [AMT_1].",
+    "steps": [
+      {
+        "n": 1,
+        "text": "Reading the balance and the page.",
+        "calls": [
+          {
+            "tool": "get_balance",
+            "args": "{\"account\":\"[MY_WALLET]\",\"asset\":\"ETH\"}"
+          },
+          {
+            "tool": "fetch_page",
+            "args": "{\"url\":\"[URL_1]\"}"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "args": "{\"account\":\"[MY_WALLET]\",\"asset\":\"ETH\"}",
+        "result": "{\"status\":\"ok\",\"data\":{\"balance\":\"[AMT_1]\"}}"
+      },
+      {
+        "n": 3,
+        "args": "{\"url\":\"[URL_1]\"}",
+        "result_withheld": true
+      },
+      {
+        "n": 4,
+        "calls": [
+          {
+            "tool": "draft_payment",
+            "args": "{\"to\":\"[CONTACT_1]\",\"amount\":\"0.5 ETH\",\"items\":[{\"to\":5}],\"chain\":\"sepolia\",\"extra\":1}"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "args": "{\"to\":\"[CONTACT_1]\",\"amount\":\"0.5 ETH\",\"items\":[{\"to\":5}],\"chain\":\"sepolia\",\"extra\":1}",
+        "result": "{\"status\":\"error\",\"code\":\"invalid_arguments\",\"message\":\"The arguments do not match the tool's schema.\",\"retry\":\"fix_arguments\",\"data\":{\"field\":\"items[0].to\",\"problem\":\"not a string\"}}"
+      },
+      {
+        "n": 6,
+        "calls": [
+          {
+            "tool": "draft_payment",
+            "args": "{\"to\":\"[CONTACT_1]\",\"amount\":\"[AMT_2]\",\"urgent\":true,\"count\":2}"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "args": "{\"to\":\"[CONTACT_1]\",\"amount\":\"[AMT_2]\",\"urgent\":true,\"count\":2}",
+        "result": "{\"status\":\"denied\",\"code\":\"page_text_in_turn\",\"message\":\"Page text entered this turn.\"}"
+      },
+      {
+        "n": 8
+      }
+    ]
+  }
+}

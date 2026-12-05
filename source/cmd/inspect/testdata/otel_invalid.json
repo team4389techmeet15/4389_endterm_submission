@@ -1,0 +1,640 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "verity"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "verity.inspect",
+            "version": "1"
+          },
+          "spans": [
+            {
+              "traceId": "88212a44cfd1844f950e08951e32c5b7",
+              "spanId": "b05ed5317224d280",
+              "name": "invoke_agent verity",
+              "kind": 1,
+              "startTimeUnixNano": "1000263000000",
+              "endTimeUnixNano": "1000361000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "verity"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "conv_ca978112ca1bbdcafac231b39a23dc4d"
+                  }
+                },
+                {
+                  "key": "verity.turn.id",
+                  "value": {
+                    "stringValue": "turn_f1234d75178d892a133a410355a5a990"
+                  }
+                },
+                {
+                  "key": "verity.turn.seq",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "verity.turn.state",
+                  "value": {
+                    "stringValue": "proposed"
+                  }
+                },
+                {
+                  "key": "verity.privacy_mode",
+                  "value": {
+                    "stringValue": "hosted_strict"
+                  }
+                },
+                {
+                  "key": "verity.profile",
+                  "value": {
+                    "stringValue": "hosted_native"
+                  }
+                },
+                {
+                  "key": "verity.config_hash",
+                  "value": {
+                    "stringValue": "b4e01d8bb7a9"
+                  }
+                },
+                {
+                  "key": "verity.wire",
+                  "value": {
+                    "stringValue": "native"
+                  }
+                },
+                {
+                  "key": "verity.diagnosis.class",
+                  "value": {
+                    "stringValue": "model"
+                  }
+                },
+                {
+                  "key": "verity.prefix.reused_bytes",
+                  "value": {
+                    "intValue": "18114"
+                  }
+                },
+                {
+                  "key": "verity.prefix.reuse_ratio",
+                  "value": {
+                    "doubleValue": 0.9658
+                  }
+                },
+                {
+                  "key": "verity.phase.detector_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.rpc_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.ens_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.sim_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.web_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.model_ms",
+                  "value": {
+                    "intValue": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "88212a44cfd1844f950e08951e32c5b7",
+              "spanId": "bc4a1b2e91e79dfb",
+              "parentSpanId": "b05ed5317224d280",
+              "name": "chat test-model",
+              "kind": 3,
+              "startTimeUnixNano": "1000277000000",
+              "endTimeUnixNano": "1000284000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "test-model"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "tool_calls"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "110"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "10"
+                  }
+                },
+                {
+                  "key": "verity.step.n",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "verity.step.kind",
+                  "value": {
+                    "stringValue": "model"
+                  }
+                },
+                {
+                  "key": "verity.step.outcome",
+                  "value": {
+                    "stringValue": "call"
+                  }
+                },
+                {
+                  "key": "verity.ttft_ms",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "verity.retry_count",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.request.bytes",
+                  "value": {
+                    "intValue": "5973"
+                  }
+                },
+                {
+                  "key": "verity.prefix.reused_bytes",
+                  "value": {
+                    "intValue": "5838"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "88212a44cfd1844f950e08951e32c5b7",
+              "spanId": "491b1158e78585fb",
+              "parentSpanId": "b05ed5317224d280",
+              "name": "execute_tool draft_payment",
+              "kind": 1,
+              "startTimeUnixNano": "1000298000000",
+              "endTimeUnixNano": "1000305000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "draft_payment"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "verity.step.n",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "verity.step.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "verity.step.outcome",
+                  "value": {
+                    "stringValue": "error"
+                  }
+                },
+                {
+                  "key": "verity.step.code",
+                  "value": {
+                    "stringValue": "invalid_arguments"
+                  }
+                },
+                {
+                  "key": "verity.step.signal",
+                  "value": {
+                    "stringValue": "model"
+                  }
+                },
+                {
+                  "key": "verity.policy.gate",
+                  "value": {
+                    "stringValue": "schema"
+                  }
+                },
+                {
+                  "key": "verity.policy.rule",
+                  "value": {
+                    "stringValue": "invalid_arguments"
+                  }
+                },
+                {
+                  "key": "verity.result.status",
+                  "value": {
+                    "stringValue": "error"
+                  }
+                },
+                {
+                  "key": "verity.result.data_bytes",
+                  "value": {
+                    "intValue": "43"
+                  }
+                },
+                {
+                  "key": "verity.phase.rpc_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.ens_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.sim_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.web_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.detector_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2
+              }
+            },
+            {
+              "traceId": "88212a44cfd1844f950e08951e32c5b7",
+              "spanId": "2d82c9c1680caec9",
+              "parentSpanId": "b05ed5317224d280",
+              "name": "chat test-model",
+              "kind": 3,
+              "startTimeUnixNano": "1000312000000",
+              "endTimeUnixNano": "1000319000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "test-model"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "tool_calls"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "110"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "verity.step.n",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "verity.step.kind",
+                  "value": {
+                    "stringValue": "model"
+                  }
+                },
+                {
+                  "key": "verity.step.outcome",
+                  "value": {
+                    "stringValue": "call"
+                  }
+                },
+                {
+                  "key": "verity.ttft_ms",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "verity.retry_count",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.request.bytes",
+                  "value": {
+                    "intValue": "6303"
+                  }
+                },
+                {
+                  "key": "verity.prefix.reused_bytes",
+                  "value": {
+                    "intValue": "5973"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "88212a44cfd1844f950e08951e32c5b7",
+              "spanId": "5c98b178cb505728",
+              "parentSpanId": "b05ed5317224d280",
+              "name": "execute_tool draft_payment",
+              "kind": 1,
+              "startTimeUnixNano": "1000326000000",
+              "endTimeUnixNano": "1000333000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "draft_payment"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "verity.step.n",
+                  "value": {
+                    "intValue": "4"
+                  }
+                },
+                {
+                  "key": "verity.step.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "verity.step.outcome",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                },
+                {
+                  "key": "verity.policy.gate",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "verity.result.status",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                },
+                {
+                  "key": "verity.result.data_bytes",
+                  "value": {
+                    "intValue": "19"
+                  }
+                },
+                {
+                  "key": "verity.phase.rpc_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.ens_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.sim_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.web_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.phase.detector_ms",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "88212a44cfd1844f950e08951e32c5b7",
+              "spanId": "ed340c902a8e9454",
+              "parentSpanId": "b05ed5317224d280",
+              "name": "chat test-model",
+              "kind": 3,
+              "startTimeUnixNano": "1000340000000",
+              "endTimeUnixNano": "1000347000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "test-model"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "stop"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "110"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "12"
+                  }
+                },
+                {
+                  "key": "verity.step.n",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "verity.step.kind",
+                  "value": {
+                    "stringValue": "model"
+                  }
+                },
+                {
+                  "key": "verity.step.outcome",
+                  "value": {
+                    "stringValue": "reply"
+                  }
+                },
+                {
+                  "key": "verity.ttft_ms",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "verity.retry_count",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "verity.request.bytes",
+                  "value": {
+                    "intValue": "6480"
+                  }
+                },
+                {
+                  "key": "verity.prefix.reused_bytes",
+                  "value": {
+                    "intValue": "6303"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

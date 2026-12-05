@@ -1,0 +1,5 @@
+turn=turn_f1234d75178d892a133a410355a5a990 seq=3 state=proposed mode=hosted_strict model=test-model diagnostics=true
+diag=model first=2 recovery=recovered signals=1
+fail step=2 kind=tool outcome=error code=invalid_arguments tool=draft_payment gate=schema rule=invalid_arguments args={amount:number,to:handle:CONTACT} result=error retry=fix_arguments field=amount problem="not a string" signal=model
+totals model_steps=3 tool_calls=2 tokens=330/27 cached=- reuse=0.9658 retries=0 wall=98ms raw=0
+sig invalid_arguments@2:draft_payment model

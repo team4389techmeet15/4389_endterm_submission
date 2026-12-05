@@ -1,0 +1,28 @@
+{
+  "name": "accesslayer-walletbridge-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && esbuild web/src/bridge.ts --bundle --format=iife --target=es2022 --platform=browser --outfile=embedded/app.js && esbuild web/src/engine.ts --bundle --format=iife --target=es2022 --platform=browser --outfile=embedded/engine.js && node build-railgun.mjs web/src/railgun.ts embedded/railgun.js && node list-bundled.mjs > bundled-packages.txt",
+    "test:playwright": "playwright test",
+    "test:unit": "esbuild web/unit/*.test.ts --bundle --platform=node --format=esm --outdir=.unit-out --out-extension:.js=.mjs --log-level=warning && node --test '.unit-out/*.mjs'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@railgun-community/engine": "9.9.1",
+    "@railgun-community/shared-models": "8.2.3",
+    "@railgun-community/wallet": "11.3.5",
+    "ethers": "6.14.3",
+    "level-js": "6.1.0",
+    "snarkjs": "0.7.6"
+  },
+  "overrides": {
+    "axios": "1.21.1"
+  }
+}

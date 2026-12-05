@@ -1,0 +1,231 @@
+{
+  "recordedOn": "2026-11-29",
+  "blocks": {
+    "11155111": 12236971,
+    "421614": 333667782
+  },
+  "baselines": {
+    "11155111": {
+      "0x0227628f3f023bb0b980b67d528571c95c6dac1c": {
+        "name": "Uniswap V3 factory",
+        "codeHash": "0xacb5afea1f8877239fadd30358add13f2f9d4fb80175402c686d392295224fef"
+      },
+      "0x1238536071e1c677a632429e3655c799b22cda52": {
+        "name": "Uniswap V3 position manager",
+        "codeHash": "0x390d49631aefbf890c9415457b4639243ff16092ded43ce8f885fde8a5a34868"
+      },
+      "0x16da4541ad1807f4443d92d26044c1147406eb80": {
+        "name": "Aave aUSDC",
+        "codeHash": "0xa8b85381059dc0fc47ae9cfd0d78fd81e0d0ef2fb09c34d3ad6f60a758d8c3e3",
+        "impl": "0x48424f2779be0f03cdf6f02e17a591a9bf7af89f"
+      },
+      "0x16fc5058f25648194471939df75cf27a2fdc48bc": {
+        "name": "OP Sepolia portal",
+        "codeHash": "0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35",
+        "impl": "0xb20b23af6071405c37ddda0c0640e8ebb7899645",
+        "admin": "0x189abaaaa82dfc015a588a7dbad6f13b1d3485bc"
+      },
+      "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+        "name": "USDC",
+        "codeHash": "0xcd3f29e2ea9c61dadd48bfeaf8b2884b6de9dfee7bf45329452c4c33d0868ceb"
+      },
+      "0x3289680dd4d6c10bb19b899729cda5eef58aeff1": {
+        "name": "Uniswap V3 pool (fee 500)",
+        "codeHash": "0xfadf4ede8b01011fd675c19bd415a9498a66c18dd5d30c333a1d712b103f591f"
+      },
+      "0x38f918d0e9f1b721edaa41302e399fa1b79333a9": {
+        "name": "Arbitrum Sepolia portal",
+        "codeHash": "0x8736329b580cfc0c0c39ee6700515e0bc51652afb614640db9e34a5d784933e8",
+        "impl": "0xed26e46f38957763f83f2c45f6fb6702cfebc7d8",
+        "admin": "0xdd63bcaa89d7c3199ef220c1dd59c49f821078b8"
+      },
+      "0x3bfa4769fb09eefc5a80d6e87c3b9c650f7ae48e": {
+        "name": "Uniswap SwapRouter02",
+        "codeHash": "0xe7f98ee73dfe6d5c96cbf8936920f496b1b82f24326d6a415b4144a2252271de"
+      },
+      "0x3e3fe7dbc6b4c189e7128855dd526361c49b40af": {
+        "name": "Lido stETH",
+        "codeHash": "0xb1582c8f428eda5fdaada274a1336e2d01b21f585686ed50fe97d1d2adc7d4c4"
+      },
+      "0x3ffaf50d4f4e96eb78f2407c090b72e86ecaed24": {
+        "name": "Aave aLINK",
+        "codeHash": "0xa8b85381059dc0fc47ae9cfd0d78fd81e0d0ef2fb09c34d3ad6f60a758d8c3e3",
+        "impl": "0x48424f2779be0f03cdf6f02e17a591a9bf7af89f"
+      },
+      "0x49f53e41452c74589e85ca1677426ba426459e85": {
+        "name": "Base Sepolia portal",
+        "codeHash": "0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998",
+        "impl": "0xa53f56711a2f65c19c1542c98116b98fc07a9bb1",
+        "admin": "0x0389e59aa0a41e4a413ae70f0008e76caa34b1f3"
+      },
+      "0x58cc85b8d04ea49cc6dbd3cbffd00b4b8d6cb3ef": {
+        "name": "OP Sepolia messenger",
+        "codeHash": "0x06643e7d44538ba353995b6b77634e1c5bd1282ae7902f2b1aceaec97cf572ed"
+      },
+      "0x5b071b590a59395fe4025a0ccc1fcc931aac1830": {
+        "name": "Aave aWETH",
+        "codeHash": "0xa8b85381059dc0fc47ae9cfd0d78fd81e0d0ef2fb09c34d3ad6f60a758d8c3e3",
+        "impl": "0x48424f2779be0f03cdf6f02e17a591a9bf7af89f"
+      },
+      "0x6418eec70f50913ff0d756b48d32ce7c02b47c47": {
+        "name": "Uniswap V3 pool (fee 10000)",
+        "codeHash": "0x391f542bbd5e238f7ab35a931f1bbd09854c98853a978a13434dd63273030d9a"
+      },
+      "0x6ae43d3271ff6888e7fc43fd7321a503ff738951": {
+        "name": "Aave V3 pool",
+        "codeHash": "0xdfd31513a60cc252ec0bbcf0e7bdb7f9ba35fab80c1bb9ce0543436b8fe92e49",
+        "impl": "0x0562453c3dafbb5e625483af58f4e6d668c44e19"
+      },
+      "0x6ce0896eae6d4bd668fde41bb784548fb8f59b50": {
+        "name": "Uniswap V3 pool (fee 3000)",
+        "codeHash": "0xabc68deb7d5a32706cf736ea5d662949f81b9f7552950b0630aef3d2eec4abcd"
+      },
+      "0x74e591d403ac4d47d8f3fae9bf77b271aa807fca": {
+        "name": "Morpho vault Optimex USDC Vault",
+        "codeHash": "0x199df3e53ef870f358550d07b79dc19cf0d2b186552337f5856f7158def01aea"
+      },
+      "0x8c5ddcd3f601c91d1bf51c8ec26066010acaba7c": {
+        "name": "Morpho adaptive IRM",
+        "codeHash": "0x347ef0e50e4cd92f1d47c5c7f28ec4789aad8c23c2130d9ca5441bafb2ccad77"
+      },
+      "0x8fe6b999dc680ccfdd5bf7eb0974218be2542daa": {
+        "name": "CCTP TokenMessenger",
+        "codeHash": "0xd2c8d48075d832fb7d07f6db5545a1bee37fdf886325c441a8dd1cef4c9dae99",
+        "impl": "0xf80e9e448f9d8cbfc42703419d78fe36fc350b76",
+        "admin": "0xdc2c2406ad086ca69bd52cce5b74434858d3b042"
+      },
+      "0x94a9d9ac8a22534e3faca9f4e7f2e2cf85d5e4c8": {
+        "name": "Aave USDC reserve token",
+        "codeHash": "0xada27a4287f9171a4d23a4d5977c9a583d718906f6aa2d6d7f24739c397306f2"
+      },
+      "0x98cbfe4053ad6778e0e3435943ac821f565d0b03": {
+        "name": "MetaMorpho Factory V1.1",
+        "codeHash": "0x498995f812367d2e4e53b5410c1d21c6ee5a659f13144b6cd2960c5ec1466f17"
+      },
+      "0xa359e60f9d0d76e727cfd390b03435846be7b8c1": {
+        "name": "Morpho vault Morpho Sepolia USDC Test Vault (V2)",
+        "codeHash": "0x71b3fda2f243e172e4b72ab67e6e34ae68833a10ef0daa9d0f4ce015b415a873"
+      },
+      "0xa576d84ae7c0fc499ec5a94bfc7f876976b1d088": {
+        "name": "Morpho vault Test USDC vault",
+        "codeHash": "0x32e10ec41108294e9891eab04a48632b142f29fa023e05afc6e5b0a39e91a818"
+      },
+      "0xa6c843fc53aaf6ef1d173c4710b26419667bf6cd": {
+        "name": "Morpho Chainlink oracle factory",
+        "codeHash": "0x4d1158c0b48e5f2f22f20aafed669eb4baa5fbfa6152d530be584900e69e1dc7"
+      },
+      "0xaae29b0366299461418f5324a79afc425be5ae21": {
+        "name": "Arbitrum Sepolia bridge",
+        "codeHash": "0x8736329b580cfc0c0c39ee6700515e0bc51652afb614640db9e34a5d784933e8",
+        "impl": "0x4b31d35ce007c9744e71db8fc649629f3b7c619e",
+        "admin": "0xdd63bcaa89d7c3199ef220c1dd59c49f821078b8"
+      },
+      "0xb3fe2d5f8af90f194b01db546397058fcebb85d1": {
+        "name": "Morpho VaultV2Factory",
+        "codeHash": "0xba55eb73d42937607d7e3c77f68353c2517c4fad4df02f0c9bbd2e4248475503"
+      },
+      "0xb82381a3fbd3fafa77b3a7be693342618240067b": {
+        "name": "Lido wstETH",
+        "codeHash": "0xcc3c2e7ec45e8400abd39efd8f1c934a5e8dac5a709f67773179dd3c5452efec"
+      },
+      "0xba12222222228d8ba445958a75a0704d566bf2c8": {
+        "name": "Balancer V2 vault",
+        "codeHash": "0xb371e7882b7676296ae6bf27d5873e6f2486a94292e00e02c8e562ddbb0a2974"
+      },
+      "0xc28ba0dddfb304352c9455211e7686820d35b9c4": {
+        "name": "Morpho weth-usdc oracle",
+        "codeHash": "0xb231805065b12b1074a684f89d825eb8a3aa589fb56164d91dd253461ac3c62a"
+      },
+      "0xc34855f4de64f1840e5686e64278da901e261f20": {
+        "name": "Base Sepolia messenger",
+        "codeHash": "0x06643e7d44538ba353995b6b77634e1c5bd1282ae7902f2b1aceaec97cf572ed"
+      },
+      "0xc558dbdd856501fcd9aaf1e62eae57a9f0629a3c": {
+        "name": "Aave WETH reserve token",
+        "codeHash": "0xb517dfb95702212cb46fb3305321f8744ca33f223c0aed1485087e851919d6b1"
+      },
+      "0xd011ee229e7459ba1ddd22631ef7bf528d424a14": {
+        "name": "Morpho Blue",
+        "codeHash": "0x3bea986705d0d4330e981515d302ca350ce0c935b873248bf72a3c4634aac28e"
+      },
+      "0xed1f6473345f45b75f8179591dd5ba1888cf2fb3": {
+        "name": "Uniswap QuoterV2",
+        "codeHash": "0xe4068c0e5f3f2d9980793dd4314d2222dca27d03fd999cb5dca580fd90ceea0e"
+      },
+      "0xee567fe1712faf6149d80da1e6934e354124cfe3": {
+        "name": "Uniswap V2 router",
+        "codeHash": "0xc60e0f393de6483b46dc810c7067a30acf94048c6523e60392fdf94a7301fc92"
+      },
+      "0xf0ef1686a0c408ddb5ad0a62a0e88e0864eaf8b3": {
+        "name": "Morpho vault C4 USDC Vault",
+        "codeHash": "0xaea66b2f18273b589c5450e3e1a2c1b8bc4e3080f1073480779f1618154d71e8"
+      },
+      "0xf8fb3713d459d7c1018bd0a49d19b4c44290ebe5": {
+        "name": "Aave LINK reserve token",
+        "codeHash": "0xada27a4287f9171a4d23a4d5977c9a583d718906f6aa2d6d7f24739c397306f2"
+      },
+      "0xfbb0621e0b23b5478b630bd55a5f21f67730b0f1": {
+        "name": "OP Sepolia bridge",
+        "codeHash": "0xc7b46fc754979c0fd29ec7105b045a5705d172da4364b24a72e42e586906056f",
+        "impl": "0xb37a11aadf167b2f0b8dd85372de4bc66cd4a891",
+        "admin": "0x189abaaaa82dfc015a588a7dbad6f13b1d3485bc"
+      },
+      "0xfd0bf71f60660e2f608ed56e1659c450eb113120": {
+        "name": "Base Sepolia bridge",
+        "codeHash": "0xc7b46fc754979c0fd29ec7105b045a5705d172da4364b24a72e42e586906056f",
+        "impl": "0x61525eaacddb97d9184afc205827e6a4fd0bf62a",
+        "admin": "0x0389e59aa0a41e4a413ae70f0008e76caa34b1f3"
+      },
+      "0xfeed501c2b21d315f04946f85fc6416b640240b5": {
+        "name": "Uniswap V3 pool (fee 100)",
+        "codeHash": "0xec0a6190324439deb8ccb1aaac8ae9227e9d7b4f47d099b4bedfaea0c310c43a"
+      },
+      "0xff74a867124d6052daa2e91b945ca7560f5288b7": {
+        "name": "Morpho weth-aave-usdc oracle",
+        "codeHash": "0xb427a7139fe56698c68ca979ddc0aabf5bb190d2d236f98c57c519f220b436ed"
+      },
+      "0xfff9976782d46cc05630d1f6ebab18b2324d6b14": {
+        "name": "WETH9",
+        "codeHash": "0xc864e10689f2da18833652a3b075d43106e87f0f90d95ee64f6f0b33bc026083"
+      }
+    },
+    "421614": {
+      "0x1543f5e73b9d329d7de25adc98120f13d29bc53b": {
+        "name": "GMX Reader",
+        "codeHash": "0xc8630c8faad44ed30aa794afcc0a81e4ae49d41dc980b3e54d12479f226c8bd2"
+      },
+      "0x1b8ac606de71686fd2a1aedecb6e0efba28909a2": {
+        "name": "GMX OrderVault",
+        "codeHash": "0x02d6f9e82e6ad6e25c9eef71b9cc3fb4b6358efa34afed582c281a4e55573cc7"
+      },
+      "0x396b1897854714a7e3896f9a5c4864cdb8879054": {
+        "name": "GMX OrderHandler",
+        "codeHash": "0xc3074f91cb29010eee7c5901c606abed537f29b45d5cff00644df3d1fe16f20e"
+      },
+      "0x3a83246bddd60c4e71c91c10d9a66fd64399bbcf": {
+        "name": "GMX BTC market",
+        "codeHash": "0x1c23d77b59296d60300925c688c1f1a3def4cb63cad5ac73946b8c4bc5f7f100"
+      },
+      "0x3fb6d5429612588510341ea60aacc282db264295": {
+        "name": "GMX ExchangeRouter",
+        "codeHash": "0x96fb1f0ca6b365e44d667b867ebdcda25609cbe689eb6d7c70cd55181778d76d"
+      },
+      "0x433e3c47885b929aece4149e3c835e565a20d95c": {
+        "name": "GMX RoleStore",
+        "codeHash": "0x8ea5890ad6a95624659f5460155bfe2824f332d39009b204c96471de85bb5099"
+      },
+      "0xa973c2692c1556e1a3d478e745e9a75624aedc73": {
+        "name": "GMX EventEmitter",
+        "codeHash": "0x5d2ab11227b86e1d7b79502fd7d483d82fa514b9bc67d2435d738df9a48a6916"
+      },
+      "0xb6fc4c9eb02c35a134044526c62bb15014ac0bcc": {
+        "name": "GMX ETH market",
+        "codeHash": "0x1c23d77b59296d60300925c688c1f1a3def4cb63cad5ac73946b8c4bc5f7f100"
+      },
+      "0xcf4c2c4c53157bcc01a596e3788fff69cbbcd201": {
+        "name": "GMX DataStore",
+        "codeHash": "0x1c62ed601d163d16f62dee3ff2c5e91fcb7d9406a88fcdac26953456b27881ec"
+      }
+    }
+  }
+}

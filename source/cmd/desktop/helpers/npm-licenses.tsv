@@ -1,0 +1,62 @@
+# npm packages whose npm archives hold no license file, and the notice that the build gives each.
+# scripts/build-macos-app.sh passes each row to scripts/collect-licenses.py as --npm-license.
+# cmd/desktop/helpers_lock_test.go checks the format.
+#
+# One row per line, two fields, one tab between them:
+#   package@version  notice
+# notice is lock:<row> for the pinned file of that row of binaries.lock, or package:<file> for a file
+# in the package folder whose license section is the package's only license text.
+#
+# @railgun-community/circomlibjs declares GPL-3.0 and its repository holds no license file, so it
+# gets the GPL-3.0 text that tor-license-gpl3 pins.
+# blake-hash and brotli name the MIT license in their READMEs and publish no license text anywhere.
+
+@envelop/core@3.0.6	lock:npm-license-envelop-core-3-0-6
+@envelop/extended-validation@2.0.6	lock:npm-license-envelop-extended-validation-2-0-6
+@envelop/types@3.0.2	lock:npm-license-envelop-types-3-0-2
+@envelop/validation-cache@5.1.3	lock:npm-license-envelop-validation-cache-5-1-3
+@graphql-mesh/cache-localforage@0.93.1	lock:npm-license-graphql-mesh-cache-localforage-0-93-1
+@graphql-mesh/cross-helpers@0.3.4	lock:npm-license-graphql-mesh-cross-helpers-0-3-4
+@graphql-mesh/graphql@0.93.1	lock:npm-license-graphql-mesh-graphql-0-93-1
+@graphql-mesh/http@0.93.2	lock:npm-license-graphql-mesh-http-0-93-2
+@graphql-mesh/merger-bare@0.93.1	lock:npm-license-graphql-mesh-merger-bare-0-93-1
+@graphql-mesh/merger-stitching@0.93.1	lock:npm-license-graphql-mesh-merger-stitching-0-93-1
+@graphql-mesh/runtime@0.93.2	lock:npm-license-graphql-mesh-runtime-0-93-2
+@graphql-mesh/store@0.93.1	lock:npm-license-graphql-mesh-store-0-93-1
+@graphql-mesh/string-interpolation@0.4.4	lock:npm-license-graphql-mesh-string-interpolation-0-4-4
+@graphql-mesh/utils@0.93.2	lock:npm-license-graphql-mesh-utils-0-93-2
+@graphql-tools/batch-delegate@8.4.27	lock:npm-license-graphql-tools-batch-delegate-8-4-27
+@graphql-tools/batch-execute@8.5.22	lock:npm-license-graphql-tools-batch-execute-8-5-22
+@graphql-tools/delegate@9.0.35	lock:npm-license-graphql-tools-delegate-9-0-35
+@graphql-tools/executor-graphql-ws@0.0.14	lock:npm-license-graphql-tools-executor-graphql-ws-0-0-14
+@graphql-tools/executor-http@0.1.10	lock:npm-license-graphql-tools-executor-http-0-1-10
+@graphql-tools/executor-legacy-ws@0.0.11	lock:npm-license-graphql-tools-executor-legacy-ws-0-0-11
+@graphql-tools/executor@0.0.18	lock:npm-license-graphql-tools-executor-0-0-18
+@graphql-tools/executor@0.0.20	lock:npm-license-graphql-tools-executor-0-0-20
+@graphql-tools/merge@8.4.2	lock:npm-license-graphql-tools-merge-8-4-2
+@graphql-tools/schema@9.0.19	lock:npm-license-graphql-tools-schema-9-0-19
+@graphql-tools/stitch@8.7.50	lock:npm-license-graphql-tools-stitch-8-7-50
+@graphql-tools/stitching-directives@2.3.34	lock:npm-license-graphql-tools-stitching-directives-2-3-34
+@graphql-tools/url-loader@7.17.18	lock:npm-license-graphql-tools-url-loader-7-17-18
+@graphql-tools/utils@8.13.1	lock:npm-license-graphql-tools-utils-8-13-1
+@graphql-tools/utils@9.2.1	lock:npm-license-graphql-tools-utils-9-2-1
+@graphql-tools/wrap@9.4.2	lock:npm-license-graphql-tools-wrap-9-4-2
+@railgun-community/circomlibjs@0.0.8	lock:tor-license-gpl3
+@repeaterjs/repeater@3.0.4	lock:npm-license-repeaterjs-repeater-3-0-4
+@whatwg-node/events@0.0.2	lock:npm-license-whatwg-node-events-0-0-2
+@whatwg-node/fetch@0.8.8	lock:npm-license-whatwg-node-fetch-0-8-8
+@whatwg-node/server@0.7.7	lock:npm-license-whatwg-node-server-0-7-7
+asn1.js@4.10.1	package:README.md
+blake-hash@2.0.0	package:README.md
+bn.js@4.11.6	package:README.md
+brorand@1.1.0	package:README.md
+brotli@1.3.3	package:readme.md
+des.js@1.1.0	package:README.md
+elliptic@6.6.1	package:README.md
+extract-files@11.0.0	lock:npm-license-extract-files-11-0-0
+fets@0.1.5	lock:npm-license-fets-0-1-5
+hash.js@1.1.7	package:README.md
+hmac-drbg@1.0.1	package:README.md
+isarray@1.0.0	package:README.md
+miller-rabin@4.0.1	package:README.md
+minimalistic-crypto-utils@1.0.1	package:README.md

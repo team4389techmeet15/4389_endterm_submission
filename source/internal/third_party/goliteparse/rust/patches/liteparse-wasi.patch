@@ -1,0 +1,13 @@
+--- a/liteparse/Cargo.toml	2006-07-24 06:51:28
++++ b/liteparse/Cargo.toml	2026-11-26 22:42:50
+@@ -190,7 +190,9 @@
+ version = "1.15.0"
+ package = "liteparse-pdfium-sys"
+ 
+-[dependencies.reqwest]
++# goliteparse: every module that uses reqwest is compiled out on wasm32, so the
++# dependency is too; on wasm32-wasip1 it would pull in tokio's networking.
++[target.'cfg(not(target_arch = "wasm32"))'.dependencies.reqwest]
+ version = "0.13.3"
+ features = [
+     "json",
