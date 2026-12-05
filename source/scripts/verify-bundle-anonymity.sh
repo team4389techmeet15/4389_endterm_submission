@@ -9,7 +9,7 @@ cd "$repo_root"
 
 export PATH="$HOME/.foundry/bin:/opt/homebrew/bin:/usr/local/go/bin:/usr/local/bin:$PATH"
 
-target="${1:-$repo_root/build/AccessLayer.app}"
+target="${1:-$repo_root/build/Verity.app}"
 frontend_dir="${FRONTEND_DIR:-$repo_root/frontend/dist}"
 
 if [ ! -e "$target" ]; then

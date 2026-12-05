@@ -5,15 +5,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Access Layer</string>
+	<string>Verity</string>
 	<key>CFBundleExecutable</key>
 	<string>accesslayer</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>org.accesslayer.desktop</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Access Layer</string>
+	<string>Verity</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,9 +27,9 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Access Layer listens only while you hold voice input on, and turns your speech into text on this Mac.</string>
+	<string>Verity listens only while you hold voice input on, and turns your speech into text on this Mac.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Access Layer turns your speech into text on this Mac. Audio is not sent to Apple or anyone else.</string>
+	<string>Verity turns your speech into text on this Mac. Audio is not sent to Apple or anyone else.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

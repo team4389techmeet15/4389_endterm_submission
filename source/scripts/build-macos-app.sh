@@ -13,7 +13,7 @@ repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo_root"
 
 out_dir="${OUT_DIR:-$repo_root/build}"
-app_name="${APP_NAME:-AccessLayer}"
+app_name="${APP_NAME:-Verity}"
 go_tags="${GO_TAGS:-}"
 skip_frontend="${SKIP_FRONTEND:-0}"
 lock="${AL_BINARIES_LOCK:-$repo_root/cmd/desktop/helpers/binaries.lock}"
@@ -233,6 +233,9 @@ echo "Building macOS arm64 desktop binary (tags=${effective_tags})..."
 env "${go_env[@]}" go build "${build_args[@]}" ./cmd/desktop
 
 cp "$repo_root/cmd/desktop/Info.plist" "$app_bundle/Contents/Info.plist"
+if [ -f "$repo_root/cmd/desktop/AppIcon.icns" ]; then
+  cp "$repo_root/cmd/desktop/AppIcon.icns" "$resources_dir/AppIcon.icns"
+fi
 
 echo "Building the helper host..."
 env "${go_env[@]}" go build -tags purego -trimpath -buildvcs=false -ldflags="-s -w" \

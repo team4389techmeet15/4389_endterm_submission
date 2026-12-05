@@ -86,7 +86,7 @@ echo "2. Building production macOS .app bundle..."
 ./scripts/build-macos-app.sh
 
 echo "3. Verifying minimal App Sandbox entitlements..."
-ent_xml="$(codesign -d --entitlements - --xml "$repo_root/build/AccessLayer.app" 2>/dev/null)"
+ent_xml="$(codesign -d --entitlements - --xml "$repo_root/build/Verity.app" 2>/dev/null)"
 python3 - "$ent_xml" <<'PY'
 import plistlib, sys
 data = plistlib.loads(sys.argv[1].encode("utf-8"))
@@ -106,14 +106,14 @@ print("Entitlements exact match:", sorted(data.keys()))
 PY
 
 echo "3b. Verifying nested signatures, the hardened runtime and the helper host app's entitlements..."
-./scripts/verify-packaged-signatures.sh "$repo_root/build/AccessLayer.app"
+./scripts/verify-packaged-signatures.sh "$repo_root/build/Verity.app"
 
 echo "4. Verifying production binary excludes gate-only symbols and packaging refuses dev tag..."
-if nm -gU "$repo_root/build/AccessLayer.app/Contents/MacOS/accesslayer" 2>/dev/null | grep -Eq 'al_eval_js_async|alGoEvalJSDone|al_probe_|al_get_security_stats|al_send_edit_action|alGoOnPageLoaded'; then
+if nm -gU "$repo_root/build/Verity.app/Contents/MacOS/accesslayer" 2>/dev/null | grep -Eq 'al_eval_js_async|alGoEvalJSDone|al_probe_|al_get_security_stats|al_send_edit_action|alGoOnPageLoaded'; then
   echo "ERROR: gate-only symbol leaked into production binary" >&2
   exit 1
 fi
-if strings "$repo_root/build/AccessLayer.app/Contents/MacOS/accesslayer" 2>/dev/null | grep -Eq 'AL_GATE_TOUR_DIR|AL_GATE_WEBCONTENT_PID'; then
+if strings "$repo_root/build/Verity.app/Contents/MacOS/accesslayer" 2>/dev/null | grep -Eq 'AL_GATE_TOUR_DIR|AL_GATE_WEBCONTENT_PID'; then
   echo "ERROR: gate-only marker leaked into production binary" >&2
   exit 1
 fi

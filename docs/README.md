@@ -23,7 +23,7 @@ All paths below are relative to `source/` unless prefixed with `./tests/`.
    Verity runs as one App-Sandboxed native macOS application with zero required team-operated services.
    The user's browser wallet extension retains sole custody of the main key for manual transactions, atomic batches, grants, and revocations.
    Delegated spending (autopay and x402) uses a Keychain-held session key that submits zero-ether `redeemDelegations` calls and signs off-chain EIP-712 x402 redelegations bounded on chain by MetaMask Delegation Framework v1.3.0 / ERC-7715 grants that the user signs and can revoke on chain.
-   Opt-in Railgun private transfers (off by default) store a local 12-word mnemonic in Keychain (re-viewable behind a native dialog) to generate local ZK proofs while the main wallet key still signs the outer transaction (see [components.md](components.md#appendix-h-signing-authority)).
+   Opt-in Railgun private transfers (off by default) store a local 12-word mnemonic in Keychain (re-viewable behind a native dialog) to generate local ZK proofs while the main wallet key still signs the outer transaction (see Section 4.7 of [components.md](components.md)).
 2. **Privacy by reference and secret blocking.**
    Before persistence, logging, or model egress, `internal/privacy/guard` blocks seed phrases, private keys, API keys, and unknown 64-hex strings locally with zero network calls.
    Addresses, contacts, transaction hashes, URLs, and hosted amounts become sequential trust-scoped handles (`[MY_WALLET]`, `[ADDR_N]`, `[CONTACT_N]`, `[AMT_N]` vs `[EXT_ADDR_N]`, `[EXT_URL_N]`), backed by a sandboxed local ReDefiNER 0.8B privacy detector.
@@ -58,11 +58,11 @@ To build from source on macOS `arm64`:
 
 Prebuilt macOS and Linux release packages are attached to the private repository release alongside their SHA-256 checksums:
 
-- **macOS (`arm64`, recommended):** Download AccessLayer-4389-macos-arm64.dmg, verify its SHA-256 checksum against the release checksum file, drag `AccessLayer.app` into `/Applications`, and clear the macOS download quarantine attribute once before opening (the submission build is ad-hoc signed rather than notarized with a paid Apple Developer ID):
+- **macOS (`arm64`, recommended):** Download Verity-4389-macos-arm64.dmg, verify its SHA-256 checksum against the release checksum file, drag `Verity.app` into `/Applications`, and clear the macOS download quarantine attribute once before opening (the submission build is ad-hoc signed rather than notarized with a paid Apple Developer ID):
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/AccessLayer.app
-open /Applications/AccessLayer.app
+xattr -dr com.apple.quarantine /Applications/Verity.app
+open /Applications/Verity.app
 ```
 
 - **Linux (`x86_64`, draft):** Download verity-0.1.0-linux-x86_64.tar.gz, verify its SHA-256 checksum, extract it, and run the included user installer (`install.sh` installs into `~/.local` with no root required; see `scripts/setup-linux.sh` for optional local services). The Linux build is a draft without the macOS helper host or App Sandbox.
@@ -79,11 +79,11 @@ Run each command inside `source/`:
 npm ci --prefix frontend
 npm ci --prefix internal/walletbridge
 
-# 3. Build and ad-hoc sign the App-Sandboxed macOS bundle (writes build/AccessLayer.app)
+# 3. Build and ad-hoc sign the App-Sandboxed macOS bundle (writes build/Verity.app)
 ./scripts/build-macos-app.sh
 
 # 4. Launch Verity
-open build/AccessLayer.app
+open build/Verity.app
 ```
 
 To run with a local model and local Anvil node (zero hosted APIs), start optional loopback helpers in a separate terminal:
@@ -141,8 +141,8 @@ go test -race -count=1 ./...
 npm --prefix frontend test
 npm --prefix internal/walletbridge run test:unit
 ./scripts/verify-seatbelt-egress.sh
-./scripts/verify-packaged-signatures.sh build/AccessLayer.app
-go run ./cmd/scan-bundle -target build/AccessLayer.app -check-home-paths -require-trimpath -model-manifest scripts/detector/model-manifest.json -exemptions scripts/detector/scan-exemptions.tsv
+./scripts/verify-packaged-signatures.sh build/Verity.app
+go run ./cmd/scan-bundle -target build/Verity.app -check-home-paths -require-trimpath -model-manifest scripts/detector/model-manifest.json -exemptions scripts/detector/scan-exemptions.tsv
 ```
 
 Live model evaluation (`C0`, `C1`, `C2` over the 332-case corpus) runs from the repository root:
@@ -157,7 +157,7 @@ AL_PILOT_OPENROUTER_KEY="<your-key>" BENCH_MODE=hosted_strict BENCH_MODEL=qwen/q
 
 ## Dependencies
 
-All third-party dependencies are hash-pinned in `source/` (full version table in [components.md](components.md#appendix-g-libraries-and-versions) and license/paid-service disclosures in [../source/DISCLOSURES.md](../source/DISCLOSURES.md)):
+All third-party dependencies are hash-pinned in `source/` (existing vs. team-built component breakdown in [components.md](components.md#413-existing-components-and-our-access-layer) and license/paid-service disclosures in [../source/DISCLOSURES.md](../source/DISCLOSURES.md)):
 
 | Dependency Group | Pin File (`source/`) | Installed By |
 | --- | --- | --- |
@@ -186,12 +186,12 @@ Measured on commit `85af70c4` (2026-12-05) on a standard laptop with no dedicate
 | Bundled Anvil | 46,732,016 | 44.57 | 1 | Local simulator and test network |
 | Bundled Helios | 11,620,256 | 11.08 | 1 | Optional Sepolia light client |
 | Python runtime | 58,783,648 | 56.06 | 1,426 | Bundled CPython 3.12.16 (without `site-packages`) |
-| Detector Python packages | 927,587,367 | 884.62 | 30,664 | PyTorch, Transformers, `redefiner`, and pinned wheels |
+| Detector Python packages | 927,587,342 | 884.62 | 30,664 | PyTorch, Transformers, `redefiner`, and pinned wheels |
 | Detector model weights | 789,995,910 | 753.40 | 9 | ReDefiNER 0.8B (`Resources/detector/model`) |
 | License notices | 929,389 | 0.89 | 293 | `Resources/licenses` (`305` components indexed) |
-| **Whole app bundle** | **1,955,615,169** | **1,865.02** | **32,415** | Complete standalone `AccessLayer.app` (including `docreader`, LiteParse WASM/OCR, and UI assets) |
+| **Whole app bundle** | **1,956,062,880** | **1,865.45** | **32,416** | Complete standalone `Verity.app` (including `AppIcon.icns`, `docreader`, LiteParse WASM/OCR, and UI assets) |
 
-Compressed UDZO disk image (AccessLayer-4389-macos-arm64.dmg): **1.2 GiB**.
+Compressed UDZO disk image (`Verity-4389-macos-arm64.dmg`): **1.2 GiB**.
 
 ### Measured Build and Test Runtimes (Same Apple M2, 16 GiB RAM)
 

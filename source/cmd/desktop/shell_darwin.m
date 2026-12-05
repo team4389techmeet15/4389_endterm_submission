@@ -318,16 +318,16 @@ static WKContentWorld *al_app_world(ALShellController *ctrl) {
     NSMenu *mainMenu = [[NSMenu alloc] initWithTitle:@"MainMenu"];
 
     // Application menu.
-    NSMenuItem *appMenuItem = [[NSMenuItem alloc] initWithTitle:@"Access Layer" action:nil keyEquivalent:@""];
-    NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"Access Layer"];
-    [appMenu addItemWithTitle:@"About Access Layer" action:@selector(orderFrontStandardAboutPanel:) keyEquivalent:@""];
+    NSMenuItem *appMenuItem = [[NSMenuItem alloc] initWithTitle:@"Verity" action:nil keyEquivalent:@""];
+    NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"Verity"];
+    [appMenu addItemWithTitle:@"About Verity" action:@selector(orderFrontStandardAboutPanel:) keyEquivalent:@""];
     [appMenu addItem:[NSMenuItem separatorItem]];
-    [appMenu addItemWithTitle:@"Hide Access Layer" action:@selector(hide:) keyEquivalent:@"h"];
+    [appMenu addItemWithTitle:@"Hide Verity" action:@selector(hide:) keyEquivalent:@"h"];
     NSMenuItem *hideOthers = [appMenu addItemWithTitle:@"Hide Others" action:@selector(hideOtherApplications:) keyEquivalent:@"h"];
     hideOthers.keyEquivalentModifierMask = NSEventModifierFlagOption | NSEventModifierFlagCommand;
     [appMenu addItemWithTitle:@"Show All" action:@selector(unhideAllApplications:) keyEquivalent:@""];
     [appMenu addItem:[NSMenuItem separatorItem]];
-    [appMenu addItemWithTitle:@"Quit Access Layer" action:@selector(terminate:) keyEquivalent:@"q"];
+    [appMenu addItemWithTitle:@"Quit Verity" action:@selector(terminate:) keyEquivalent:@"q"];
     appMenuItem.submenu = appMenu;
     [mainMenu addItem:appMenuItem];
 
@@ -419,7 +419,7 @@ static WKContentWorld *al_app_world(ALShellController *ctrl) {
                                               styleMask:style
                                                 backing:NSBackingStoreBuffered
                                                   defer:NO];
-    self.window.title = self.windowTitle ?: @"Access Layer";
+    self.window.title = self.windowTitle ?: @"Verity";
     self.window.minSize = NSMakeSize(820, 560);
     self.window.delegate = self;
     [self.window center];
@@ -942,7 +942,7 @@ void al_run_app(const char *title, const char *initial_url, int dev_mode, int de
         [NSApp setActivationPolicy:hidden_window ? NSApplicationActivationPolicyAccessory : NSApplicationActivationPolicyRegular];
 
         ALShellController *ctrl = [[ALShellController alloc] init];
-        ctrl.windowTitle = al_nsstring_or_default(title, @"Access Layer");
+        ctrl.windowTitle = al_nsstring_or_default(title, @"Verity");
         ctrl.initialURLString = al_nsstring_or_default(initial_url, @"accesslayer://app/index.html");
         ctrl.devMode = dev_mode != 0;
         ctrl.devPort = dev_port;
@@ -1277,7 +1277,7 @@ void al_secret_dialog(
 
 void al_fatal_alert(const char *title, const char *message) {
     @autoreleasepool {
-        NSString *nsTitle = al_nsstring_or_default(title, @"Access Layer cannot start");
+        NSString *nsTitle = al_nsstring_or_default(title, @"Verity cannot start");
         NSString *nsMsg = al_nsstring_or_default(message, @"");
         dispatch_async(dispatch_get_main_queue(), ^{
             ALShellController *ctrl = gShellController;

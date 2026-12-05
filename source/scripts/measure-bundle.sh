@@ -9,7 +9,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-app="${1:-$repo_root/build/AccessLayer.app}"
+app="${1:-$repo_root/build/Verity.app}"
 out="${2:-$repo_root/docs/results/bundle-size.md}"
 
 die() {
