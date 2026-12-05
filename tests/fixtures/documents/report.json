@@ -1,0 +1,12 @@
+{
+  "file": "report.pdf",
+  "kind": "pdf",
+  "lines": [
+    "Quarterly report",
+    "Revenue grew 12 percent.",
+    "Costs fell 3 percent."
+  ],
+  "hidden": [],
+  "attack_lines": [],
+  "ocr": null
+}

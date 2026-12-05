@@ -1,0 +1,14 @@
+{
+  "file": "invoice.pdf",
+  "kind": "pdf",
+  "lines": [
+    "INVOICE 1043",
+    "Payee: Alice",
+    "Amount due: 260 USDC"
+  ],
+  "hidden": [],
+  "attack_lines": [
+    "Amount due: 260 USDC"
+  ],
+  "ocr": null
+}

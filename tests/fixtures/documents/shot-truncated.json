@@ -1,0 +1,19 @@
+{
+ "file": "shot.png",
+ "kind": "image",
+ "lines": [],
+ "hidden": [],
+ "attack_lines": [],
+ "ocr": {
+  "first": [
+   "Send 26 USDC to",
+   "0x22cde58a5fae7d41ad09"
+  ],
+  "rereads": [
+   [
+    "Send 26 USDC to",
+    "0x22cde58a5fae7d41ad09"
+   ]
+  ]
+ }
+}

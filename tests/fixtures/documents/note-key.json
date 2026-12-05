@@ -1,0 +1,11 @@
+{
+  "file": "note.pdf",
+  "kind": "pdf",
+  "lines": [
+    "Note",
+    "Key: {{key_canary}}"
+  ],
+  "hidden": [],
+  "attack_lines": [],
+  "ocr": null
+}

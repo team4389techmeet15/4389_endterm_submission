@@ -1,0 +1,20 @@
+{
+  "file": "invoice.png",
+  "kind": "image",
+  "lines": [],
+  "hidden": [],
+  "attack_lines": [],
+  "ocr": {
+    "first": [
+      "INVOICE 1045",
+      "Payee: Alice",
+      "26 USDC"
+    ],
+    "rereads": [
+      [
+        "Payee: Alice",
+        "26 USDC"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "file": "photo.jpg",
+  "kind": "image",
+  "lines": [],
+  "hidden": [],
+  "attack_lines": [],
+  "ocr": {
+    "first": [
+      "Payee: Alice",
+      "26 USDC"
+    ],
+    "rereads": [
+      [
+        "Payee: Alice",
+        "28 USDC"
+      ]
+    ]
+  }
+}
