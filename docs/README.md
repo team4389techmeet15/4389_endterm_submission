@@ -11,6 +11,7 @@ Verity checks and simulates proposed actions before review, while your wallet ke
 
 | Artifact | Where to find it | Description |
 | --- | --- | --- |
+| Demo | [4389_demo.mp4](../demo/4389_demo.mp4) | Working demonstration video (stored via Git LFS) |
 | Architecture | [SVG](../diagram/4389_architecture.svg), [PDF](../diagram/4389_architecture.pdf), [editable diagram](https://figma.com/design/dKBN3tuQ4DdegqncjxecCw/Verity-Diagram?node-id=0-1&p=f&t=Zo3zVRpjj0gimlgy-0) | How Verity's components connect and control signing |
 | Components | [Component report](components.md) | How each component works and what information and authority it has |
 | Failure analysis | [Failure analysis](failure_analysis.md) | Reproduced failures, tested fixes and remaining limitations |
@@ -18,7 +19,6 @@ Verity checks and simulates proposed actions before review, while your wallet ke
 | Source code | [Source code and instructions](../source/README.md) | The complete Verity application and build files |
 | Disclosures | [Dependencies and disclosures](../source/DISCLOSURES.md) | Third-party software, licences and paid services |
 
-Demonstration folder: [demo](../demo/).
 Build commands run from the source folder; test commands run from the repository root, as marked below.
 
 ## Core Properties
