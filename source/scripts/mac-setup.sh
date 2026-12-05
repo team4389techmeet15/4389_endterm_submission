@@ -12,7 +12,7 @@ Usage: scripts/mac-setup.sh [--check]
 
 Without --check, install repository hooks and JavaScript dependencies, install
 Playwright Chromium and WebKit, and fetch the pinned app helpers into the build cache.
-System tools must already be installed; see docs/setup.md.
+System tools must already be installed; see ../docs/README.md (Prerequisites).
 EOF
 }
 
@@ -38,12 +38,12 @@ fi
 
 for tool in git go node npm npx python3 clang codesign xcrun curl shasum perl exiftool; do
   if ! command -v "$tool" >/dev/null 2>&1; then
-    echo "mac-setup: missing $tool (see docs/setup.md)" >&2
+    echo "mac-setup: missing $tool (see Prerequisites in ../docs/README.md)" >&2
     fail=1
   fi
 done
 if command -v python3 >/dev/null 2>&1 && ! python3 -m pip --version >/dev/null 2>&1; then
-  echo 'mac-setup: missing Python pip (see docs/setup.md)' >&2
+  echo 'mac-setup: missing Python pip (see Prerequisites in ../docs/README.md)' >&2
   fail=1
 fi
 [ "$fail" -eq 0 ] || exit 1

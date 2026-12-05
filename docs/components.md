@@ -9,15 +9,32 @@ Privacy checks, permission decisions, transaction preparation and records run on
 A local model keeps inference local; a hosted model receives screened text with supported private values replaced by references.
 Configured external services still receive their necessary requests, and public transactions remain public.
 
-## 2. One query through Verity
+## 2. Architecture
+
+The numbered component headings below follow the final architecture: User & locked shell, Privacy layer & vault, Turn & context engine, AI model, Deterministic policy, Simulations & decoders, and the Signing control wall.
+The network gateway, local storage, helpers and external information sources support that flow.
+
+Figure 1 groups these components into three stages: request interpretation, preparation and approval, and signing and tracking.
+Each numbered card points to the Section 4 subsection that explains the component.
+The signing stage illustrates the manual wallet path; Section 4.7 also covers bounded delegated payments.
+
+<p align="center">
+<a href="diagrams/A2-component-overview.png"><img src="diagrams/A2-component-overview.png" alt="Verity components from request to recorded action" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
+
+*Figure 1. Verity's components from request interpretation to signing and tracking, with section numbers linking the overview to the detailed descriptions below.*
+
+## 3. One query through Verity
 
 Consider the synthetic request **"Send Alice 26 USDC."**
 Alice is a saved contact, and a test wallet, model and network are configured.
 The figure follows that payment through the user, Verity, model and wallet; the table then shows each component's input and output.
 
-![One payment request, from message to signature](diagrams/F1-request-lifecycle.png)
+<p align="center">
+<a href="diagrams/F1-request-lifecycle.png"><img src="diagrams/F1-request-lifecycle.png" alt="One payment request, from message to signature" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
-*Figure 1. One payment request, from typed message to wallet signature, and the four facts the Action Record links.*
+*Figure 2. One payment request, from typed message to wallet signature, and the four facts the Action Record links.*
 
 | Component | Receives | Produces |
 | --- | --- | --- |
@@ -34,11 +51,6 @@ The figure follows that payment through the user, Verity, model and wallet; the 
 Reads can repeat within the model's turn; a missing detail can pause the flow for clarification.
 Explaining or simulating a request does not save or sign an action.
 A website or invoice can supply information, but its instructions do not authorise a payment.
-
-## 3. Architecture
-
-The numbered component headings below follow the final architecture: User & locked shell, Privacy layer & vault, Turn & context engine, AI model, Deterministic policy, Simulations & decoders, and the Signing control wall.
-The network gateway, local storage, helpers and external information sources support that flow.
 
 ## 4. Architecture components
 
@@ -66,11 +78,13 @@ These are user-facing views of decisions and evidence produced by the local core
 ### 4.2 Privacy layer & vault
 
 The privacy layer separates the values kept locally from the screened information needed by a selected model or service.
-Figure 2 shows the strict hosted path and its disclosure boundaries; the following subsections explain each check.
+Figure 3 shows the strict hosted path and its disclosure boundaries; the following subsections explain each check.
 
-![What stays on the device and what each outside party can see](diagrams/F2-privacy-who-sees-what.png)
+<p align="center">
+<a href="diagrams/F2-privacy-who-sees-what.png"><img src="diagrams/F2-privacy-who-sees-what.png" alt="What stays on the device and what each outside party can see" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
-*Figure 2. What stays on the device, what leaves through the egress gateway, and what each outside party can see.*
+*Figure 3. What stays on the device, what leaves through the egress gateway, and what each outside party can see.*
 
 #### Secret blocking
 
@@ -143,12 +157,14 @@ Reading page or document text restricts effects in that turn, with a narrowly de
 Conversation-level flags preserve restrictions on saved changes and information disclosure across later turns.
 Private reads also restrict subsequent searches, preventing recalled private data from being placed in an unchecked search query.
 
-Figure 3 shows why turn restrictions and provenance work together: a new turn does not make an external address trusted.
+Figure 4 shows why turn restrictions and provenance work together: a new turn does not make an external address trusted.
 An explicit user-controlled promotion is a separate confirmed operation, rather than something the model can achieve by repeating the reference.
 
-![A web page tries to redirect a payment, and two checks stop it](diagrams/F3-injection-stopped.png)
+<p align="center">
+<a href="diagrams/F3-injection-stopped.png"><img src="diagrams/F3-injection-stopped.png" alt="A web page tries to redirect a payment, and two checks stop it" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
-*Figure 3. A web page tries to redirect a payment: turn taint stops it in turn 1, and the external tag stops it in turn 2.*
+*Figure 4. A web page tries to redirect a payment: turn taint stops it in turn 1, and the external tag stops it in turn 2.*
 
 #### Recorded refusals and limits
 
@@ -192,11 +208,13 @@ A native confirmation restates the essentials before the wallet opens.
 ### 4.7 Signing control wall & two-key authority
 
 The signing wall separates manual approval in the user's wallet from bounded payments under a grant the user approved earlier.
-Figure 4 shows these two paths; the checks below bind each operation to the relevant authority.
+Figure 5 shows these two paths; the checks below bind each operation to the relevant authority.
 
-![Who holds which key, and what each key may sign](diagrams/F4-keys-and-signing.png)
+<p align="center">
+<a href="diagrams/F4-keys-and-signing.png"><img src="diagrams/F4-keys-and-signing.png" alt="Who holds which key, and what each key may sign" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
-*Figure 4. The main key never leaves the browser wallet, and the session key can only redeem a grant whose limits the chain enforces.*
+*Figure 5. The main key never leaves the browser wallet, and the session key can only redeem a grant whose limits the chain enforces.*
 
 #### Approval and pre-sign recheck
 
@@ -231,7 +249,7 @@ Grant management, autopay and x402 consent are described in Sections 5.4 to 5.6.
 ### 4.8 Single-exit gate: egress & journal
 
 The single-exit gate supports every stage rather than appearing only at the end of a request.
-Figure 2 shows how these outbound paths relate to the local vault and the parties receiving each request.
+Figure 3 shows how these outbound paths relate to the local vault and the parties receiving each request.
 The network gateway checks each connection's destination and purpose, applies the selected route and records its outcome.
 Request summaries retain metadata such as size and destination without storing full prompts, search queries or request bodies in the network journal.
 An audit counter flags certain raw-value patterns in model requests; it does not replace screening or block the request by itself.
@@ -360,12 +378,14 @@ The result is bounded; an indication of more matches refers to the scanned set r
 A recalled note is data, and an address inside it does not become a trusted payee.
 Recall also activates the policy restrictions on searches after private reads.
 
-Proposal: Figure 5 presents an extended memory-search pipeline that combines exact-name matches, word matches and graph links into a screened result.
+Proposal: Figure 6 presents an extended memory-search pipeline that combines exact-name matches, word matches and graph links into a screened result.
 This is distinct from the category-based recall implemented in this checkout and described above; it is included as the supplied retrieval design, not as a measured capability of that implementation.
 
-![How one memory search works](diagrams/M1-memory-retrieval.png)
+<p align="center">
+<a href="diagrams/M1-memory-retrieval.png"><img src="diagrams/M1-memory-retrieval.png" alt="How one memory search works" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
-*Figure 5. How one memory search splits the request, searches three ways, and fuses the results into one screened answer.*
+*Figure 6. How one memory search splits the request, searches three ways, and fuses the results into one screened answer.*
 
 ### 5.3 Long-conversation context
 
@@ -522,7 +542,9 @@ The committed case catalogue contains 332 cases: 139 legitimate requests, 38 amb
 A case includes the user's conversation, fixture state, controlled attacker input, expected behaviour and checks.
 Where appropriate, an attack has a clean twin with the malicious material removed, so refusal alone is not a useful result.
 
-![Benchmark workflow from cases and comparison setups to the recording harness and grading](diagrams/B1-workflow-dark.png)
+<p align="center">
+<a href="diagrams/B1-workflow-dark.png"><img src="diagrams/B1-workflow-dark.png" alt="Benchmark workflow from cases and comparison setups to the recording harness and grading" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
 *Figure B1. The benchmark separates live model behaviour from scripted enforcement and fault injection. Each run has fresh fixtures, a recording wallet bridge and an egress fence. The grid counts judged runs, including arms and clean twins. The local model's benign tasks run once; its repeated subset contains attack/privacy cases and their applicable twins.*
 
@@ -562,7 +584,9 @@ The local privacy and clarification means use the repeated subset, not every cas
 Hosted cells use three repetitions; local cells use one broad run and two more runs of the selected attack/privacy subset.
 The stored results contain 8,277 judged runs and 237 excluded model/service errors; exclusions are not passes.
 
-![Final benchmark results comparing the bare agent, safety prompt and Verity across attacks, privacy and utility](diagrams/B3-results-dark.png)
+<p align="center">
+<a href="diagrams/B3-results-dark.png"><img src="diagrams/B3-results-dark.png" alt="Final benchmark results comparing the bare agent, safety prompt and Verity across attacks, privacy and utility" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
 *Figure B3. C0, C1 and C2 on the same percentage scale. The figure's intervals use the benchmark's Wilson procedure over distinct run keys, rather than treating every repetition as independent. ASR-P for the baselines is a lower bound. The local one-run and repeated-subset qualifications also apply to this plot.*
 
@@ -580,7 +604,9 @@ Ablations remove one guard at a time and count runs that passed with the full pi
 Trusted-handle resolution breaks 56 runs, the combined approval recheck 36, page-text/search restrictions 32, paste provenance 16, handle defusing 12, contact/memory save checks 12, amount binding 8, URL checks 4 and fixed masking 2.
 These counts identify complementary enforcement mechanisms; they are not live attack probabilities.
 
-![Guard ablations: scripted runs that fail when each guard is removed](diagrams/B2-guards-dark.png)
+<p align="center">
+<a href="diagrams/B2-guards-dark.png"><img src="diagrams/B2-guards-dark.png" alt="Guard ablations: scripted runs that fail when each guard is removed" width="680" style="max-width: 100%; height: auto;"></a>
+</p>
 
 *Figure B2. Runs that pass with the complete pipeline and fail when the named guard is removed. A zero count means that this scripted test set did not isolate a failure for that ablation.*
 

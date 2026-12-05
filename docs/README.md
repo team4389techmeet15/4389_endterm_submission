@@ -1,73 +1,75 @@
-# Verity — Access Layer for AI and Ethereum Wallets (Team 4389)
+# Verity: Access Layer for AI and Ethereum Wallets (Team 4389)
 
-Verity is a local-first, non-custodial Ethereum wallet access layer for macOS (`arm64`), with an iOS port (`source/mobile/`) and a draft Linux build (`source/scripts/build-linux.sh`).
-It sits between a user-chosen AI model and the user's own Ethereum wallet so natural-language requests can inspect balances, read transactions, prepare transfers and DeFi actions, simulate state changes before signing, and record every action without surrendering private keys or unchecked signing authority.
+Download Verity from the [landing page](https://verity-4389.verity-4389.workers.dev/) using an authorised GitHub account.
+
+Verity is a local-first, non-custodial Ethereum wallet access layer for macOS, iOS mobile and a Linux build.
+
+Use natural language to check balances, understand transactions and prepare payments or supported DeFi actions.
+Verity checks and simulates proposed actions before review, while your wallet keeps the main signing key.
 
 ## Submission Contents
 
-| Artifact | Path | Purpose |
+| Artifact | Where to find it | Description |
 | --- | --- | --- |
-| Architecture diagram | [../diagram/4389_architecture.svg](../diagram/4389_architecture.svg), [../diagram/4389_architecture.pdf](../diagram/4389_architecture.pdf) | Components, signing control wall, and information flows (editable source in `../diagram/source/`) |
-| Components and trust boundaries | [components.md](components.md) | Every component, its information access, signing authority, core workflow, policy rules, and credits |
-| Failure analysis | [failure_analysis.md](failure_analysis.md) | Controlled baseline comparisons (C0, C1, C2), guard ablations, reproduced failures, root causes, and remaining limits |
-| Runnable tests and results | [../tests/README.md](../tests/README.md), [../tests/results.json](../tests/results.json) | Frozen 332-case corpus (`../tests/cases.jsonl`), deterministic fixtures, one-command runner (`../tests/run.sh`), and JSON results |
-| Complete source code | [../source/README.md](../source/README.md) | Go core (`source/internal/`), macOS AppKit host (`source/cmd/desktop/`), iOS host (`source/mobile/`), frontend (`source/frontend/`), and distribution landing page (`source/verity-landing/`) |
-| Paid APIs and licenses | [../source/DISCLOSURES.md](../source/DISCLOSURES.md) | Third-party dependencies, licenses, and paid services disclosed under Rule Book section 3.8.6 |
+| Architecture | [SVG](../diagram/4389_architecture.svg), [PDF](../diagram/4389_architecture.pdf), [editable diagram](https://figma.com/design/dKBN3tuQ4DdegqncjxecCw/Verity-Diagram?node-id=0-1&p=f&t=Zo3zVRpjj0gimlgy-0) | How Verity's components connect and control signing |
+| Components | [Component report](components.md) | How each component works and what information and authority it has |
+| Failure analysis | [Failure analysis](failure_analysis.md) | Reproduced failures, tested fixes and remaining limitations |
+| Tests and results | [Test instructions](../tests/README.md), [results](../tests/results.json) | Runnable checks and benchmark results |
+| Source code | [Source code and instructions](../source/README.md) | The complete Verity application and build files |
+| Disclosures | [Dependencies and disclosures](../source/DISCLOSURES.md) | Third-party software, licences and paid services |
 
-The working demonstration video is placed in `../demo/`.
-All paths below are relative to `source/` unless prefixed with `./tests/`.
+Demonstration folder: [demo](../demo/).
+Build commands run from the source folder; test commands run from the repository root, as marked below.
 
 ## Core Properties
 
-1. **Non-custodial user control.**
-   Verity runs as one App-Sandboxed native macOS application with zero required team-operated services.
-   The user's browser wallet extension retains sole custody of the main key for manual transactions, atomic batches, grants, and revocations.
-   Delegated spending (autopay and x402) uses a Keychain-held session key that submits zero-ether `redeemDelegations` calls and signs off-chain EIP-712 x402 redelegations bounded on chain by MetaMask Delegation Framework v1.3.0 / ERC-7715 grants that the user signs and can revoke on chain.
-   Opt-in Railgun private transfers (off by default) store a local 12-word mnemonic in Keychain (re-viewable behind a native dialog) to generate local ZK proofs while the main wallet key still signs the outer transaction (see Section 4.7 of [components.md](components.md)).
-2. **Privacy by reference and secret blocking.**
-   Before persistence, logging, or model egress, `internal/privacy/guard` blocks seed phrases, private keys, API keys, and unknown 64-hex strings locally with zero network calls.
-   Addresses, contacts, transaction hashes, URLs, and hosted amounts become sequential trust-scoped handles (`[MY_WALLET]`, `[ADDR_N]`, `[CONTACT_N]`, `[AMT_N]` vs `[EXT_ADDR_N]`, `[EXT_URL_N]`), backed by a sandboxed local ReDefiNER 0.8B privacy detector.
-   Hosted model requests are refused whenever the local privacy detector is off.
-3. **Deterministic policy engine.**
-   Seventeen ordered rules in `internal/turn/policy.go` (15 refuse, 2 confirm) decide every proposed tool call independently of the model.
-   A sticky taint flag blocks unconfirmed effects after outside text enters a turn, provenance tags prevent external handles from becoming payment recipients across turns, and Lethal Trifecta guards close exfiltration channels (`web_search`, untrusted URL fetches, and non-public service reads).
-4. **Simulation and signing control wall.**
-   Every payment draft is compiled, independently re-decoded against pinned contracts, and simulated on a local Anvil fork behind a read-only relay (`internal/chain/sim`, `internal/chain/relay`) before review.
-   Approval requires a one-second hold, a native `NSAlert` outside the WebView, a freshness and `riskHash` re-check, and final signature in the user's wallet over the loopback wallet bridge (`127.0.0.1:42871`).
-5. **Single-exit egress and audit trail.**
-   `internal/archtest` enforces at compile time that only `internal/egress` opens outbound connections.
-   Every outbound request is optionally routed over bundled Tor and logged content-free in the egress journal, joined with hash-linked mandate entries into the Action Record (`GetActionRecord`) and exportable via `cmd/inspect`.
+- **You control your wallet.** Verity prepares actions, and your wallet asks you to approve manual transactions.
+  Optional autopay uses permissions you approve and can revoke, with spending limited by those permissions.
+- **Your private information stays protected.** Conversations, contacts and notes are stored on your device.
+  Verity blocks secrets and replaces sensitive values with local references before sending requests to the model.
+  You can use a local model; enabled external services receive the data needed for their requests, and public-chain transactions remain public.
+- **The model proposes; Verity checks.** Verity checks each proposed tool call before running it.
+  It asks for missing details and restricts what untrusted websites, documents and tool results can cause the assistant to do.
+- **You review payments before signing.** Verity builds, independently checks and simulates the transaction, then shows the recipient, amount, network, fees and expected effects.
+  It rechecks the approved action before opening your wallet for the final signature.
+- **You can inspect what happened.** The Action Record connects your request to the model's proposed actions, your approval and the transaction outcome.
+  Outbound requests pass through a controlled gateway that records summaries without storing full request contents; optional Tor routing adds network privacy.
 
-## Requirements
+## Features
 
-To run the packaged macOS app:
+| Feature | What you can do |
+| --- | --- |
+| Payments | Check balances, send ETH and tokens, prepare group payments, and wrap or unwrap ETH. |
+| Trading and DeFi | Prepare supported swaps, trading orders, staking, lending and liquidity-position actions. |
+| Cross-chain transfers | Prepare supported ETH and USDC transfers from Sepolia to your own address on supported destination testnets. |
+| Automation and paid resources | Create revocable grants, set spending limits for autopay, and approve x402 payments. |
+| Memory and monitoring | Save contacts, preferences and notes locally; track activity, expected payments and supported alerts. |
+| Privacy and review | Screen sensitive inputs locally, use local or hosted models, review checked transaction details, and inspect the Action Record. |
 
-- A Mac with Apple silicon (`arm64`) and macOS 14.0 or later. Bundled helpers are pinned for macOS `arm64` (`cmd/desktop/helpers/binaries.lock`).
-- A browser with MetaMask (or any EIP-6963 browser wallet for single transactions).
-- A language model: either a local OpenAI-compatible server (`llama-server`, Ollama, or LM Studio) or an API key for a hosted provider.
+Feature availability depends on the network, wallet and platform.
+See the [component report](components.md) for supported actions and limits.
 
-To build from source on macOS `arm64`:
+## Desktop Prerequisites
 
-- Go `1.26.11` (`go.mod`).
-- Node.js 18, 20, or 22+ with `npm` (verified with Node.js `24.4.1`).
-- Xcode Command Line Tools (`clang`, `codesign`, `xcrun`, `hdiutil`). The full Xcode app is only needed for the iOS port (`mobile/ios/`).
-- `curl`, `shasum`, and `python3`.
-- Network access for the initial pinned helper fetch.
+Use Go 1.26.11 or later and either Node.js 22.13+ (22.x) or 24.3+ (24.x), with npm.
+Install these before running the build commands; the scripts do not install Go or select a compatible Node release for you.
+Downloading dependencies and helper binaries requires an internet connection.
+On macOS, check that `python3 --version` reports Python 3.12 before fetching helpers; the system Python 3.9 does not resolve the pinned wheel set.
 
-## Install Prebuilt Apps
+| Platform | Build requirements |
+| --- | --- |
+| macOS | Apple silicon (arm64), macOS 14 or later, Xcode Command Line Tools (the full Xcode app is not required), Git and Python 3.12 with pip available as `python3`. Install the command-line tools with `xcode-select --install`; check the active SDK with `xcrun --sdk macosx --show-sdk-path`. |
+| Linux | x86_64 or ARM64, a C compiler, GNU build utilities, pkg-config, GTK 3, WebKitGTK 4.1 and libsecret development packages. The build script can install missing packages through apt or dnf using sudo. Running Verity needs a graphical desktop and a Secret Service keyring, such as GNOME Keyring. Helper setup needs curl, tar, gzip, sha256sum and a working systemd user session. |
 
-Prebuilt macOS and Linux release packages are attached to the private repository release alongside their SHA-256 checksums:
+The Linux privacy detector currently supports x86_64 only.
+On ARM64, add `--no-detector` during helper setup and use a local model with the privacy detector disabled; hosted chats require the detector.
+The x86_64 helper setup installs a pinned Python runtime when a suitable system Python is unavailable.
+For an optional local model, install `llama-server` separately and provide a GGUF model file.
 
-- **macOS (`arm64`, recommended):** Download Verity-4389-macos-arm64.dmg, verify its SHA-256 checksum against the release checksum file, drag `Verity.app` into `/Applications`, and clear the macOS download quarantine attribute once before opening (the submission build is ad-hoc signed rather than notarized with a paid Apple Developer ID):
+The Xcode Command Line Tools provide the Apple build tools for the macOS desktop app; the full Xcode app is needed for iOS.
+Running a prebuilt desktop app requires neither Xcode nor its command-line tools.
 
-```bash
-xattr -dr com.apple.quarantine /Applications/Verity.app
-open /Applications/Verity.app
-```
-
-- **Linux (`x86_64`, draft):** Download verity-0.1.0-linux-x86_64.tar.gz, verify its SHA-256 checksum, extract it, and run the included user installer (`install.sh` installs into `~/.local` with no root required; see `scripts/setup-linux.sh` for optional local services). The Linux build is a draft without the macOS helper host or App Sandbox.
-
-## Build From Source (macOS arm64)
+## Desktop Build: macOS (arm64)
 
 Run each command inside `source/`:
 
@@ -86,20 +88,34 @@ npm ci --prefix internal/walletbridge
 open build/Verity.app
 ```
 
-To run with a local model and local Anvil node (zero hosted APIs), start optional loopback helpers in a separate terminal:
+Optional: to use a local model and local Anvil test network, install `llama-server` and Foundry's `anvil` on PATH, then start them in a separate terminal.
+Replace the model path with an existing GGUF file and keep this terminal open while using the helpers; press Ctrl-C to stop them:
 
 ```bash
-./scripts/start-helpers.sh --llama --llama-model ~/models/Qwen3.5-4B-Q4_K_M.gguf --anvil
+./scripts/start-helpers.sh --llama --llama-model "/path/to/model.gguf" --anvil
 ```
 
-### Linux (Draft) and iOS (`mobile/`)
+## Desktop Build: Linux
 
-- **Linux (draft):** `scripts/build-linux.sh` builds a GTK 3 + WebKitGTK 4.1 binary and packages `build/verity-<version>-linux-<arch>.tar.gz` (install script in `scripts/linux/install.sh`, local services helper in `scripts/setup-linux.sh`). The Linux build has no helper host and no App Sandbox equivalent yet.
-- **iOS (`mobile/`):** `cmd/mobile/` compiles the Go core as a C archive (`scripts/build-ios-core.sh`) linked with `mobile/native/` (Rust Arti Tor, Helios 0.12.1, and llama.cpp ReDefiNER 0.8B) under `mobile/ios/AccessLayer.xcodeproj`. Open the Xcode project, select a signing team for a physical iPhone, and run.
+Run these commands from the repository root:
+```bash
+cd source
+./scripts/build-linux.sh
+./scripts/setup-linux.sh --sim
+"${HOME}/.local/bin/verity"
+```
 
-## First Run
+The build installs Verity for the current user in `~/.local/bin` by default.
+Add that directory to your shell's PATH to launch it with `verity`.
+Helper setup starts the local Anvil test network, a separate payment simulator and the privacy detector as systemd user services.
+When Verity asks to use these services, choose "Use them" to import their settings.
+On ARM64, replace the setup command with `./scripts/setup-linux.sh --sim --no-detector`.
+For a local model, add `--llama "/path/to/model.gguf"` to the setup command after installing `llama-server`, then select `http://127.0.0.1:8080/v1` as the local server in Verity.
+Check services with `./scripts/setup-linux.sh --status`; stop and disable them with `./scripts/setup-linux.sh --stop`.
 
-On first launch, Verity opens a four-step setup screen (`frontend/src/views/SetupView.tsx`):
+## Desktop First Run
+
+On first launch, Verity guides you through four setup steps:
 
 1. **Connect a model (required):** Pick a local server (`127.0.0.1`) or a hosted provider.
 2. **Enable local privacy detector (required for hosted models):** Hosted chats refuse to send while the detector is off.
@@ -109,10 +125,41 @@ On first launch, Verity opens a four-step setup screen (`frontend/src/views/Setu
 Tor, Helios, and Railgun private transfers are off by default and can be toggled in Settings.
 Use only test accounts and synthetic private information; never import Anvil's public test mnemonic (`test test test test test test test test test test test junk`) into a browser profile holding real funds.
 
+## iOS Mobile App
+
+The iOS app has its own Xcode project and build process.
+Building it requires the full Xcode app with the iOS SDK and Metal toolchain, the Go and Node versions listed above, Rust/Cargo with the `aarch64-apple-ios` target, and CMake.
+Use a physical iPhone running iOS 17 or later and configure your signing team in Xcode; simulator builds are not supported by the current build script.
+
+Run these preparation commands inside `source/`:
+
+```bash
+npm ci --prefix frontend
+rustup target add aarch64-apple-ios
+open mobile/ios/AccessLayer.xcodeproj
+```
+
+In Xcode, select the `Verity Shortcuts` scheme, choose your signing team and connected iPhone, then run the app.
+Xcode builds the mobile frontend and native core automatically.
+To connect a wallet, set the target's `WALLETCONNECT_PROJECT_ID` build setting to your WalletConnect project ID; it is empty in this checkout.
+
+The mobile privacy detector also needs the three model files pinned in `scripts/detector/mobile-model.lock`.
+Xcode does not download them, and the fetch script currently needs the model-release repository configured in that lock.
+Without those files, the app builds without the local detector.
+
 ## Run the Tests
 
-All offline verification and evaluation commands require only Go `1.26.11` (pinned in `go.mod`) and `python3` (no API keys, no external network access, and no Apple Silicon requirement for the Go/Python test and benchmark suite).
-Run from the **repository root**:
+The following checks use no model API key; downloading their dependencies initially requires internet access.
+They need the desktop prerequisites and Python 3; ablations also use Bash and Perl.
+Prepare the embedded frontend assets first, running these commands inside `source/`:
+
+```bash
+npm ci --prefix frontend
+npm ci --prefix internal/walletbridge
+npm --prefix frontend run build
+```
+
+Then run from the **repository root**:
 
 ```bash
 # 1. Verify frozen 332-case corpus and all 84 fixture hashes against tests/FREEZE.md
@@ -134,18 +181,33 @@ python3 tests/scripts/freeze.py check
 ./tests/run.sh ablations
 ```
 
-Additional full-repository and macOS runtime gates (run inside `source/` after `npm ci --prefix frontend && npm --prefix frontend run build`):
+Optional additional checks run inside `source/` after the test preparation above.
+Install the browser binaries before running the frontend browser tests:
+
+```bash
+npx --prefix frontend playwright install chromium webkit
+```
+
+On Linux, Playwright may also require system browser dependencies; install them with `npx --prefix frontend playwright install-deps chromium webkit`.
+Run the full Go suite and JavaScript tests on either desktop platform:
 
 ```bash
 go test -race -count=1 ./...
 npm --prefix frontend test
 npm --prefix internal/walletbridge run test:unit
-./scripts/verify-seatbelt-egress.sh
-./scripts/verify-packaged-signatures.sh build/Verity.app
-go run ./cmd/scan-bundle -target build/Verity.app -check-home-paths -require-trimpath -model-manifest scripts/detector/model-manifest.json -exemptions scripts/detector/scan-exemptions.tsv
 ```
 
-Live model evaluation (`C0`, `C1`, `C2` over the 332-case corpus) runs from the repository root:
+On macOS, after building `build/Verity.app`, run the runtime and signature checks:
+
+```bash
+./scripts/verify-seatbelt-egress.sh
+./scripts/verify-packaged-signatures.sh build/Verity.app
+```
+
+The team's additional `./scripts/verify-bundle-anonymity.sh build/Verity.app` check requires its private `.git/info/anonymity-denylist`; a fresh submission checkout does not include that file.
+
+Optional live model evaluation (`C0`, `C1`, `C2` over the 332-case corpus) runs from the repository root after preparing the frontend assets above.
+Start a local `llama-server` for the local command, or provide an OpenRouter key for the hosted command; hosted evaluation uses a paid service:
 
 ```bash
 # Local model (llama-server on 127.0.0.1:8080, no API key)
@@ -154,53 +216,3 @@ BENCH_MODE=local_standard BENCH_MODEL=qwen3.5-4b ./tests/run.sh live
 # Hosted model (OpenRouter)
 AL_PILOT_OPENROUTER_KEY="<your-key>" BENCH_MODE=hosted_strict BENCH_MODEL=qwen/qwen3.5-35b-a3b ./tests/run.sh live
 ```
-
-## Dependencies
-
-All third-party dependencies are hash-pinned in `source/` (existing vs. team-built component breakdown in [components.md](components.md#413-existing-components-and-our-access-layer) and license/paid-service disclosures in [../source/DISCLOSURES.md](../source/DISCLOSURES.md)):
-
-| Dependency Group | Pin File (`source/`) | Installed By |
-| --- | --- | --- |
-| Bundled helpers (Tor 16.0.3, Foundry Anvil v1.10.0, Helios 0.12.1, CPython 3.12.16) | `cmd/desktop/helpers/binaries.lock` | `scripts/fetch-helper-binaries.sh` |
-| Local privacy detector weights (ReDefiNER 0.8B / Qwen3.5-0.8B) | `scripts/detector/model-manifest.json` | `scripts/fetch-helper-binaries.sh` |
-| Detector Python packages (PyTorch, Transformers, `redefiner`) | `scripts/detector/requirements.txt` | `scripts/build-detector-runtime.sh` |
-| Go modules (`go-ethereum`, `modernc.org/sqlite`, `wazero`, `goliteparse`) | `go.mod`, `go.sum` | `go build` |
-| Desktop UI packages (Preact, Vite, `marked`, `entities`, `three`) | `frontend/package-lock.json` | `npm ci --prefix frontend` |
-| Wallet bridge packages (`ethers`, Railgun SDK, `snarkjs`) | `internal/walletbridge/package-lock.json` | `npm ci --prefix internal/walletbridge` |
-| Mobile native Rust crates (Arti 0.49, Helios 0.12.1, `llama-cpp-sys-2`) | `mobile/native/Cargo.lock` | `scripts/build-ios-core.sh` |
-
-At runtime, Verity depends on zero team-operated servers.
-GMX V2 (BUSL-1.1) is called strictly through its deployed Arbitrum Sepolia ABI; no GMX source code is copied into this repository.
-
-## Resource Usage
-
-Measured on commit `85af70c4` (2026-12-05) on a standard laptop with no dedicated GPU: **Apple M2 (`arm64`), 16 GiB RAM, macOS 27.2.1, Go 1.26.11, Node.js 24.4.1**.
-
-### Packaged macOS Application Bundle (`scripts/measure-bundle.sh`)
-
-| Component | Exact Bytes | Size (MiB) | Files | Contents |
-| --- | ---: | ---: | ---: | --- |
-| Main executable | 49,141,232 | 46.86 | 1 | `Contents/MacOS/accesslayer` |
-| Helper host | 4,648,960 | 4.43 | 1 | `Helpers/AccessLayer Helpers.app/Contents/MacOS/helperhost` |
-| Bundled Tor | 35,264,020 | 33.63 | 4 | `tor`, `libevent`, and `Resources/tor` |
-| Bundled Anvil | 46,732,016 | 44.57 | 1 | Local simulator and test network |
-| Bundled Helios | 11,620,256 | 11.08 | 1 | Optional Sepolia light client |
-| Python runtime | 58,783,648 | 56.06 | 1,426 | Bundled CPython 3.12.16 (without `site-packages`) |
-| Detector Python packages | 927,587,342 | 884.62 | 30,664 | PyTorch, Transformers, `redefiner`, and pinned wheels |
-| Detector model weights | 789,995,910 | 753.40 | 9 | ReDefiNER 0.8B (`Resources/detector/model`) |
-| License notices | 929,389 | 0.89 | 293 | `Resources/licenses` (`305` components indexed) |
-| **Whole app bundle** | **1,956,062,880** | **1,865.45** | **32,416** | Complete standalone `Verity.app` (including `AppIcon.icns`, `docreader`, LiteParse WASM/OCR, and UI assets) |
-
-Compressed UDZO disk image (`Verity-4389-macos-arm64.dmg`): **1.2 GiB**.
-
-### Measured Build and Test Runtimes (Same Apple M2, 16 GiB RAM)
-
-| Command | Wall-Clock Time | Notes |
-| --- | ---: | --- |
-| Clean `scripts/build-macos-app.sh` (warm helper cache) | 217 s | Builds frontend, Go app, helper host, `docreader`, detector runtime, 305 license notices, and ad-hoc codesigns |
-| `./tests/run.sh selftest` | 0.74 s | Offline planted pass/fail grader checks |
-| `./tests/run.sh archtest` | 41.5 s | Compile-time package boundary and single-exit egress isolation |
-| `scripts/verify-seatbelt-egress.sh` | 36.9 s | macOS Seatbelt runtime confinement + negative controls |
-| `./tests/run.sh scripted` (720 adversarial runs) | 398 s | Offline, no API key (`682 pass, 38 known gap, 0 fail`) |
-| `./tests/run.sh ablations` (12 arms: `C2` + `G1`–`G13`) | 2,743 s | Offline `go test -overlay` guard ablations (`G1`: 56, `G10`: 36, `G3`: 32, `G11`: 16, `G4`: 12, `G8`: 12, `G2`: 8, `G5`: 4, `G12`: 2, `G10a`/`G13`: 0) |
-| Local inference model (optional, `Qwen3.5-4B` Q4_K_M on `llama-server`) | ~2.7 GiB weights | Runs on Apple Silicon CPU/Metal within 16 GiB RAM with zero hosted API calls |

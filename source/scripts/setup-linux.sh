@@ -206,6 +206,28 @@ unpack() {
   sha256sum "$file" | cut -c1-64 > "$stamp"
 }
 
+# Quote one systemd value without expanding path specifiers.
+unit_quote() {
+  local value="$1"
+  value="${value//\\/\\\\}"
+  value="${value//\"/\\\"}"
+  value="${value//%/%%}"
+  value="${value//$'\n'/\\n}"
+  value="${value//$'\r'/\\r}"
+  value="${value//$'\t'/\\t}"
+  printf '"%s"' "$value"
+}
+
+# Serialize command arguments while preserving literal dollar signs.
+unit_command() {
+  local arg separator=""
+  for arg in "$@"; do
+    printf '%s' "$separator"
+    unit_quote "${arg//\$/\$\$}"
+    separator=" "
+  done
+}
+
 # write_unit NAME DESCRIPTION EXEC [EXTRA]: one systemd user service.
 write_unit() {
   cat > "$unit_dir/$1.service" <<EOF
@@ -248,12 +270,12 @@ if [ "$want_anvil" = 1 ] || [ "$want_sim" = 1 ]; then
   ok "$("$anvil_bin" --version | head -1)"
   if [ "$want_anvil" = 1 ]; then
     write_unit verity-anvil "Local test chain (Anvil, chain 31337)" \
-      "$anvil_bin --host $ip --port $anvil_port --chain-id 31337 --state $helpers_state/anvil-state.json --state-interval 30"
+      "$(unit_command "$anvil_bin" --host "$ip" --port "$anvil_port" --chain-id 31337 --state "$helpers_state/anvil-state.json" --state-interval 30)"
     chosen+=(verity-anvil)
   fi
   if [ "$want_sim" = 1 ]; then
     # No chain ID: Verity resets this node to a Sepolia fork for each check.
-    write_unit verity-sim "Payment simulator (Anvil)" "$anvil_bin --host $ip --port $sim_port"
+    write_unit verity-sim "Payment simulator (Anvil)" "$(unit_command "$anvil_bin" --host "$ip" --port "$sim_port")"
     chosen+=(verity-sim)
   fi
 fi
@@ -360,7 +382,7 @@ export PYTHONDONTWRITEBYTECODE=1
 exec "$venv/bin/python" -I "$detector_dir/server/server.py" --model "$detector_model" --port $detector_port --device cpu --key-fd 3 3<"$detector_token"
 EOF
   chmod 755 "$helpers_dir/bin/verity-detector"
-  write_unit verity-detector "Privacy detector" "$helpers_dir/bin/verity-detector"
+  write_unit verity-detector "Privacy detector" "$(unit_command "$helpers_dir/bin/verity-detector")"
   chosen+=(verity-detector)
 fi
 
@@ -374,15 +396,15 @@ if [ "$want_tor" = 1 ]; then
   {
     echo "SocksPort $ip:$tor_port IsolateSOCKSAuth"
     [ "$want_claude" = 1 ] && echo "HTTPTunnelPort $ip:$tor_http_port"
-    echo "DataDirectory $helpers_state/tor"
+    printf 'DataDirectory "%s"\n' "$helpers_state/tor"
     echo "ClientOnly 1"
     echo "AvoidDiskWrites 1"
-    echo "GeoIPFile $helpers_dir/tor/data/geoip"
-    echo "GeoIPv6File $helpers_dir/tor/data/geoip6"
+    printf 'GeoIPFile "%s"\n' "$helpers_dir/tor/data/geoip"
+    printf 'GeoIPv6File "%s"\n' "$helpers_dir/tor/data/geoip6"
   } > "$helpers_dir/torrc"
   : > "$helpers_dir/torrc.defaults"
-  write_unit verity-tor "Tor" "$tor_bin -f $helpers_dir/torrc --defaults-torrc $helpers_dir/torrc.defaults" \
-    "Environment=LD_LIBRARY_PATH=$helpers_dir/tor/tor"
+  write_unit verity-tor "Tor" "$(unit_command "$tor_bin" -f "$helpers_dir/torrc" --defaults-torrc "$helpers_dir/torrc.defaults")" \
+    "Environment=$(unit_quote "LD_LIBRARY_PATH=$helpers_dir/tor/tor")"
   ok "$(LD_LIBRARY_PATH="$helpers_dir/tor/tor" "$tor_bin" --version | head -1)"
   chosen+=(verity-tor)
 fi
@@ -396,8 +418,8 @@ if [ -n "$helios_rpc" ]; then
   # The RPC URL can hold an API key, so it lives in a file only you can read.
   (umask 077; printf 'HELIOS_EXECUTION_RPC=%s\n' "$helios_rpc" > "$helpers_state/helios.env")
   write_unit verity-helios "Helios light client (Sepolia)" \
-    "$helios_bin ethereum --network sepolia --rpc-bind-ip $ip --rpc-port $helios_port --execution-rpc \${HELIOS_EXECUTION_RPC} --consensus-rpc https://www.lightclientdata.org" \
-    "EnvironmentFile=$helpers_state/helios.env"
+    "$(unit_command "$helios_bin" ethereum --network sepolia --rpc-bind-ip "$ip" --rpc-port "$helios_port" --execution-rpc) \${HELIOS_EXECUTION_RPC} $(unit_command --consensus-rpc https://www.lightclientdata.org)" \
+    "EnvironmentFile=$(unit_quote "$helpers_state/helios.env")"
   chosen+=(verity-helios)
 fi
 
@@ -428,9 +450,9 @@ EOF
     )
   fi
   write_unit verity-searxng "SearXNG web search" \
-    "$(command -v "$container") run --rm --name verity-searxng -p $ip:$searxng_port:8080 -v $conf:/etc/searxng:Z $ref" \
-    "ExecStartPre=-$(command -v "$container") rm -f verity-searxng
-ExecStop=$(command -v "$container") stop verity-searxng"
+    "$(unit_command "$(command -v "$container")" run --rm --name verity-searxng -p "$ip:$searxng_port:8080" -v "$conf:/etc/searxng:Z" "$ref")" \
+    "ExecStartPre=-$(unit_command "$(command -v "$container")" rm -f verity-searxng)
+ExecStop=$(unit_command "$(command -v "$container")" stop verity-searxng)"
   chosen+=(verity-searxng)
 fi
 
@@ -438,10 +460,10 @@ fi
 if [ "$want_claude" = 1 ]; then
   step "Claude Code companion"
   (cd "$repo_root" && CGO_ENABLED=0 go build -trimpath -o "$helpers_dir/bin/claude-companion" ./cmd/claude-companion)
-  args=""
-  [ "$want_tor" = 1 ] && args="-https-proxy http://$ip:$tor_http_port"
-  write_unit verity-claude "Claude Code companion" "$helpers_dir/bin/claude-companion $args" \
-    "Environment=PATH=$(dirname "$(command -v claude)"):/usr/bin:/bin"
+  args=("$helpers_dir/bin/claude-companion")
+  [ "$want_tor" = 1 ] && args+=(-https-proxy "http://$ip:$tor_http_port")
+  write_unit verity-claude "Claude Code companion" "$(unit_command "${args[@]}")" \
+    "Environment=$(unit_quote "PATH=$(dirname "$(command -v claude)"):/usr/bin:/bin")"
   ok "built $helpers_dir/bin/claude-companion"
   chosen+=(verity-claude)
 fi
@@ -450,7 +472,7 @@ fi
 if [ -n "$llama_model" ]; then
   step "llama-server"
   write_unit verity-llama "Local model (llama-server)" \
-    "$(command -v llama-server) --host $ip --port $llama_port --model $(realpath "$llama_model")"
+    "$(unit_command "$(command -v llama-server)" --host "$ip" --port "$llama_port" --model "$(realpath "$llama_model")")"
   chosen+=(verity-llama)
 fi
 

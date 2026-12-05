@@ -3,10 +3,10 @@
 # the bundle verifies strictly with all its nested code, every Mach-O file in it verifies on its
 # own, the app and the helper host app carry the hardened runtime, and the helper host app has no
 # entitlements. scripts/verify-phase1-gate.sh checks the main app's entitlements.
-# Usage: scripts/verify-packaged-signatures.sh path/to/AccessLayer.app
+# Usage: scripts/verify-packaged-signatures.sh path/to/Verity.app
 set -euo pipefail
 
-app="${1:?usage: verify-packaged-signatures.sh path/to/AccessLayer.app}"
+app="${1:?usage: verify-packaged-signatures.sh path/to/Verity.app}"
 helper="$app/Contents/Helpers/AccessLayer Helpers.app"
 
 fail() {
@@ -18,11 +18,9 @@ fail() {
 codesign --verify --strict --deep "$app" 2> /dev/null || fail "${app##*/} does not verify with its nested code"
 
 # Every Mach-O file in the bundle, found by its magic number, verifies on its own.
-count=0
-while IFS= read -r -d '' f; do
-  codesign --verify --strict "$f" 2> /dev/null || fail "${f#"$app/"} does not verify"
-  count=$((count + 1))
-done < <(python3 -I -B - "$app" << 'PY'
+macho_list="$(mktemp "${TMPDIR:-/tmp}/verity-signatures.XXXXXX")"
+trap 'rm -f "$macho_list"' EXIT
+python3 -I -B - "$app" > "$macho_list" << 'PY'
 import os, struct, sys
 thin = {0xfeedface, 0xfeedfacf, 0xcefaedfe, 0xcffaedfe}
 for root, dirs, files in os.walk(sys.argv[1]):
@@ -39,7 +37,11 @@ for root, dirs, files in os.walk(sys.argv[1]):
         if struct.unpack("<I", head[:4])[0] in thin or (magic in (0xcafebabe, 0xcafebabf) and 0 < count < 20):
             sys.stdout.write(path + "\0")
 PY
-)
+count=0
+while IFS= read -r -d '' f; do
+  codesign --verify --strict "$f" 2> /dev/null || fail "${f#"$app/"} does not verify"
+  count=$((count + 1))
+done < "$macho_list"
 [ "$count" -gt 0 ] || fail "found no Mach-O file in ${app##*/}"
 
 # signature_flags PATH: prints the flags of the code signature of PATH, such as "adhoc,runtime".
